@@ -2,10 +2,20 @@
 <html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Trình phát hướng dẫn</title>
 <link rel="stylesheet" href="../assets/css/fonts.css">
-<link rel="stylesheet" href="player/guide.css">
+<link rel="stylesheet" href="player/guide.css?v=3">
 <style>
 html,body{background:transparent!important;font-family:'BVP','Be Vietnam Pro',Arial,sans-serif}
 body{margin:0;padding:0}
+html.full,html.full body{height:100%;background:#0E1420!important}
+html.full .ply{background:#fff;padding:12px 14px;box-sizing:border-box;min-height:100%}
+html.full .pb.full{display:none}
+html.full .ply.fside{position:relative;padding-left:calc(var(--vw,600px) + 30px);height:100vh;height:100dvh;overflow:auto}
+html.full .ply.fside .ptabs{margin-left:calc(-1 * var(--vw,600px) - 16px)}
+html.full .ply.fside .pview{position:absolute;left:14px;top:var(--vt,12px);margin:0}
+html.full .ply.fside .pcap{flex-direction:column;align-items:flex-start;gap:8px;margin:44px 0 0;font-size:14px;min-height:0!important}
+html.full .ply.fside .pctl{flex-wrap:wrap;margin-top:14px;row-gap:10px}
+html.full .ply.fside .pdots{margin-left:0;width:100%}
+html.full .pview:has(.sv){width:min(100%,calc((100vh - 150px) * 1500 / 937))}
 .ply{margin:0!important;border-radius:14px}
 .stage{font-family:'BVP','Be Vietnam Pro',Arial,sans-serif}
 </style></head><body>
@@ -50,15 +60,17 @@ body{margin:0;padding:0}
 </svg>
 <div class="ply" id="p"></div>
 <script>window.NOPRINT=1</script>
-<script src="player/engine.js?v=2"></script>
+<script src="player/engine.js?v=8"></script>
 <script>
 (function(){
   var q=new URLSearchParams(location.search).get('p')||'intro',P=FLOWS.P;
   var M={intro:[FLOWS.INTRO,'ui'],gain:[AUTO.GAIN,'ui'],setup:[SETUP,'ui'],scope:[SCOPE.sets,'ui'],
     r1:[AUTO.R1,'ui'],r2:[AUTO.R2,'ui'],r3:[AUTO.R3,'ui'],ext:[FLOWS.EXT,'ui'],
     l1:[[P.list,P.dl,P.ext,P.merge],'ui'],l2:[[P.mail],'ui'],l3:[[P.app1,P.app2],'ui'],tour:[FLOWS.TOUR,'shot']};
+  var sp=new URLSearchParams(location.search),full=sp.get('full')==='1';
+  if(full)document.documentElement.classList.add('full');
   var m=M[q]||M.intro, pl=ANIM.mount('#p',m[0],m[1]);
-  if(pl&&q==='l1')pl.autoNext=true;
+  if(pl){pl.fullKey=q;if(q==='l1')pl.autoNext=true;if(full){pl.isFull=true;var si=+sp.get('set')||0;if(si&&si<m[0].length)pl.si=si;}}
   var last=0,send=function(){var h=Math.ceil(document.getElementById('p').getBoundingClientRect().height);if(h!==last){last=h;parent.postMessage({a4bPlayer:q,h:h},'*')}};
   new ResizeObserver(send).observe(document.getElementById('p'));addEventListener('load',send);setTimeout(send,300);
 })();

@@ -19,7 +19,7 @@
 <meta name="theme-color" content="#07080B">
 <link rel="stylesheet" href="../assets/css/fonts.css">
 <link rel="stylesheet" href="../assets/css/base.css">
-<link rel="stylesheet" href="tender.css?v=6">
+<link rel="stylesheet" href="tender.css?v=7">
 </head>
 <body class="tender">
 <script src="../assets/js/icons.js?v=1"></script>
@@ -74,7 +74,7 @@
 <tr><td><b>Bot tải hồ sơ</b><br><small>GitHub Actions</small></td><td>5 phút một lần</td><td>Hỏi máy chủ gói nào chờ tải, mở trang gói, tải thông báo mời thầu, biên bản, xuất Excel hàng hóa và nhà thầu.</td></tr>
 <tr><td><b>Gộp và làm sạch</b><br><small>Apps Script</small></td><td>15 phút một lần</td><td>Gộp các tệp hàng hóa mới vào bảng tổng, thống nhất tên hãng, đơn vị, số lượng, xếp nhóm sản phẩm theo bảng từ khoá.</td></tr>
 <tr><td><b>Email buổi sáng</b><br><small>GitHub Actions</small></td><td>7:20, thứ Hai – thứ Bảy</td><td>Lọc dữ liệu mới 24 giờ theo tỉnh, nhóm hàng của từng người nhận, dựng email và gửi.</td></tr>
-<tr><td><b>Tiện ích Chrome</b><br><small>Máy văn phòng</small></td><td>Mỗi phút, khi máy bật</td><td>Nhận việc từ máy chủ, nhờ VNeGP Agent tải tệp đính kèm mà bot không tải được.</td></tr></table>
+<tr><td><b>Tiện ích Chrome</b><br><small>Máy văn phòng</small></td><td>Mỗi phút, khi máy bật</td><td>Nhận việc từ máy chủ, nhờ VNeGP Agent tải hồ sơ mời thầu và quyết định phê duyệt, hai loại tệp bot không tải được.</td></tr></table>
 <div class="note"><b>Giờ chạy không cố định.</b> Muốn đổi, nhắn Claude Code: "Đổi bot tìm gói sang 5:30, 11:00 và 15:00; email buổi sáng chuyển sang 7:00." Claude sửa tệp lịch và gửi đề xuất thay đổi; bạn đồng ý là áp dụng từ lượt sau. Cần chạy ngay thì bấm Run workflow ở thẻ Actions.</div>
 <div class="done"><span class="xk">Bạn biết mỗi việc chạy ở đâu và xem nhật ký ở đâu.</span><button class="mk" data-s="s3">Đã xong bước này</button></div></article>
 </section>
@@ -86,7 +86,7 @@
 <div class="mx" id="mx">
   <div class="sw">
     <label><input type="checkbox" data-o="bdt"><div><b>Bản tin Báo Đấu thầu</b><span>Tin thầu toàn quốc mỗi chiều · trả phí theo báo giá</span></div></label>
-    <label><input type="checkbox" data-o="agent" checked><div><b>Máy văn phòng + VNeGP Agent</b><span>Tải hồ sơ mời thầu Chương V, quyết định phê duyệt · chỉ Windows</span></div></label>
+    <label><input type="checkbox" data-o="agent" checked><div><b>Máy văn phòng + VNeGP Agent</b><span>Tải hồ sơ mời thầu, quyết định phê duyệt · chỉ Windows</span></div></label>
     <label><input type="checkbox" data-o="api" checked><div><b>Claude API</b><span>Xác nhận dòng hàng, đọc hồ sơ scan · trả theo lượng dùng</span></div></label>
     <label><input type="checkbox" data-o="mail" checked><div><b>Email báo cáo</b><span>Gmail hệ thống và mật khẩu ứng dụng · 0 đ</span></div></label>
     <div class="num">Số gói tải mỗi ngày <input type="number" id="npk" value="35" min="1" max="2000"></div>
@@ -151,9 +151,9 @@
 <tr><td>Thông tin kế hoạch, thông báo mời thầu</td><td class="y">✓</td><td class="y">✓</td></tr>
 <tr><td>Biên bản mở thầu, bảng nhà thầu tham dự</td><td class="y">✓</td><td class="y">✓</td></tr>
 <tr><td>Danh sách hàng hóa, nhà thầu trúng (Excel)</td><td class="y">✓</td><td class="y">✓</td></tr>
-<tr><td>Chương V hồ sơ mời thầu (yêu cầu kỹ thuật)</td><td class="n">không tải được</td><td class="y">✓</td></tr>
+<tr><td>Hồ sơ mời thầu (gồm Chương V, yêu cầu kỹ thuật)</td><td class="n">không tải được</td><td class="y">✓</td></tr>
 <tr><td>Quyết định phê duyệt, báo cáo đánh giá</td><td class="n">không tải được</td><td class="y">✓</td></tr></table>
-<p>Khi máy văn phòng tắt, các tệp đính kèm được ghi tên vào hàng chờ, máy bật lại thì tiện ích tải tiếp, không mất.</p>
+<p>Khi máy văn phòng tắt, hồ sơ mời thầu và quyết định phê duyệt được ghi tên vào hàng chờ, máy bật lại thì tiện ích tải tiếp, không mất.</p>
 <div class="pf" data-p="ext"><span class="ph">Tiện ích Chrome lấy tệp</span></div>
 <h4>1.3 Gộp danh sách hàng hóa và làm sạch</h4>
 <div class="shots"><figure><img src="media/b18.webp" alt="" loading="lazy"><figcaption>Danh sách hàng hóa trúng thầu của một gói</figcaption></figure><figure><img src="media/b19.webp" alt="" loading="lazy"><figcaption>Bảng tổng gộp mọi gói, có thêm tỉnh, chủ đầu tư, số gói</figcaption></figure></div>
@@ -193,6 +193,6 @@
 <footer class="foot"><div class="wrap"><a class="brand" href="../"><svg class="lgo"><use href="#lg"/></svg><span><b>AFB</b><small>Application for Business</small></span></a><span>Hướng dẫn cài đặt · Theo dõi thầu</span><div class="soc"><span>Theo dõi AFB</span><a data-soc="yt" aria-label="YouTube"><svg class="ic"><use href="#b-youtube"/></svg></a><a data-soc="fb" aria-label="Facebook"><svg class="ic"><use href="#b-facebook"/></svg></a><a data-soc="tt" aria-label="TikTok"><svg class="ic"><use href="#b-tiktok"/></svg></a></div></div></footer>
 <div class="toast" id="toast"></div>
 <script src="prompts.js" defer></script>
-<script src="tender.js?v=3" defer></script>
+<script src="tender.js?v=4" defer></script>
 </body>
 </html>
