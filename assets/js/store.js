@@ -48,6 +48,15 @@
     new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && !flow._go) { flow._go = 1; show(0); } }), { threshold: .3 }).observe(flow);
   }
 
+  /* bộ ảnh tính năng: bấm ảnh nhỏ để đổi ảnh lớn */
+  document.addEventListener('click', e => {
+    const t = e.target.closest('.th'); if (!t) return;
+    const g = t.closest('.gal'), m = g.querySelector('.gm'), im = m.querySelector('img');
+    g.querySelectorAll('.th').forEach(x => x.classList.toggle('on', x === t));
+    im.style.opacity = 0;
+    setTimeout(() => { im.src = t.dataset.src; im.alt = t.dataset.cap; g.querySelector('.gc').textContent = t.dataset.cap; m.classList.toggle('tall', /\/(b21|e08)\.webp$/.test(t.dataset.src)); im.style.opacity = 1; }, 150);
+  });
+
   /* mua skill: luồng thử (chưa thu tiền thật) */
   const dlg = $('#dlg');
   if (dlg) {

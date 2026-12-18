@@ -19,6 +19,11 @@ Cập nhật: 18/12/2026. Tài khoản / phiên sau đọc file này để làm 
 - Văn phong (người dùng chốt): lời thường, gọn, kiểu bán giải pháp cho doanh nghiệp; KHÔNG viết kiểu "Nhãn: nội dung" (Xong khi:, Hoạt ảnh:), "làm thủ công" thay "làm tay", không câu thừa.
 - Mục Skill Idea to App TẠM ẨN khỏi trang chủ (người dùng yêu cầu 18/12/2026, chỉ hiện ứng dụng). Mã hộp mua vẫn ở store.js (chạy khi có #dlg / #buy); khôi phục từ lịch sử git (commit trước "ẩn mục Skill").
 - Ảnh có width/height thì CSS phải có `height:auto` (thiếu ⇒ ảnh bị bóp dẹt khi thu nhỏ). Số liệu viết thành câu xuôi ("Bot tự quét lúc 6 giờ sáng"), không kiểu số to + nhãn nhỏ.
+- Khẩu hiệu (người dùng chốt 18/12/2026): "Ứng dụng thật, cho công việc thật." Câu cũ "Đúng thông tin. Đúng người. Đúng lúc." chỉ còn trong phim intro (giọng đọc) và mục "Gửi đúng người" của trang Theo dõi thầu.
+- Trang chủ: 7 nhóm (Thị trường & đối thủ · Bán hàng · Marketing · Khách hàng · Đào tạo · Vận hành & kho · Quản lý & báo cáo), 20 ứng dụng; ứng dụng chưa mở = thẻ khoá "Sắp mở" + ảnh giao diện thật ĐÃ LÀM MỜ SẴN trong tệp (`assets/img/apps/*.webp`, không để ảnh rõ trong kho công khai — ảnh gốc là ảnh dữ liệu giả của các kho app MMH nhưng có tên người, logo).
+- Trang Theo dõi thầu: khối "Hệ thống làm gì cho bạn" 5 phần (tải dữ liệu · làm sạch lưu trữ · phân tích Tender Result · đối thủ · gửi đúng người), mỗi phần 2–4 ảnh thật, bấm ảnh nhỏ để đổi.
+- Biểu tượng: `assets/js/icons.js` (Lucide + Simple Icons), dùng `<svg class="ic"><use href="#i-…"/></svg>`. Mạng xã hội ở chân trang: điền đường dẫn vào SOCIAL trong store.js.
+- Đang làm dở: luồng nhập email nhận hướng dẫn (`assets/js/lead.js` đã viết, CHƯA gắn vào trang; còn thiếu máy chủ Apps Script lưu khách + gửi email, bản PDF đầy đủ). Người dùng chốt: khoá sao chép / tải prompt; form email + họ tên + công ty + ô đồng ý nhận tin; tạm gửi từ hộp thư hiện tại với tên người gửi "AFB", sau sẽ mua email tên miền; câu email không dùng chữ "miễn phí".
 - Còn dở: video giới thiệu sản phẩm Theo dõi thầu (kịch bản đã duyệt hướng: thu thập ⇒ lưu trữ ⇒ phân tích ⇒ gửi đúng người, ảnh app thật); thu tiền thật VietQR; ảnh thật cho 3 giải pháp "Sắp ra mắt".
 
 ## 1. Đã xong
