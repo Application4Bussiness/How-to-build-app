@@ -140,5 +140,7 @@
     const b = t && t.closest('[data-lead]');
     if (b) { e.preventDefault(); open(null, b.dataset.lead); }
   }, true);
+  /* chưa nối máy chủ ⇒ ẩn khối đăng ký để không nhận email mà không gửi được */
+  if (!API) document.querySelectorAll('.subs, [data-lead]').forEach(el => { el.hidden = true; });
   mark(); fromLink();
 })();
