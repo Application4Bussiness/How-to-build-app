@@ -274,3 +274,11 @@ a.card:hover{box-shadow:var(--sh);transform:translateY(-2px)}
 .opn{background:#E6F4EC;color:#147A4A}
 .card .im{position:relative}
 .card.lk{cursor:default}
+/* đăng ký nhận tin */
+.subs{padding:8px 0 56px}
+.subs .w{display:flex;align-items:center;gap:20px;padding:26px 28px;border:1px solid var(--line);border-radius:18px;background:#F7F9FC}
+.subs .sbi{flex:none;width:52px;height:52px;border-radius:14px;background:#EAF0FD;display:grid;place-items:center}
+.subs .sbi .ic{width:26px;height:26px;stroke:var(--acc)}
+.subs .sbt{flex:1}.subs h2{margin:0 0 4px;font-size:21px}.subs p{margin:0;color:var(--ink2);font-size:15.5px}
+@media(max-width:700px){.subs .w{flex-direction:column;align-items:flex-start;padding:22px 20px;margin:0 16px;max-width:none}.subs .btn{width:100%;justify-content:center}}
+.subs[hidden]{display:none}

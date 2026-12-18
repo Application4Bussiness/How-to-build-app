@@ -210,3 +210,5 @@
 .ap.on .bars5 i{height:var(--h)}
 .ap.on .bars5 i:nth-child(2){transition-delay:.15s}.ap.on .bars5 i:nth-child(3){transition-delay:.3s}.ap.on .bars5 i:nth-child(4){transition-delay:.45s}.ap.on .bars5 i:nth-child(5){transition-delay:.6s}
 .sc-f>div{text-align:center;width:min(980px,92vw)}.sc-f .trio{margin:0 auto;justify-content:center}.sc-f .tc{text-align:left}
+.fctl button.hint{border-color:#E8A75C;color:#fff;background:rgba(232,167,92,.28);animation:fhint 1.6s ease-in-out 3}
+@keyframes fhint{50%{box-shadow:0 0 0 6px rgba(232,167,92,.25)}}
