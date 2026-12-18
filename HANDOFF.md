@@ -1,15 +1,12 @@
 # AFB — sổ bàn giao (việc đang làm dở)
 
-Cập nhật: 18/12/2026. Phiên trước hết lượt dùng trước khi đẩy lên được — tài khoản / phiên sau đọc file này để làm tiếp.
+Cập nhật: 18/12/2026. Tài khoản / phiên sau đọc file này để làm tiếp.
 
-## 0. Việc đầu tiên của phiên sau
-1. **Đẩy lên GitHub**: phiên trước KHÔNG có quyền đẩy vào `Application4Bussiness/how-to-build-app`
-   ("Claude doesn't have GitHub access"). Cần chủ tổ chức cài Claude GitHub App cho kho này
-   (https://github.com/apps/claude/installations/select_target) hoặc nối lại GitHub trong cài đặt claude.ai.
-   Có quyền rồi: `git push -u origin main`.
-2. **Bật GitHub Pages**: `gh api -X POST repos/Application4Bussiness/how-to-build-app/pages -f "source[branch]=main" -f "source[path]=/"`
-   (hoặc Settings ▸ Pages ▸ Deploy from branch ▸ main / root). Địa chỉ: https://application4bussiness.github.io/how-to-build-app/
-3. Mở trang thật, xem intro (cần bấm để có tiếng), trang chủ, trang `tender/` trên máy tính + điện thoại.
+## 0. Trạng thái
+- Đã đẩy lên `main` và GitHub Pages đã chạy (18/12/2026): **https://application4bussiness.github.io/How-to-build-app/**
+  (chữ **H hoa** trong đường dẫn; viết thường sẽ ra 404). Mỗi lần đẩy `main` là trang tự cập nhật sau ~1 phút.
+- Đã kiểm trang thật: trang chủ + `tender/` không lỗi, không tràn ngang ở 1440 px và 390 px.
+- Phiên sau: làm tiếp mục 2 bên dưới.
 
 ## 1. Đã xong
 - Thương hiệu **AFB** (dòng mô tả "Application for Business"), định vị "Kho ứng dụng miễn phí cho doanh nghiệp":
