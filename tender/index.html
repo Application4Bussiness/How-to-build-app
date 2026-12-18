@@ -19,7 +19,7 @@
 <meta name="theme-color" content="#07080B">
 <link rel="stylesheet" href="../assets/css/fonts.css">
 <link rel="stylesheet" href="../assets/css/base.css">
-<link rel="stylesheet" href="tender.css?v=7">
+<link rel="stylesheet" href="tender.css?v=8">
 <link rel="stylesheet" href="../assets/css/lead.css?v=1">
 </head>
 <body class="tender" data-page="theo-doi-thau">
@@ -41,7 +41,7 @@
       <div class="kick">Hướng dẫn cài đặt</div>
       <h1>Cài đặt hệ thống theo dõi thầu cho doanh nghiệp của bạn</h1>
       <p class="lead">Mỗi sáng, hệ thống tự tìm gói thầu mới, tải hồ sơ về Google Drive, tổng hợp kết quả trúng thầu và gửi email cho từng nhân viên kinh doanh. Bạn làm theo 12 bước dưới đây, giao việc cho Claude Code bằng tiếng Việt. Cài đặt lần đầu mất khoảng 2–3 giờ.</p>
-      
+      <p class="ver">Phiên bản 1.2 · cập nhật 18/12/2026</p>
       <div class="cta"><a class="btn pri" href="#s1">Bắt đầu bước 1<svg><use href="#ic-arrow"/></svg></a><button class="btn" id="allPrompts"><svg><use href="#ic-dl"/></svg>Tải trọn bộ prompt</button></div>
     </div>
     <figure class="dev"><div class="scr" id="scr"><img src="media/b01.webp" alt="Ứng dụng phân tích kết quả trúng thầu" width="1500" height="937"></div><figcaption>Ứng dụng phân tích sau khi xây xong. Số liệu từ kết quả trúng thầu công khai.</figcaption></figure>
@@ -188,13 +188,23 @@
 <article class="st" id="s12"><div class="no">Bước 12</div><h3>Làm việc với Claude Code hằng tuần</h3>
 <div class="cards4"><div><b>Viết prompt theo 3 phần</b><span>Bối cảnh · Việc cần làm (đánh số) · Cách kiểm tra. Càng cụ thể, Claude làm càng đúng.</span></div><div><b>Luôn chạy thử trước</b><span>"Chạy thử với 2 gói, chưa ghi dữ liệu thật, gửi tôi nhật ký." Đúng rồi mới bật tự động.</span></div><div><b>Ghi quy tắc vào CLAUDE.md</b><span>Điều đã thống nhất chỉ cần dặn một lần, Claude nhớ ở mọi lần sau.</span></div><div><b>Không dán mật khẩu vào chat</b><span>Khoá chỉ cất ở Khoá bí mật của GitHub và Thuộc tính tập lệnh của Apps Script.</span></div><div><b>Mỗi tuần xem nhanh một lần</b><span>Thẻ Actions trên GitHub: có dấu đỏ thì chép lỗi gửi Claude, nhờ sửa.</span></div><div><b>Mở rộng dần</b><span>Bắt đầu với 10–20 bệnh viện, chạy ổn rồi mới thêm bệnh viện, thêm nhóm sản phẩm.</span></div></div>
 <div class="done"><span class="xk">Hệ thống chạy ổn một tuần liền.</span><button class="mk" data-s="s12">Đã xong bước này</button></div></article>
+<section class="ts" id="loi"><h3>Khi gặp lỗi</h3>
+<p>Phần lớn lỗi được sửa bằng cách chép nhật ký lỗi gửi cho Claude Code, kèm một câu mô tả điều bạn thấy.</p>
+<table class="tb"><tr><th>Bạn thấy</th><th>Thường do</th><th>Cách xử lý</th></tr>
+<tr><td>Sáng nay không có email báo cáo</td><td>Lịch chạy của GitHub bị trễ, hoặc lượt chạy bị lỗi</td><td>Mở thẻ Actions của kho, xem lượt "Email buổi sáng". Lượt lỗi thì chép nhật ký gửi Claude Code: "Email sáng nay không gửi, đây là nhật ký, sửa giúp tôi."</td></tr>
+<tr><td>Bot không tìm thấy gói mới nào</td><td>Trang muasamcong chậm hoặc đổi giao diện</td><td>Nhắn Claude Code: "Chạy thử bot tìm gói với 1 bệnh viện, gửi tôi nhật ký." Claude đọc nhật ký và sửa bot.</td></tr>
+<tr><td>Gói thầu thiếu hồ sơ mời thầu, quyết định phê duyệt</td><td>Máy văn phòng tắt, hoặc VNeGP Agent chưa chạy</td><td>Bật máy, mở Chrome và VNeGP Agent. Tiện ích tự tải tiếp các tệp trong hàng chờ.</td></tr>
+<tr><td>Bảng tổng xếp sai nhóm sản phẩm</td><td>Trang Từ khoá chưa có tên hàng đó</td><td>Thêm từ khoá vào trang Từ khoá. Lượt gộp sau tự xếp lại các dòng cũ.</td></tr>
+<tr><td>Đồng nghiệp không đăng nhập được ứng dụng</td><td>Email chưa có trong danh sách được phép</td><td>Nhắn Claude Code: "Thêm email … vào danh sách đăng nhập ứng dụng."</td></tr>
+<tr><td>Báo lỗi vượt hạn mức (quota)</td><td>Google giới hạn số lần chạy và số email mỗi ngày</td><td>Chờ sang ngày hệ thống tự chạy tiếp, hoặc nhờ Claude Code giảm số lần chạy.</td></tr></table>
+</section>
 </section>
 </main></div>
 
-<footer class="foot"><div class="wrap"><a class="brand" href="../"><svg class="lgo"><use href="#lg"/></svg><span><b>AFB</b><small>Application for Business</small></span></a><span>Hướng dẫn cài đặt · Theo dõi thầu</span><div class="soc"><span>Theo dõi AFB</span><a data-soc="yt" aria-label="YouTube"><svg class="ic"><use href="#b-youtube"/></svg></a><a data-soc="fb" aria-label="Facebook"><svg class="ic"><use href="#b-facebook"/></svg></a><a data-soc="tt" aria-label="TikTok"><svg class="ic"><use href="#b-tiktok"/></svg></a></div></div></footer>
+<footer class="foot"><div class="wrap"><a class="brand" href="../"><svg class="lgo"><use href="#lg"/></svg><span><b>AFB</b><small>Application for Business</small></span></a><span>Hướng dẫn cài đặt · Theo dõi thầu · phiên bản 1.2, cập nhật 18/12/2026</span><div class="soc"><span>Theo dõi AFB</span><a data-soc="yt" aria-label="YouTube"><svg class="ic"><use href="#b-youtube"/></svg></a><a data-soc="fb" aria-label="Facebook"><svg class="ic"><use href="#b-facebook"/></svg></a><a data-soc="tt" aria-label="TikTok"><svg class="ic"><use href="#b-tiktok"/></svg></a></div></div></footer>
 <div class="toast" id="toast"></div>
 <script src="prompts.js?v=2" defer></script>
-<script src="tender.js?v=4" defer></script>
+<script src="tender.js?v=5" defer></script>
 <script src="../assets/js/lead.js?v=3" defer></script>
 </body>
 </html>

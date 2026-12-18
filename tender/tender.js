@@ -84,7 +84,10 @@
   const steps = $$('.st'), parts = { p1: 'Phần I · Hiểu hệ thống', p2: 'Phần II · Chuẩn bị', p3: 'Phần III · Xây dựng', p4: 'Phần IV · Vận hành' };
   let html = '', lastP = '';
   steps.forEach(s => { const p = s.closest('.part').id; if (p !== lastP) { html += '<li class="pt">' + parts[p] + '</li>'; lastP = p; } html += '<li><a href="#' + s.id + '" data-s="' + s.id + '"><i></i><span>' + s.querySelector('h3').textContent + '</span></a></li>'; });
+  html += '<li><a href="#loi" data-s="loi" class="ref"><i></i><span>Khi gặp lỗi</span></a></li>';
   $('#toc').innerHTML = html;
+  /* bảng: ghi tên cột vào từng ô để điện thoại hiện dạng thẻ dọc */
+  $$('table.tb').forEach(t => { const hs = [...t.querySelectorAll('tr:first-child th')].map(th => th.textContent.trim()); if (!hs.length) return; t.classList.add('cards'); t.querySelectorAll('tr').forEach(tr => [...tr.children].forEach((td, i) => { if (td.tagName === 'TD' && hs[i]) td.dataset.l = hs[i]; })); });
   function paint() {
     const n = Object.keys(done).filter(k => done[k]).length;
     $('#pgT').textContent = n + ' / ' + steps.length + ' bước'; $('#pgB').style.width = (n / steps.length * 100) + '%';
