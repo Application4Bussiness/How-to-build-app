@@ -4,11 +4,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Hướng dẫn cài đặt · Theo dõi thầu · AFB</title>
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AFB · Application for Business">
+<meta property="og:title" content="Hướng dẫn cài đặt hệ thống theo dõi thầu · AFB">
+<meta property="og:description" content="12 bước cài đặt hệ thống tự tìm gói thầu, tải hồ sơ, tổng hợp kết quả trúng thầu và gửi email mỗi sáng.">
+<meta property="og:image" content="https://application4bussiness.github.io/How-to-build-app/assets/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://application4bussiness.github.io/How-to-build-app/tender/">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="description" content="Hướng dẫn từng bước xây hệ thống theo dõi gói thầu: tự lấy tin, tải hồ sơ, tổng hợp kết quả trúng thầu, email mỗi sáng và ứng dụng phân tích.">
 <meta name="theme-color" content="#07080B">
 <link rel="stylesheet" href="../assets/css/fonts.css">
 <link rel="stylesheet" href="../assets/css/base.css">
-<link rel="stylesheet" href="tender.css?v=5">
+<link rel="stylesheet" href="tender.css?v=6">
 </head>
 <body class="tender">
 <script src="../assets/js/icons.js?v=1"></script>
@@ -105,17 +116,17 @@
 <tr><td>9</td><td><b>Chạy thử</b><br>Thử 2 gói rồi bật lịch tự động</td><td>Hồ sơ nằm đúng thư mục</td></tr></table>
 <h4>Các khoá bí mật</h4>
 <table class="tb"><tr><th>Tên khoá</th><th>Mức</th><th>Dùng để</th></tr>
-<tr><td class="code">CLASPRC_JSON</td><td><span class="lvl">BẮT BUỘC</span></td><td>Cho GitHub đưa mã lên Apps Script</td></tr>
-<tr><td class="code">WT_URL</td><td><span class="lvl">BẮT BUỘC</span></td><td>Địa chỉ máy chủ để bot gửi dữ liệu về</td></tr>
-<tr><td class="code">WT_BOT_KEY</td><td><span class="lvl">BẮT BUỘC</span></td><td>Máy chủ chỉ nhận lệnh có khoá đúng (tự đặt, ít nhất 24 ký tự)</td></tr>
-<tr><td class="code">NOTIFY_SMTP_PASS</td><td><span class="lvl">BẮT BUỘC</span></td><td>Gửi email báo cáo</td></tr>
-<tr><td class="code">ANTHROPIC_API_KEY</td><td><span class="lvl o">TUỲ CHỌN</span></td><td>Claude đọc, xác nhận dòng hàng; nên đặt trần chi phí</td></tr></table>
+<tr><td class="code">CLASPRC_JSON</td><td><span class="lvl">Bắt buộc</span></td><td>Cho GitHub đưa mã lên Apps Script</td></tr>
+<tr><td class="code">WT_URL</td><td><span class="lvl">Bắt buộc</span></td><td>Địa chỉ máy chủ để bot gửi dữ liệu về</td></tr>
+<tr><td class="code">WT_BOT_KEY</td><td><span class="lvl">Bắt buộc</span></td><td>Máy chủ chỉ nhận lệnh có khoá đúng (tự đặt, ít nhất 24 ký tự)</td></tr>
+<tr><td class="code">NOTIFY_SMTP_PASS</td><td><span class="lvl">Bắt buộc</span></td><td>Gửi email báo cáo</td></tr>
+<tr><td class="code">ANTHROPIC_API_KEY</td><td><span class="lvl o">Tuỳ chọn</span></td><td>Claude đọc, xác nhận dòng hàng; nên đặt trần chi phí</td></tr></table>
 <div class="pf" data-p="setup"><span class="ph">Các bước cài đặt</span></div>
 <div class="done"><span class="xk">Chạy thử 2 gói, hồ sơ nằm đúng thư mục trên Drive.</span><button class="mk" data-s="s5">Đã xong bước này</button></div></article>
 
 <article class="st" id="s6"><div class="no">Bước 6</div><h3>Thống nhất nguyên tắc dữ liệu</h3>
 <p>Dữ liệu đi qua 5 tầng. Mười nguyên tắc dưới đây giữ cho số liệu không trùng, không sai, không mất. Tải tệp CLAUDE.md và đặt vào kho máy chủ để Claude luôn làm theo.</p>
-<div class="tiers"><div><small>TẦNG 1</small><b>Tin thầu</b>Mỗi gói một dòng</div><div><small>TẦNG 2</small><b>Hồ sơ gốc</b>Tệp trên Drive, giữ nguyên</div><div><small>TẦNG 3</small><b>Bảng tổng</b>Mỗi mặt hàng một dòng</div><div><small>TẦNG 4</small><b>Kho phân tích</b>Đã làm sạch, đã xếp nhóm</div><div><small>TẦNG 5</small><b>Gói dữ liệu</b>Nén cho ứng dụng</div></div>
+<div class="tiers"><div><small>Tầng 1</small><b>Tin thầu</b>Mỗi gói một dòng</div><div><small>Tầng 2</small><b>Hồ sơ gốc</b>Tệp trên Drive, giữ nguyên</div><div><small>Tầng 3</small><b>Bảng tổng</b>Mỗi mặt hàng một dòng</div><div><small>Tầng 4</small><b>Kho phân tích</b>Đã làm sạch, đã xếp nhóm</div><div><small>Tầng 5</small><b>Gói dữ liệu</b>Nén cho ứng dụng</div></div>
 <div class="rules" id="rules"></div>
 <div class="allp"><button class="btn sm" id="dlRules" style="border-color:var(--l-line)"><svg><use href="#ic-dl"/></svg>Tải CLAUDE.md mẫu</button></div>
 <div class="done"><span class="xk">Tệp CLAUDE.md đã nằm trong kho máy chủ.</span><button class="mk" data-s="s6">Đã xong bước này</button></div></article>

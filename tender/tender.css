@@ -154,3 +154,4 @@ img{height:auto}
 .foot .soc .ic{width:18px;height:18px}
 .foot .soc a[data-soc=yt]:hover{color:#FF0000}.foot .soc a[data-soc=fb]:hover{color:#0866FF}
 @media (max-width:640px){.foot .soc{margin-left:0;width:100%}}
+.tiers small{letter-spacing:0;font-size:12.5px}
