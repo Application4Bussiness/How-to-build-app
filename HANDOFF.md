@@ -24,10 +24,10 @@ Cập nhật: 18/12/2026. Tài khoản / phiên sau đọc file này để làm 
 - Trang Theo dõi thầu: khối "Hệ thống làm gì cho bạn" 5 phần (tải dữ liệu · làm sạch lưu trữ · phân tích Tender Result · đối thủ · gửi đúng người), mỗi phần 2–4 ảnh thật, bấm ảnh nhỏ để đổi.
 - Biểu tượng: `assets/js/icons.js` (Lucide + Simple Icons), dùng `<svg class="ic"><use href="#i-…"/></svg>`. Mạng xã hội ở chân trang: điền đường dẫn vào SOCIAL trong store.js.
 - Luồng email (18/12/2026): `assets/js/lead.js` + `assets/css/lead.css` (trang hướng dẫn, trang giải pháp, trang chủ). Hướng dẫn khoá phần II–IV + nút sao chép / tải prompt;
-  khách nhập email ⇒ máy chủ gửi email có link `…/tender/?mo=<mã>` ⇒ bấm link ⇒ máy chủ kiểm mã ⇒ trang mở (nhớ trên máy, `localStorage afb_open`). Không gửi PDF (xem trên web để có hoạt ảnh).
+  phần I = Tổng quan (tính năng chính, hiệu quả, cách vận hành, không đánh số bước), hướng dẫn chi tiết 9 bước (phần II–IV) khoá; bấm vào (thẻ khoá, mục lục, menu) ⇒ hộp điền email ⇒ điền xong MỞ NGAY + cuộn tới đúng mục (người dùng chốt 18/12/2026); máy chủ gửi kèm email có link `…/tender/?mo=<mã>` để mở lại trên máy khác. Nhớ trên máy: `localStorage afb_open`. Không gửi PDF (xem trên web để có hoạt ảnh).
   Hết lượt Gmail ⇒ email "Chờ gửi", lịch mỗi giờ tự gửi bù. Khối "Nhận tin khi có ứng dụng mới" (`data-lead="sub"`). Link `?intro=1` ở trang chủ mở thẳng phim intro.
   Máy chủ: `_backend/lead/Code.gs` (gắn Google Sheet của người dùng, cài theo `_backend/lead/HUONG-DAN.md`); bản tin cập nhật gửi từ tab "Bản tin" (chừa 30 lượt / ngày cho khách mới).
-  `API` trong lead.js còn TRỐNG ⇒ trang chưa khoá. Người dùng gửi URL web app ⇒ điền API, tăng `lead.js?v=`.
+  `API` trong lead.js còn TRỐNG ⇒ trang vẫn khoá và mở được, email khách chỉ giữ trên máy khách (`afb_lead_q`, tự gửi khi có máy chủ); khối Nhận tin ẩn. Người dùng gửi URL web app ⇒ điền API, tăng `lead.js?v=`.
   Thử máy chủ: harness Node giả lập Sheet (scratchpad). Thử trang: route lead.js thay API bằng địa chỉ giả.
 - Còn dở: video giới thiệu sản phẩm Theo dõi thầu (kịch bản đã duyệt hướng: thu thập ⇒ lưu trữ ⇒ phân tích ⇒ gửi đúng người, ảnh app thật); thu tiền thật VietQR; ảnh thật cho 3 giải pháp "Sắp ra mắt".
 

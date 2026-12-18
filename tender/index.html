@@ -9,7 +9,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="AFB · Application for Business">
 <meta property="og:title" content="Hướng dẫn cài đặt hệ thống theo dõi thầu · AFB">
-<meta property="og:description" content="12 bước cài đặt hệ thống tự tìm gói thầu, tải hồ sơ, tổng hợp kết quả trúng thầu và gửi email mỗi sáng.">
+<meta property="og:description" content="9 bước cài đặt hệ thống tự tìm gói thầu, tải hồ sơ, tổng hợp kết quả trúng thầu và gửi email mỗi sáng.">
 <meta property="og:image" content="https://application4bussiness.github.io/How-to-build-app/assets/img/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -20,7 +20,7 @@
 <link rel="stylesheet" href="../assets/css/fonts.css">
 <link rel="stylesheet" href="../assets/css/base.css">
 <link rel="stylesheet" href="tender.css?v=8">
-<link rel="stylesheet" href="../assets/css/lead.css?v=1">
+<link rel="stylesheet" href="../assets/css/lead.css?v=2">
 </head>
 <body class="tender" data-page="theo-doi-thau">
 <script src="../assets/js/icons.js?v=1"></script>
@@ -40,9 +40,9 @@
     <div>
       <div class="kick">Hướng dẫn cài đặt</div>
       <h1>Cài đặt hệ thống theo dõi thầu cho doanh nghiệp của bạn</h1>
-      <p class="lead">Mỗi sáng, hệ thống tự tìm gói thầu mới, tải hồ sơ về Google Drive, tổng hợp kết quả trúng thầu và gửi email cho từng nhân viên kinh doanh. Bạn làm theo 12 bước dưới đây, giao việc cho Claude Code bằng tiếng Việt. Cài đặt lần đầu mất khoảng 2–3 giờ.</p>
+      <p class="lead">Mỗi sáng, hệ thống tự tìm gói thầu mới, tải hồ sơ về Google Drive, tổng hợp kết quả trúng thầu và gửi email cho từng nhân viên kinh doanh. Trang này giới thiệu tính năng chính và cách hệ thống vận hành, kèm hướng dẫn cài đặt chi tiết 9 bước. Cài đặt lần đầu mất khoảng 2–3 giờ.</p>
       <p class="ver">Phiên bản 1.2 · cập nhật 18/12/2026</p>
-      <div class="cta"><a class="btn pri" href="#s1">Bắt đầu bước 1<svg><use href="#ic-arrow"/></svg></a><button class="btn" id="allPrompts"><svg><use href="#ic-dl"/></svg>Tải trọn bộ prompt</button></div>
+      <div class="cta"><a class="btn pri" href="#p1">Xem tổng quan<svg><use href="#ic-arrow"/></svg></a><button class="btn" id="allPrompts"><svg><use href="#ic-dl"/></svg>Tải trọn bộ prompt</button></div>
     </div>
     <figure class="dev"><div class="scr" id="scr"><img src="media/b01.webp" alt="Ứng dụng phân tích kết quả trúng thầu" width="1500" height="937"></div><figcaption>Ứng dụng phân tích sau khi xây xong. Số liệu từ kết quả trúng thầu công khai.</figcaption></figure>
   </div>
@@ -50,24 +50,24 @@
 
 <div class="wrap lay">
 <aside class="side">
-  <div class="prog"><b id="pgT">0 / 12 bước</b><small>Tiến độ lưu trên máy này</small><div class="pbar"><i id="pgB"></i></div></div>
+  <div class="prog"><b id="pgT">0 / 9 bước</b><small>Tiến độ lưu trên máy này</small><div class="pbar"><i id="pgB"></i></div></div>
   <ol class="toc" id="toc"></ol>
 </aside>
 <main id="main">
 
-<section class="part" id="p1"><div class="pk">Phần I</div><h2>Hiểu hệ thống trước khi xây</h2><p>Hệ thống làm gì, chạy lúc nào, gồm những phần nào. Đọc phần này một lần để các bước sau trở nên dễ hiểu.</p>
-<article class="st" id="s1"><div class="no">Bước 1</div><h3>Hệ thống làm thay bạn bốn việc</h3>
+<section class="part" id="p1"><div class="pk">Phần I</div><h2>Tổng quan hệ thống</h2><p>Tính năng chính, hiệu quả so với làm thủ công và cách hệ thống vận hành mỗi ngày.</p>
+<article class="st" id="s1"><div class="no">Tính năng chính</div><h3>Hệ thống làm thay bạn bốn việc</h3>
 <p>Mỗi ngày, nhân viên kinh doanh vẫn phải vào cổng đấu thầu tìm gói mới, tải hồ sơ, chép số liệu ra bảng tính rồi báo cho nhau. Hệ thống trong chuyên đề này làm thay toàn bộ chuỗi việc đó.</p>
 <div class="cards4"><div><b>Tự lấy tin thầu</b><span>Mỗi sáng, bot vào muasamcong tìm gói mới của các bệnh viện bạn theo dõi.</span></div><div><b>Tự tải hồ sơ</b><span>Thông báo mời thầu, biên bản mở thầu, danh sách hàng hóa trúng thầu được lưu về Google Drive, mỗi gói một thư mục.</span></div><div><b>Tự tổng hợp</b><span>Mọi mặt hàng trúng thầu gộp vào một bảng: hãng nào, giá bao nhiêu, ai trúng, ở tỉnh nào.</span></div><div><b>Tự báo cáo</b><span>7:20 sáng, mỗi nhân viên nhận email tin thầu của tỉnh mình phụ trách. Không có tin thì không gửi.</span></div></div>
 <div class="pf" data-p="intro"><span class="ph">Một ngày làm việc của hệ thống</span></div>
-<div class="done"><span class="xk">Bạn hình dung được hành trình của một gói thầu, từ lúc bệnh viện đăng đến lúc email tới điện thoại.</span><button class="mk" data-s="s1">Đã xong bước này</button></div></article>
+</article>
 
-<article class="st" id="s2"><div class="no">Bước 2</div><h3>Tiết kiệm bao nhiêu so với làm thủ công</h3>
+<article class="st" id="s2"><div class="no">Hiệu quả</div><h3>Tiết kiệm bao nhiêu so với làm thủ công</h3>
 <p>Phần lớn thời gian tiết kiệm được đến từ ba chỗ: không phải tìm gói, không phải tải và đổi tên tệp, không phải chép số liệu sang bảng tổng. Bảng dưới đây so sánh từng việc.</p>
 <div class="pf" data-p="gain"><span class="ph">So sánh thời gian</span></div>
-<div class="done"><span class="xk">Bạn biết việc nào trong nhóm mình đang tốn thời gian nhất.</span><button class="mk" data-s="s2">Đã xong bước này</button></div></article>
+</article>
 
-<article class="st" id="s3"><div class="no">Bước 3</div><h3>Các quy trình tự chạy phía sau</h3>
+<article class="st" id="s3"><div class="no">Cách vận hành</div><h3>Các quy trình tự chạy phía sau</h3>
 <p>Mỗi quy trình là một tệp lịch trong kho mã. Đến giờ, GitHub (hoặc Google) cấp một máy tạm, chạy chương trình, xong tự tắt. Kết quả và lỗi của từng lượt xem ở thẻ Actions của kho.</p>
 <table class="tb"><tr><th>Quy trình</th><th>Chạy lúc (ví dụ)</th><th>Thực sự làm gì</th></tr>
 <tr><td><b>Bot tìm gói mới</b><br><small>GitHub Actions</small></td><td>6:00 và 12:30</td><td>Mở Chrome không hiện cửa sổ, vào muasamcong, tìm từng bệnh viện trong danh sách theo dõi, gửi số gói chưa có về máy chủ.</td></tr>
@@ -77,11 +77,11 @@
 <tr><td><b>Email buổi sáng</b><br><small>GitHub Actions</small></td><td>7:20, thứ Hai – thứ Bảy</td><td>Lọc dữ liệu mới 24 giờ theo tỉnh, nhóm hàng của từng người nhận, dựng email và gửi.</td></tr>
 <tr><td><b>Tiện ích Chrome</b><br><small>Máy văn phòng</small></td><td>Mỗi phút, khi máy bật</td><td>Nhận việc từ máy chủ, nhờ VNeGP Agent tải hồ sơ mời thầu và quyết định phê duyệt, hai loại tệp bot không tải được.</td></tr></table>
 <div class="note"><b>Giờ chạy không cố định.</b> Muốn đổi, nhắn Claude Code: "Đổi bot tìm gói sang 5:30, 11:00 và 15:00; email buổi sáng chuyển sang 7:00." Claude sửa tệp lịch và gửi đề xuất thay đổi; bạn đồng ý là áp dụng từ lượt sau. Cần chạy ngay thì bấm Run workflow ở thẻ Actions.</div>
-<div class="done"><span class="xk">Bạn biết mỗi việc chạy ở đâu và xem nhật ký ở đâu.</span><button class="mk" data-s="s3">Đã xong bước này</button></div></article>
+</article>
 </section>
 
 <section class="part" id="p2"><div class="pk">Phần II</div><h2>Chuẩn bị cấu hình, chi phí, cài đặt và dữ liệu</h2><p>Chọn cấu hình phù hợp ngân sách, làm 9 hạng mục cài đặt một lần, thống nhất nguyên tắc dữ liệu và khai báo nhóm hàng của công ty.</p>
-<article class="st" id="s4"><div class="no">Bước 4</div><h3>Chọn cấu hình và ước tính chi phí</h3>
+<article class="st" id="s4"><div class="no">Bước 1</div><h3>Chọn cấu hình và ước tính chi phí</h3>
 <p>Nền tảng luôn cần: tài khoản Google, GitHub và gói Claude có Claude Code. Bốn phần còn lại là tuỳ chọn. Bật, tắt từng phần để xem hệ thống làm được gì và tốn bao nhiêu mỗi tháng.</p>
 <div class="note must"><b>Bản tin Báo Đấu thầu là dịch vụ trả phí, phải mua mới có.</b> Đây là nguồn tin toàn quốc duy nhất trong hướng dẫn. Không mua thì bot vẫn quét được, nhưng chỉ thấy gói của các bệnh viện có trong danh sách theo dõi.</div>
 <div class="mx" id="mx">
@@ -103,7 +103,7 @@
 <p>Không dùng Claude API vẫn có đủ luồng thu thập, bảng tổng, thị phần, email kết quả trúng thầu. Phần mất đi: không tự xác nhận dòng hàng trong hồ sơ mời thầu (dễ nhận nhầm, ví dụ "chỉ" trong "chỉ định") và không tách được bảng hàng hóa từ hồ sơ scan. Bật sau lúc nào cũng được, chỉ cần thêm khoá.</p>
 <div class="done"><span class="xk">Bạn đã chọn cấu hình và biết chi phí mỗi tháng.</span><button class="mk" data-s="s4">Đã xong bước này</button></div></article>
 
-<article class="st" id="s5"><div class="no">Bước 5</div><h3>Cài đặt ban đầu, 9 hạng mục làm một lần</h3>
+<article class="st" id="s5"><div class="no">Bước 2</div><h3>Cài đặt ban đầu, 9 hạng mục làm một lần</h3>
 <p>Làm theo thứ tự. Mỗi hạng mục có một dấu hiệu "xong" rõ ràng để bạn biết đã làm đúng.</p>
 <table class="tb"><tr><th>#</th><th>Hạng mục</th><th>Kiểm tra</th></tr>
 <tr><td>1</td><td><b>Tài khoản Google cho hệ thống</b><br>Một tài khoản riêng đứng tên mọi bảng tính, thư mục, chương trình</td><td>Có mật khẩu ứng dụng 16 ký tự</td></tr>
@@ -125,14 +125,14 @@
 <div class="pf" data-p="setup"><span class="ph">Các bước cài đặt</span></div>
 <div class="done"><span class="xk">Chạy thử 2 gói, hồ sơ nằm đúng thư mục trên Drive.</span><button class="mk" data-s="s5">Đã xong bước này</button></div></article>
 
-<article class="st" id="s6"><div class="no">Bước 6</div><h3>Thống nhất nguyên tắc dữ liệu</h3>
+<article class="st" id="s6"><div class="no">Bước 3</div><h3>Thống nhất nguyên tắc dữ liệu</h3>
 <p>Dữ liệu đi qua 5 tầng. Mười nguyên tắc dưới đây giữ cho số liệu không trùng, không sai, không mất. Tải tệp CLAUDE.md và đặt vào kho máy chủ để Claude luôn làm theo.</p>
 <div class="tiers"><div><small>Tầng 1</small><b>Tin thầu</b>Mỗi gói một dòng</div><div><small>Tầng 2</small><b>Hồ sơ gốc</b>Tệp trên Drive, giữ nguyên</div><div><small>Tầng 3</small><b>Bảng tổng</b>Mỗi mặt hàng một dòng</div><div><small>Tầng 4</small><b>Kho phân tích</b>Đã làm sạch, đã xếp nhóm</div><div><small>Tầng 5</small><b>Gói dữ liệu</b>Nén cho ứng dụng</div></div>
 <div class="rules" id="rules"></div>
 <div class="allp"><button class="btn sm" id="dlRules" style="border-color:var(--l-line)"><svg><use href="#ic-dl"/></svg>Tải CLAUDE.md mẫu</button></div>
 <div class="done"><span class="xk">Tệp CLAUDE.md đã nằm trong kho máy chủ.</span><button class="mk" data-s="s6">Đã xong bước này</button></div></article>
 
-<article class="st" id="s7"><div class="no">Bước 7</div><h3>Khai báo nhóm hàng của công ty</h3>
+<article class="st" id="s7"><div class="no">Bước 4</div><h3>Khai báo nhóm hàng của công ty</h3>
 <p>Cổng đấu thầu có gói của mọi ngành. Hệ thống cần biết công ty bạn bán gì để chỉ báo đúng nhóm hàng đó. Nhóm hàng được khai báo bằng một bảng từ khoá trong bảng tính, sửa lúc nào cũng được, không cần sửa mã.</p>
 <div class="cards4"><div><b>Đã có danh mục sản phẩm, kết quả trúng thầu cũ</b><span>Đưa 2 tệp cho Claude. Tên hàng trong kết quả cũ là nguồn từ khoá tốt nhất, vì đó chính là cách bệnh viện viết. Mục tiêu là ít nhất 95% dòng cũ được xếp đúng nhóm.</span></div><div><b>Chưa có dữ liệu gì</b><span>Liệt kê bằng lời các mặt hàng công ty bán. Claude đề xuất nhóm, từ khoá, từ loại trừ, rồi chạy thử trên kết quả 3 tháng của 10 bệnh viện lớn để bạn soát.</span></div></div>
 <div class="pf" data-p="scope"><span class="ph">Khoanh vùng nhóm hàng</span></div>
@@ -141,7 +141,7 @@
 </section>
 
 <section class="part" id="p3"><div class="pk">Phần III</div><h2>Xây dữ liệu, email và ứng dụng</h2><p>Ba luồng, xây lần lượt. Mỗi luồng có hình minh hoạ, ảnh thật và prompt để giao việc cho Claude Code.</p>
-<article class="st" id="s8"><div class="no">Bước 8</div><h3>Thu thập dữ liệu thầu</h3>
+<article class="st" id="s8"><div class="no">Bước 5</div><h3>Thu thập dữ liệu thầu</h3>
 <p>Luồng này gồm ba việc nối tiếp: lấy danh sách gói mới, tải hồ sơ từng gói, gộp thành bảng tổng.</p>
 <div class="pf" data-p="r1"><span class="ph">Luồng thu thập dữ liệu</span></div>
 <h4>1.1 Lấy danh sách gói mới mỗi ngày</h4>
@@ -165,27 +165,27 @@
 <div class="prs" data-pr="list,dl,ext,merge"></div>
 <div class="done"><span class="xk">Bảng tổng có dòng mới sau một lượt bot chạy.</span><button class="mk" data-s="s8">Đã xong bước này</button></div></article>
 
-<article class="st" id="s9"><div class="no">Bước 9</div><h3>Email báo cáo mỗi sáng</h3>
+<article class="st" id="s9"><div class="no">Bước 6</div><h3>Email báo cáo mỗi sáng</h3>
 <p>Nhân viên kinh doanh cần biết tin thầu mới của tỉnh mình mà không phải mở bảng tính. Mỗi người nhận một email gồm 4 phần, lọc theo tỉnh và nhóm hàng họ phụ trách.</p>
 <div class="pf" data-p="r2"><span class="ph">Email buổi sáng</span></div>
 <div class="shots one"><figure><img src="media/b21.webp" alt="" loading="lazy" style="max-width:560px;margin:auto"><figcaption>Mẫu email buổi sáng</figcaption></figure></div>
 <div class="prs" data-pr="mail"></div>
 <div class="done"><span class="xk">Bạn nhận được email thử của chính mình.</span><button class="mk" data-s="s9">Đã xong bước này</button></div></article>
 
-<article class="st" id="s10"><div class="no">Bước 10</div><h3>Ứng dụng phân tích kết quả thầu</h3>
+<article class="st" id="s10"><div class="no">Bước 7</div><h3>Ứng dụng phân tích kết quả thầu</h3>
 <p>Đây là nơi nhân viên dùng hằng ngày. Mã ứng dụng nằm ở kho công khai nên không chứa dữ liệu. Nhân viên đăng nhập bằng email công ty và mã 6 số, mỗi máy nhập một lần. Dữ liệu được nén thành một gói nên ứng dụng mở rất nhanh.</p>
 <div class="pf" data-p="r3"><span class="ph">Ứng dụng nhận dữ liệu</span></div>
 <div class="prs" data-pr="app1,app2"></div>
 <div class="done"><span class="xk">Đăng nhập được trên điện thoại và thấy số liệu.</span><button class="mk" data-s="s10">Đã xong bước này</button></div></article>
 
-<article class="st" id="s11"><div class="no">Bước 11</div><h3>Tám chức năng của ứng dụng</h3>
+<article class="st" id="s11"><div class="no">Bước 8</div><h3>Tám chức năng của ứng dụng</h3>
 <p>Thị trường sản phẩm, bản đồ, tiến độ thầu, theo dõi gói thầu, chủ đầu tư, nhà thầu, đối thủ, thông số kỹ thuật. Bấm từng bước bên dưới để xem mỗi chức năng trả lời câu hỏi gì.</p>
 <div class="pf" data-p="tour"><span class="ph">Tham quan ứng dụng</span></div>
 <div class="done"><span class="xk">Mỗi người trong nhóm biết chức năng mình dùng nhiều nhất.</span><button class="mk" data-s="s11">Đã xong bước này</button></div></article>
 </section>
 
 <section class="part" id="p4"><div class="pk">Phần IV</div><h2>Vận hành và mở rộng</h2>
-<article class="st" id="s12"><div class="no">Bước 12</div><h3>Làm việc với Claude Code hằng tuần</h3>
+<article class="st" id="s12"><div class="no">Bước 9</div><h3>Làm việc với Claude Code hằng tuần</h3>
 <div class="cards4"><div><b>Viết prompt theo 3 phần</b><span>Bối cảnh · Việc cần làm (đánh số) · Cách kiểm tra. Càng cụ thể, Claude làm càng đúng.</span></div><div><b>Luôn chạy thử trước</b><span>"Chạy thử với 2 gói, chưa ghi dữ liệu thật, gửi tôi nhật ký." Đúng rồi mới bật tự động.</span></div><div><b>Ghi quy tắc vào CLAUDE.md</b><span>Điều đã thống nhất chỉ cần dặn một lần, Claude nhớ ở mọi lần sau.</span></div><div><b>Không dán mật khẩu vào chat</b><span>Khoá chỉ cất ở Khoá bí mật của GitHub và Thuộc tính tập lệnh của Apps Script.</span></div><div><b>Mỗi tuần xem nhanh một lần</b><span>Thẻ Actions trên GitHub: có dấu đỏ thì chép lỗi gửi Claude, nhờ sửa.</span></div><div><b>Mở rộng dần</b><span>Bắt đầu với 10–20 bệnh viện, chạy ổn rồi mới thêm bệnh viện, thêm nhóm sản phẩm.</span></div></div>
 <div class="done"><span class="xk">Hệ thống chạy ổn một tuần liền.</span><button class="mk" data-s="s12">Đã xong bước này</button></div></article>
 <section class="ts" id="loi"><h3>Khi gặp lỗi</h3>
@@ -204,7 +204,7 @@
 <footer class="foot"><div class="wrap"><a class="brand" href="../"><svg class="lgo"><use href="#lg"/></svg><span><b>AFB</b><small>Application for Business</small></span></a><span>Hướng dẫn cài đặt · Theo dõi thầu · phiên bản 1.2, cập nhật 18/12/2026</span><div class="soc"><span>Theo dõi AFB</span><a data-soc="yt" aria-label="YouTube"><svg class="ic"><use href="#b-youtube"/></svg></a><a data-soc="fb" aria-label="Facebook"><svg class="ic"><use href="#b-facebook"/></svg></a><a data-soc="tt" aria-label="TikTok"><svg class="ic"><use href="#b-tiktok"/></svg></a></div></div></footer>
 <div class="toast" id="toast"></div>
 <script src="prompts.js?v=2" defer></script>
-<script src="tender.js?v=5" defer></script>
-<script src="../assets/js/lead.js?v=3" defer></script>
+<script src="tender.js?v=6" defer></script>
+<script src="../assets/js/lead.js?v=4" defer></script>
 </body>
 </html>
