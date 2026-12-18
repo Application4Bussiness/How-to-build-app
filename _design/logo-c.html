@@ -1,0 +1,72 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8">
+<link rel="stylesheet" href="../assets/css/fonts.css">
+<style>
+body{margin:0;background:#0B0D11;font-family:'BVP',sans-serif;color:#EEECE6;width:1800px}
+h1{font-size:30px;margin:0;padding:44px 56px 6px;letter-spacing:-.02em}
+.sub{color:#9CA1A9;padding:0 56px 30px;font-size:16px}
+.row{display:grid;grid-template-columns:110px 220px 1fr 1fr 150px;gap:26px;align-items:center;padding:28px 56px;border-top:1px solid rgba(255,255,255,.08)}
+.k{font-size:54px;font-weight:700;color:#E8A75C;letter-spacing:-.04em}
+.k small{display:block;font-size:14px;color:#9CA1A9;font-weight:500;letter-spacing:0;margin-top:4px;line-height:1.4}
+.icon{width:180px;height:180px;border-radius:44px;display:grid;place-items:center;box-shadow:0 30px 60px rgba(0,0,0,.5);background:linear-gradient(145deg,#1C212B,#07080B);--bg:#11141B;color:#F4F1EA}
+.dark,.light{border-radius:22px;height:200px;display:flex;align-items:center;justify-content:center;gap:22px}
+.dark{background:#07080B;border:1px solid rgba(255,255,255,.08);--bg:#07080B;color:#F4F1EA}
+.light{background:#F6F4EF;--bg:#F6F4EF;color:#14171C}
+.wm{line-height:1}.wm b{display:block;font-size:40px;letter-spacing:-.035em;font-weight:700}
+.wm span{display:block;font-size:14px;letter-spacing:.32em;text-transform:uppercase;margin-top:9px;font-weight:600}
+.dark .wm span{color:#E8A75C}.light .wm span{color:#9A6122}
+.sm{display:grid;gap:16px;justify-items:center}
+.sm .i64{width:64px;height:64px;border-radius:16px;display:grid;place-items:center;background:linear-gradient(145deg,#1C212B,#07080B);--bg:#11141B;color:#F4F1EA}
+.sm .i32{width:32px;height:32px;border-radius:8px;display:grid;place-items:center;background:linear-gradient(145deg,#1C212B,#07080B);--bg:#11141B;color:#F4F1EA}
+.sm small{font-size:12px;color:#9CA1A9}
+.note{grid-column:2/6;color:#9CA1A9;font-size:15px;margin-top:-10px}.note b{color:#EEECE6}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute"><defs>
+ <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FBE3B8"/><stop offset=".45" stop-color="#E8A75C"/><stop offset="1" stop-color="#A9672A"/></linearGradient>
+ <radialGradient id="ball" cx=".36" cy=".32" r=".75"><stop offset="0" stop-color="#FFE9C7"/><stop offset=".35" stop-color="#E8A75C"/><stop offset=".8" stop-color="#8E5420"/><stop offset="1" stop-color="#5E3512"/></radialGradient>
+ <radialGradient id="glow"><stop offset="0" stop-color="#FFF1DC"/><stop offset=".3" stop-color="#F2C27F"/><stop offset="1" stop-color="#E8A75C" stop-opacity="0"/></radialGradient>
+</defs>
+ <!-- C1: nét đơn, quỹ đạo vòng ra sau -->
+ <symbol id="c1" viewBox="0 0 100 100"><g transform="rotate(-22 50 50)">
+  <path d="M4 50 A46 15 0 0 1 96 50" fill="none" stroke="currentColor" stroke-width="4.2" opacity=".45"/>
+ </g>
+  <circle cx="50" cy="50" r="28" fill="var(--bg)" stroke="currentColor" stroke-width="4.2"/>
+  <path d="M27 40 Q50 31 73 40" fill="none" stroke="currentColor" stroke-width="2.4" opacity=".35"/>
+  <path d="M25 56 Q50 66 75 56" fill="none" stroke="currentColor" stroke-width="2.4" opacity=".35"/>
+ <g transform="rotate(-22 50 50)">
+  <path d="M4 50 A46 15 0 0 0 96 50" fill="none" stroke="currentColor" stroke-width="4.2"/>
+  <circle cx="84" cy="59.5" r="11" fill="url(#glow)"/><circle cx="84" cy="59.5" r="4.6" fill="#FFF4E3"/>
+ </g></symbol>
+ <!-- C2: quả cầu vàng đặc, quỹ đạo cắt trước -->
+ <symbol id="c2" viewBox="0 0 100 100"><g transform="rotate(-22 50 50)">
+  <path d="M5 50 A45 14 0 0 1 95 50" fill="none" stroke="currentColor" stroke-width="3.6" opacity=".4"/></g>
+  <circle cx="50" cy="50" r="29" fill="url(#ball)"/>
+ <g transform="rotate(-22 50 50)">
+  <path d="M5 50 A45 14 0 0 0 95 50" fill="none" stroke="var(--bg)" stroke-width="8.5"/>
+  <path d="M5 50 A45 14 0 0 0 95 50" fill="none" stroke="currentColor" stroke-width="3.6"/>
+  <circle cx="22" cy="60" r="4.2" fill="currentColor"/>
+ </g></symbol>
+ <!-- C3: quả cầu hạt dữ liệu (dựng bằng JS) -->
+ <symbol id="c3" viewBox="0 0 100 100"><g transform="rotate(-22 50 50)">
+  <path d="M4 50 A46 15 0 0 1 96 50" fill="none" stroke="currentColor" stroke-width="3.4" opacity=".4"/></g>
+  <circle cx="50" cy="50" r="29" fill="var(--bg)"/>
+  <g id="dots"></g>
+ <g transform="rotate(-22 50 50)">
+  <path d="M4 50 A46 15 0 0 0 96 50" fill="none" stroke="url(#gold)" stroke-width="3.4"/>
+  <circle cx="84" cy="59.5" r="11" fill="url(#glow)"/><circle cx="84" cy="59.5" r="4.6" fill="#FFF4E3"/>
+ </g></symbol>
+</svg>
+<h1>Logo hướng C: quả cầu dữ liệu, 3 biến thể liền mạch</h1>
+<div class="sub">Quỹ đạo vòng ra sau quả cầu (nửa sau bị che, nửa trước cắt ngang), cùng độ dày nét. Cột phải: cỡ 64 px và 32 px để thử độ dễ nhận ra.</div>
+<div id="rows"></div>
+<script>
+// hạt trên mặt cầu cho C3
+const g=document.getElementById('dots');let h='';const N=150;
+for(let i=0;i<N;i++){const y=1-(i+.5)/N*2,r=Math.sqrt(1-y*y),t=i*2.399963,x=Math.cos(t)*r,z=Math.sin(t)*r;
+ const ry=.35,xr=x*Math.cos(ry)+z*Math.sin(ry),zr=-x*Math.sin(ry)+z*Math.cos(ry),rx=-.25,yr=y*Math.cos(rx)-zr*Math.sin(rx),z2=y*Math.sin(rx)+zr*Math.cos(rx);
+ if(z2>0.05)continue;const f=(-z2);h+='<circle cx="'+(50+xr*27).toFixed(2)+'" cy="'+(50-yr*27).toFixed(2)+'" r="'+(0.9+f*1.5).toFixed(2)+'" fill="'+(f>.5?'#F2C27F':'currentColor')+'" opacity="'+(.35+.65*f).toFixed(2)+'"/>'}
+g.innerHTML=h;
+const V=[['C1','Nét đơn','Một nét đều cho cả quả cầu và quỹ đạo, hai đường vĩ tuyến mờ tạo khối. Gọn, sang, dễ in một màu.'],
+['C2','Quả cầu vàng','Quả cầu vàng đặc có ánh sáng, quỹ đạo cắt ngang phía trước với một khe hở cùng màu nền. Nổi bật nhất ở cỡ nhỏ, hợp làm biểu tượng ứng dụng.'],
+['C3','Hạt dữ liệu','Quả cầu làm từ các hạt, giống hệt cảnh 3D mở đầu, quỹ đạo vàng và điểm sáng. Đồng bộ nhất với phim intro; ở 32 px các hạt nhoè thành khối.']];
+document.getElementById('rows').innerHTML=V.map((v,i)=>{const u='<use href="#c'+(i+1)+'"/>';return '<div class="row"><div class="k">'+v[0]+'<small>'+v[1]+'</small></div><div class="icon"><svg width="128" height="128">'+u+'</svg></div><div class="dark"><svg width="92" height="92">'+u+'</svg><div class="wm"><b>Application</b><span>for Business</span></div></div><div class="light"><svg width="92" height="92">'+u+'</svg><div class="wm"><b>Application</b><span>for Business</span></div></div><div class="sm"><div class="i64"><svg width="46" height="46">'+u+'</svg></div><div class="i32"><svg width="24" height="24">'+u+'</svg></div><small>64 · 32 px</small></div><div class="note"><b>'+v[0]+':</b> '+v[2]+'</div></div>'}).join('');
+</script></body></html>

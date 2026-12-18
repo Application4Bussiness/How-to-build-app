@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Chuyên đề 01 · Đấu thầu và thị trường — AFB · Application for Business</title>
+<meta name="description" content="Hướng dẫn từng bước xây hệ thống theo dõi gói thầu: tự lấy tin, tải hồ sơ, tổng hợp kết quả trúng thầu, email mỗi sáng và ứng dụng phân tích.">
+<meta name="theme-color" content="#07080B">
+<link rel="stylesheet" href="../assets/css/fonts.css">
+<link rel="stylesheet" href="../assets/css/base.css">
+<link rel="stylesheet" href="tender.css">
+</head>
+<body class="tender">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="lg" viewBox="0 0 100 100"><defs><radialGradient id="lgBall" cx=".36" cy=".32" r=".75"><stop offset="0" stop-color="#FFE9C7"/><stop offset=".35" stop-color="#E8A75C"/><stop offset=".8" stop-color="#8E5420"/><stop offset="1" stop-color="#5E3512"/></radialGradient></defs><g transform="rotate(-22 50 50)"><path d="M5 50 A45 14 0 0 1 95 50" fill="none" stroke="currentColor" stroke-width="3.6" opacity=".4"/></g><circle cx="50" cy="50" r="29" fill="url(#lgBall)"/><g transform="rotate(-22 50 50)"><path d="M5 50 A45 14 0 0 0 95 50" fill="none" stroke="var(--bg,#07080B)" stroke-width="8.5"/><path d="M5 50 A45 14 0 0 0 95 50" fill="none" stroke="currentColor" stroke-width="3.6"/><circle cx="22" cy="60" r="4.2" fill="currentColor"/></g></symbol>
+ <symbol id="ic-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+ <symbol id="ic-dl" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+<header class="top solid"><div class="wrap">
+  <a class="brand" href="../"><svg class="lgo"><use href="#lg"/></svg><span><b>AFB</b><small>Application for Business</small></span></a>
+  <nav class="nav"><a href="../#chuyen-de">Chuyên đề</a><a href="#p1">Tổng quan</a><a href="#p2">Chuẩn bị</a><a href="#p3">Xây dựng</a><a href="#p4">Vận hành</a></nav>
+</div></header>
+
+<section class="th">
+  <div class="bc wrap"><a href="../">Trang chủ</a> / <a href="../#chuyen-de">Chuyên đề</a> / Đấu thầu và thị trường</div>
+  <div class="wrap">
+    <div>
+      <div class="kick">Chuyên đề 01 · Đấu thầu và thị trường</div>
+      <h1>Hệ thống theo dõi thầu và ứng dụng phân tích kết quả trúng thầu</h1>
+      <p class="lead">Mỗi sáng, hệ thống tự tìm gói thầu mới, tải hồ sơ về Google Drive, gộp kết quả trúng thầu thành một bảng sạch và gửi email cho từng nhân viên kinh doanh. Bạn giao việc cho Claude Code bằng tiếng Việt theo 12 bước dưới đây.</p>
+      <div class="stats"><div><b>12</b>bước</div><div><b>10</b>prompt sao chép được</div><div><b>2–3 giờ</b>cài đặt ban đầu</div></div>
+      <div class="cta"><a class="btn pri" href="#s1">Bắt đầu bước 1<svg><use href="#ic-arrow"/></svg></a><button class="btn" id="allPrompts"><svg><use href="#ic-dl"/></svg>Tải trọn bộ prompt</button></div>
+    </div>
+    <figure class="dev"><div class="scr" id="scr"><img src="media/b01.webp" alt="Ứng dụng phân tích kết quả trúng thầu" width="1500" height="937"></div><figcaption>Ứng dụng phân tích sau khi xây xong. Số liệu từ kết quả trúng thầu công khai; tên hãng, nhà thầu đã ẩn danh.</figcaption></figure>
+  </div>
+</section>
+
+<div class="wrap lay">
+<aside class="side">
+  <div class="prog"><b id="pgT">0 / 12 bước</b><small>Tiến độ lưu trên máy này</small><div class="pbar"><i id="pgB"></i></div></div>
+  <ol class="toc" id="toc"></ol>
+</aside>
+<main id="main">
+
+<section class="part" id="p1"><div class="pk">Phần I</div><h2>Hiểu hệ thống trước khi xây</h2><p>Hệ thống làm gì, chạy lúc nào, gồm những phần nào. Đọc phần này một lần để các bước sau trở nên dễ hiểu.</p>
+<article class="st" id="s1"><div class="no">Bước 1</div><h3>Hệ thống làm thay bạn bốn việc</h3>
+<p>Mỗi ngày, nhân viên kinh doanh vẫn phải vào cổng đấu thầu tìm gói mới, tải hồ sơ, chép số liệu ra bảng tính rồi báo cho nhau. Hệ thống trong chuyên đề này làm thay toàn bộ chuỗi việc đó.</p>
+<div class="cards4"><div><b>Tự lấy tin thầu</b><span>Mỗi sáng, bot vào muasamcong tìm gói mới của các bệnh viện bạn theo dõi.</span></div><div><b>Tự tải hồ sơ</b><span>Thông báo mời thầu, biên bản mở thầu, danh sách hàng hóa trúng thầu được lưu về Google Drive, mỗi gói một thư mục.</span></div><div><b>Tự tổng hợp</b><span>Mọi mặt hàng trúng thầu gộp vào một bảng: hãng nào, giá bao nhiêu, ai trúng, ở tỉnh nào.</span></div><div><b>Tự báo cáo</b><span>7:20 sáng, mỗi nhân viên nhận email tin thầu của tỉnh mình phụ trách. Không có tin thì không gửi.</span></div></div>
+<div class="pf" data-p="intro"><span class="ph">Hoạt ảnh: một ngày làm việc của hệ thống</span></div>
+<div class="done"><span class="xk"><b>Xong khi:</b> bạn hình dung được hành trình của một gói thầu, từ lúc bệnh viện đăng đến lúc email tới điện thoại.</span><button class="mk" data-s="s1">Đánh dấu đã xong</button></div></article>
+
+<article class="st" id="s2"><div class="no">Bước 2</div><h3>Hiệu quả so với làm tay</h3>
+<p>Phần lớn thời gian tiết kiệm được đến từ ba chỗ: không phải tìm gói, không phải tải và đổi tên tệp, không phải chép số liệu sang bảng tổng. Hoạt ảnh dưới đây so sánh từng việc.</p>
+<div class="pf" data-p="gain"><span class="ph">Hoạt ảnh: so sánh thời gian</span></div>
+<div class="done"><span class="xk"><b>Xong khi:</b> bạn biết việc nào trong nhóm mình đang tốn thời gian nhất.</span><button class="mk" data-s="s2">Đánh dấu đã xong</button></div></article>
+
+<article class="st" id="s3"><div class="no">Bước 3</div><h3>Các quy trình tự chạy phía sau</h3>
+<p>Mỗi quy trình là một tệp lịch trong kho mã. Đến giờ, GitHub (hoặc Google) cấp một máy tạm, chạy chương trình, xong tự tắt. Kết quả và lỗi của từng lượt xem ở thẻ Actions của kho.</p>
+<table class="tb"><tr><th>Quy trình</th><th>Chạy lúc (ví dụ)</th><th>Thực sự làm gì</th></tr>
+<tr><td><b>Bot tìm gói mới</b><br><small>GitHub Actions</small></td><td>6:00 và 12:30</td><td>Mở Chrome không hiện cửa sổ, vào muasamcong, tìm từng bệnh viện trong danh sách theo dõi, gửi số gói chưa có về máy chủ.</td></tr>
+<tr><td><b>Đọc bản tin</b><br><small>Apps Script · cần gói Báo Đấu thầu</small></td><td>17:00</td><td>Đọc email bản tin trong hộp thư hệ thống, tách từng gói, ghi gói chưa có.</td></tr>
+<tr><td><b>Bot tải hồ sơ</b><br><small>GitHub Actions</small></td><td>5 phút một lần</td><td>Hỏi máy chủ gói nào chờ tải, mở trang gói, tải thông báo mời thầu, biên bản, xuất Excel hàng hóa và nhà thầu.</td></tr>
+<tr><td><b>Gộp và làm sạch</b><br><small>Apps Script</small></td><td>15 phút một lần</td><td>Gộp các tệp hàng hóa mới vào bảng tổng, thống nhất tên hãng, đơn vị, số lượng, xếp nhóm sản phẩm theo bảng từ khoá.</td></tr>
+<tr><td><b>Email buổi sáng</b><br><small>GitHub Actions</small></td><td>7:20, thứ Hai – thứ Bảy</td><td>Lọc dữ liệu mới 24 giờ theo tỉnh, nhóm hàng của từng người nhận, dựng email và gửi.</td></tr>
+<tr><td><b>Tiện ích Chrome</b><br><small>Máy văn phòng</small></td><td>Mỗi phút, khi máy bật</td><td>Nhận việc từ máy chủ, nhờ VNeGP Agent tải tệp đính kèm mà bot không tải được.</td></tr></table>
+<div class="note"><b>Giờ chạy không cố định.</b> Muốn đổi, nhắn Claude Code: "Đổi bot tìm gói sang 5:30, 11:00 và 15:00; email buổi sáng chuyển sang 7:00." Claude sửa tệp lịch và gửi đề xuất thay đổi; bạn đồng ý là áp dụng từ lượt sau. Cần chạy ngay thì bấm Run workflow ở thẻ Actions.</div>
+<div class="done"><span class="xk"><b>Xong khi:</b> bạn biết mỗi việc chạy ở đâu và xem nhật ký ở đâu.</span><button class="mk" data-s="s3">Đánh dấu đã xong</button></div></article>
+</section>
+
+<section class="part" id="p2"><div class="pk">Phần II</div><h2>Chuẩn bị: cấu hình, chi phí, cài đặt, dữ liệu</h2><p>Chọn cấu hình phù hợp ngân sách, làm 9 hạng mục cài đặt một lần, thống nhất nguyên tắc dữ liệu và khai báo nhóm hàng của công ty.</p>
+<article class="st" id="s4"><div class="no">Bước 4</div><h3>Chọn cấu hình và ước tính chi phí</h3>
+<p>Nền tảng luôn cần: tài khoản Google, GitHub và gói Claude có Claude Code. Bốn phần còn lại là tuỳ chọn. Bật, tắt từng phần để xem hệ thống làm được gì và tốn bao nhiêu mỗi tháng.</p>
+<div class="note must"><b>Bản tin Báo Đấu thầu là dịch vụ trả phí, phải mua mới có.</b> Đây là nguồn tin toàn quốc duy nhất trong hướng dẫn. Không mua thì bot vẫn quét miễn phí, nhưng chỉ thấy gói của các bệnh viện có trong danh sách theo dõi.</div>
+<div class="mx" id="mx">
+  <div class="sw">
+    <label><input type="checkbox" data-o="bdt"><div><b>Bản tin Báo Đấu thầu</b><span>Tin thầu toàn quốc mỗi chiều · trả phí theo báo giá</span></div></label>
+    <label><input type="checkbox" data-o="agent" checked><div><b>Máy văn phòng + VNeGP Agent</b><span>Tải hồ sơ mời thầu Chương V, quyết định phê duyệt · chỉ Windows</span></div></label>
+    <label><input type="checkbox" data-o="api" checked><div><b>Claude API</b><span>Xác nhận dòng hàng, đọc hồ sơ scan · trả theo lượng dùng</span></div></label>
+    <label><input type="checkbox" data-o="mail" checked><div><b>Email báo cáo</b><span>Gmail hệ thống + mật khẩu ứng dụng · miễn phí</span></div></label>
+    <div class="num">Số gói tải mỗi ngày <input type="number" id="npk" value="35" min="1" max="2000"></div>
+  </div>
+  <div class="out"><ul id="mxo"></ul><div class="cost" id="mxc"></div></div>
+</div>
+<h4>Chi phí Claude API cho mỗi gói (mô hình Claude Haiku 5.5)</h4>
+<table class="tb"><tr><th>Việc</th><th>Token vào</th><th>Token ra</th><th>Chi phí / gói</th></tr>
+<tr><td>Xác nhận dòng hàng đã khớp từ khoá</td><td>~2.500</td><td>~600</td><td>~0,0006 USD</td></tr>
+<tr><td>Dựng danh mục từ hồ sơ dạng chữ (~20 trang)</td><td>~16.000</td><td>~4.000</td><td>~0,0036 USD</td></tr>
+<tr><td>Dựng danh mục từ hồ sơ scan (~6 trang ảnh)</td><td>~10.000</td><td>~4.000</td><td>~0,003 USD</td></tr>
+<tr><td><b>Cộng, tính cả hồ sơ dài</b></td><td></td><td></td><td><b>0,004 – 0,010 USD</b></td></tr></table>
+<p>Không dùng Claude API vẫn có đủ luồng thu thập, bảng tổng, thị phần, email kết quả trúng thầu. Phần mất đi: không tự xác nhận dòng hàng trong hồ sơ mời thầu (dễ nhận nhầm, ví dụ "chỉ" trong "chỉ định") và không tách được bảng hàng hóa từ hồ sơ scan. Bật sau lúc nào cũng được, chỉ cần thêm khoá.</p>
+<div class="done"><span class="xk"><b>Xong khi:</b> bạn đã chọn cấu hình và biết chi phí mỗi tháng.</span><button class="mk" data-s="s4">Đánh dấu đã xong</button></div></article>
+
+<article class="st" id="s5"><div class="no">Bước 5</div><h3>Cài đặt ban đầu: 9 hạng mục, làm một lần</h3>
+<p>Làm theo thứ tự. Mỗi hạng mục có một dấu hiệu "xong" rõ ràng để bạn biết đã làm đúng.</p>
+<table class="tb"><tr><th>#</th><th>Hạng mục</th><th>Xong khi</th></tr>
+<tr><td>1</td><td><b>Tài khoản Google cho hệ thống</b>: một tài khoản riêng đứng tên mọi bảng tính, thư mục, chương trình</td><td>Có mật khẩu ứng dụng 16 ký tự</td></tr>
+<tr><td>2</td><td><b>GitHub</b>: tổ chức công ty và 2 kho mã: máy chủ (riêng tư), ứng dụng (công khai)</td><td>Mở được địa chỉ ứng dụng</td></tr>
+<tr><td>3</td><td><b>Claude Code</b>: kết nối với 2 kho, gửi prompt đầu tiên</td><td>Đồng ý được đề xuất thay đổi đầu tiên</td></tr>
+<tr><td>4</td><td><b>Drive và bảng tính</b>: thư mục hồ sơ và bảng tính "Dữ liệu thầu"</td><td>Có ID bảng tính</td></tr>
+<tr><td>5</td><td><b>Máy chủ Apps Script</b>: đưa máy chủ lên và lấy địa chỉ</td><td>Mở địa chỉ thấy {"ok":true}</td></tr>
+<tr><td>6</td><td><b>Nối GitHub với Apps Script</b>: từ đây mã tự lên máy chủ</td><td>Quy trình triển khai có dấu tích xanh</td></tr>
+<tr><td>7</td><td><b>Khoá bí mật</b>: cất địa chỉ máy chủ, khoá bot, mật khẩu email vào GitHub</td><td>Đủ 4 khoá bắt buộc</td></tr>
+<tr><td>8</td><td><b>Máy văn phòng</b>: cài tiện ích Chrome, tuỳ chọn VNeGP Agent</td><td>Tiện ích báo "Đã kết nối"</td></tr>
+<tr><td>9</td><td><b>Chạy thử</b>: thử 2 gói rồi bật lịch tự động</td><td>Hồ sơ nằm đúng thư mục</td></tr></table>
+<h4>Các khoá bí mật</h4>
+<table class="tb"><tr><th>Tên khoá</th><th>Mức</th><th>Dùng để</th></tr>
+<tr><td class="code">CLASPRC_JSON</td><td><span class="lvl">BẮT BUỘC</span></td><td>Cho GitHub đưa mã lên Apps Script</td></tr>
+<tr><td class="code">WT_URL</td><td><span class="lvl">BẮT BUỘC</span></td><td>Địa chỉ máy chủ để bot gửi dữ liệu về</td></tr>
+<tr><td class="code">WT_BOT_KEY</td><td><span class="lvl">BẮT BUỘC</span></td><td>Máy chủ chỉ nhận lệnh có khoá đúng (tự đặt, ít nhất 24 ký tự)</td></tr>
+<tr><td class="code">NOTIFY_SMTP_PASS</td><td><span class="lvl">BẮT BUỘC</span></td><td>Gửi email báo cáo</td></tr>
+<tr><td class="code">ANTHROPIC_API_KEY</td><td><span class="lvl o">TUỲ CHỌN</span></td><td>Claude đọc, xác nhận dòng hàng; nên đặt trần chi phí</td></tr></table>
+<div class="pf" data-p="setup"><span class="ph">Hoạt ảnh: các bước cài đặt</span></div>
+<div class="done"><span class="xk"><b>Xong khi:</b> chạy thử 2 gói, hồ sơ nằm đúng thư mục trên Drive.</span><button class="mk" data-s="s5">Đánh dấu đã xong</button></div></article>
+
+<article class="st" id="s6"><div class="no">Bước 6</div><h3>Thống nhất nguyên tắc dữ liệu</h3>
+<p>Dữ liệu đi qua 5 tầng. Mười nguyên tắc dưới đây giữ cho số liệu không trùng, không sai, không mất. Tải tệp CLAUDE.md và đặt vào kho máy chủ để Claude luôn làm theo.</p>
+<div class="tiers"><div><small>TẦNG 1</small><b>Tin thầu</b>Mỗi gói một dòng</div><div><small>TẦNG 2</small><b>Hồ sơ gốc</b>Tệp trên Drive, giữ nguyên</div><div><small>TẦNG 3</small><b>Bảng tổng</b>Mỗi mặt hàng một dòng</div><div><small>TẦNG 4</small><b>Kho phân tích</b>Đã làm sạch, đã xếp nhóm</div><div><small>TẦNG 5</small><b>Gói dữ liệu</b>Nén cho ứng dụng</div></div>
+<div class="rules" id="rules"></div>
+<div class="allp"><button class="btn sm" id="dlRules" style="border-color:var(--l-line)"><svg><use href="#ic-dl"/></svg>Tải CLAUDE.md mẫu</button></div>
+<div class="done"><span class="xk"><b>Xong khi:</b> tệp CLAUDE.md đã nằm trong kho máy chủ.</span><button class="mk" data-s="s6">Đánh dấu đã xong</button></div></article>
+
+<article class="st" id="s7"><div class="no">Bước 7</div><h3>Khai báo nhóm hàng của công ty</h3>
+<p>Cổng đấu thầu có gói của mọi ngành. Hệ thống cần biết công ty bạn bán gì để chỉ báo đúng nhóm hàng đó. Nhóm hàng được khai báo bằng một bảng từ khoá trong bảng tính, sửa lúc nào cũng được, không cần sửa mã.</p>
+<div class="cards4"><div><b>Đã có danh mục sản phẩm, kết quả trúng thầu cũ</b><span>Đưa 2 tệp cho Claude. Tên hàng trong kết quả cũ là nguồn từ khoá tốt nhất, vì đó chính là cách bệnh viện viết. Mục tiêu: ít nhất 95% dòng cũ được xếp đúng nhóm.</span></div><div><b>Chưa có dữ liệu gì</b><span>Liệt kê bằng lời các mặt hàng công ty bán. Claude đề xuất nhóm, từ khoá, từ loại trừ, rồi chạy thử trên kết quả 3 tháng của 10 bệnh viện lớn để bạn soát.</span></div></div>
+<div class="pf" data-p="scope"><span class="ph">Hoạt ảnh: khoanh vùng nhóm hàng</span></div>
+<div class="prs" data-pr="kw0,kw1,kw2"></div>
+<div class="done"><span class="xk"><b>Xong khi:</b> trang Từ khoá xếp đúng nhóm cho các dòng mẫu bạn đã đọc.</span><button class="mk" data-s="s7">Đánh dấu đã xong</button></div></article>
+</section>
+
+<section class="part" id="p3"><div class="pk">Phần III</div><h2>Xây dựng: dữ liệu, email, ứng dụng</h2><p>Ba luồng, xây lần lượt. Mỗi luồng có hoạt ảnh, hình ảnh thật và prompt để giao việc cho Claude Code.</p>
+<article class="st" id="s8"><div class="no">Bước 8</div><h3>Luồng 1: thu thập dữ liệu thầu</h3>
+<p>Luồng này gồm ba việc nối tiếp: lấy danh sách gói mới, tải hồ sơ từng gói, gộp thành bảng tổng.</p>
+<div class="pf" data-p="r1"><span class="ph">Hoạt ảnh: luồng thu thập dữ liệu</span></div>
+<h4>1.1 Lấy danh sách gói mới mỗi ngày</h4>
+<p>Có hai cách, dùng được cùng lúc. Bản tin Báo Đấu thầu (trả phí) gửi danh sách gói của mọi chủ đầu tư cả nước mỗi chiều; hệ thống đọc email lúc 17:00. Bot quét (miễn phí) vào muasamcong lúc 6:00 và 12:30, tìm theo từng bệnh viện bạn theo dõi.</p>
+<div class="shots"><figure><img src="media/b16.webp" alt="" loading="lazy"><figcaption>Kết quả tìm kiếm thật trên cổng đấu thầu</figcaption></figure><figure><img src="media/b17.webp" alt="" loading="lazy"><figcaption>Nhật ký một lượt chạy của bot</figcaption></figure></div>
+<h4>1.2 Tải hồ sơ: tệp nào tải tự động, tệp nào cần máy văn phòng</h4>
+<table class="tb"><tr><th>Tệp</th><th>Tự động, tải liên tục</th><th>Máy văn phòng bật + VNeGP Agent</th></tr>
+<tr><td>Thông tin kế hoạch, thông báo mời thầu</td><td class="y">✓</td><td class="y">✓</td></tr>
+<tr><td>Biên bản mở thầu, bảng nhà thầu tham dự</td><td class="y">✓</td><td class="y">✓</td></tr>
+<tr><td>Danh sách hàng hóa, nhà thầu trúng (Excel)</td><td class="y">✓</td><td class="y">✓</td></tr>
+<tr><td>Chương V hồ sơ mời thầu (yêu cầu kỹ thuật)</td><td class="n">không tải được</td><td class="y">✓</td></tr>
+<tr><td>Quyết định phê duyệt, báo cáo đánh giá</td><td class="n">không tải được</td><td class="y">✓</td></tr></table>
+<p>Máy văn phòng tắt: các tệp đính kèm được ghi tên vào hàng chờ, máy bật lại thì tiện ích tải tiếp, không mất.</p>
+<div class="pf" data-p="ext"><span class="ph">Hoạt ảnh: tiện ích Chrome lấy tệp</span></div>
+<h4>1.3 Gộp danh sách hàng hóa và làm sạch</h4>
+<div class="shots"><figure><img src="media/b18.webp" alt="" loading="lazy"><figcaption>Tệp gốc: danh sách hàng hóa trúng thầu của một gói</figcaption></figure><figure><img src="media/b19.webp" alt="" loading="lazy"><figcaption>Bảng tổng: mọi gói gộp lại, thêm tỉnh, chủ đầu tư, số gói</figcaption></figure></div>
+<div class="shots one"><figure><img src="media/b20.webp" alt="" loading="lazy"><figcaption>Kho phân tích: tên hãng, đơn vị, số lượng đã được làm sạch và kiểm tra</figcaption></figure></div>
+<h4>1.4 Bốn prompt giao việc cho Claude Code</h4>
+<p>Gõ lần lượt ở kho máy chủ. Mỗi prompt có ba phần: Bối cảnh, Việc cần làm, Cách kiểm tra. Sửa tên bệnh viện, số gói cho đúng công ty bạn.</p>
+<div class="pf" data-p="l1"><span class="ph">Hoạt ảnh: gửi prompt và nhận đề xuất thay đổi</span></div>
+<div class="prs" data-pr="list,dl,ext,merge"></div>
+<div class="done"><span class="xk"><b>Xong khi:</b> bảng tổng có dòng mới sau một lượt bot chạy.</span><button class="mk" data-s="s8">Đánh dấu đã xong</button></div></article>
+
+<article class="st" id="s9"><div class="no">Bước 9</div><h3>Luồng 2: email báo cáo mỗi sáng</h3>
+<p>Nhân viên kinh doanh cần biết tin thầu mới của tỉnh mình mà không phải mở bảng tính. Mỗi người nhận một email gồm 4 phần, lọc theo tỉnh và nhóm hàng họ phụ trách.</p>
+<div class="pf" data-p="r2"><span class="ph">Hoạt ảnh: email buổi sáng</span></div>
+<div class="shots one"><figure><img src="media/b21.webp" alt="" loading="lazy" style="max-width:560px;margin:auto"><figcaption>Mẫu email buổi sáng</figcaption></figure></div>
+<div class="prs" data-pr="mail"></div>
+<div class="done"><span class="xk"><b>Xong khi:</b> bạn nhận được email thử của chính mình.</span><button class="mk" data-s="s9">Đánh dấu đã xong</button></div></article>
+
+<article class="st" id="s10"><div class="no">Bước 10</div><h3>Luồng 3: ứng dụng phân tích kết quả thầu</h3>
+<p>Đây là nơi nhân viên dùng hằng ngày. Ba điểm cần nắm trước khi xây: mã ứng dụng nằm ở kho công khai nên không chứa dữ liệu; đăng nhập bằng email công ty và mã 6 số, mỗi máy nhập một lần; máy chủ nén dữ liệu thành một gói nên ứng dụng mở rất nhanh.</p>
+<div class="pf" data-p="r3"><span class="ph">Hoạt ảnh: ứng dụng nhận dữ liệu</span></div>
+<div class="prs" data-pr="app1,app2"></div>
+<div class="done"><span class="xk"><b>Xong khi:</b> đăng nhập được trên điện thoại và thấy số liệu.</span><button class="mk" data-s="s10">Đánh dấu đã xong</button></div></article>
+
+<article class="st" id="s11"><div class="no">Bước 11</div><h3>Tám chức năng của ứng dụng</h3>
+<p>Thị trường sản phẩm, bản đồ, tiến độ thầu, theo dõi gói thầu, chủ đầu tư, nhà thầu, đối thủ, thông số kỹ thuật. Bấm từng bước trong hoạt ảnh để xem chức năng đó trả lời câu hỏi gì.</p>
+<div class="pf" data-p="tour"><span class="ph">Tham quan ứng dụng</span></div>
+<div class="done"><span class="xk"><b>Xong khi:</b> mỗi người trong nhóm biết chức năng mình dùng nhiều nhất.</span><button class="mk" data-s="s11">Đánh dấu đã xong</button></div></article>
+</section>
+
+<section class="part" id="p4"><div class="pk">Phần IV</div><h2>Vận hành và mở rộng</h2>
+<article class="st" id="s12"><div class="no">Bước 12</div><h3>Làm việc với Claude Code hằng tuần</h3>
+<div class="cards4"><div><b>Viết prompt theo 3 phần</b><span>Bối cảnh · Việc cần làm (đánh số) · Cách kiểm tra. Càng cụ thể, Claude làm càng đúng.</span></div><div><b>Luôn chạy thử trước</b><span>"Chạy thử với 2 gói, chưa ghi dữ liệu thật, gửi tôi nhật ký." Đúng rồi mới bật tự động.</span></div><div><b>Ghi quy tắc vào CLAUDE.md</b><span>Điều đã thống nhất chỉ cần dặn một lần, Claude nhớ ở mọi lần sau.</span></div><div><b>Không dán mật khẩu vào chat</b><span>Khoá chỉ cất ở Khoá bí mật của GitHub và Thuộc tính tập lệnh của Apps Script.</span></div><div><b>Mỗi tuần xem nhanh một lần</b><span>Thẻ Actions trên GitHub: có dấu đỏ thì chép lỗi gửi Claude, nhờ sửa.</span></div><div><b>Mở rộng dần</b><span>Bắt đầu với 10–20 bệnh viện, chạy ổn rồi mới thêm bệnh viện, thêm nhóm sản phẩm.</span></div></div>
+<div class="done"><span class="xk"><b>Xong khi:</b> hệ thống chạy ổn một tuần liền.</span><button class="mk" data-s="s12">Đánh dấu đã xong</button></div></article>
+</section>
+</main></div>
+
+<footer class="foot" style="background:#07080B"><div class="wrap"><a class="brand" href="../"><svg class="lgo"><use href="#lg"/></svg><span><b>AFB</b><small>Application for Business</small></span></a><span>Chuyên đề 01 · Đấu thầu và thị trường</span><span class="sp">Ví dụ minh hoạ dùng dữ liệu công khai hoặc dữ liệu mẫu; tên hãng, nhà thầu đã ẩn danh.</span></div></footer>
+<div class="toast" id="toast"></div>
+<script src="prompts.js" defer></script>
+<script src="tender.js" defer></script>
+</body>
+</html>
