@@ -5,6 +5,14 @@
   const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const toast = m => { const t = $('#toast'); if (!t) return; t.textContent = m; t.classList.add('on'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('on'), 2600); };
 
+  /* kênh mạng xã hội: điền đường dẫn khi có kênh; còn trống thì biểu tượng vẫn hiện, ghi "sắp có" */
+  const SOCIAL = { yt: '', fb: '', tt: '' };
+  $$('[data-soc]').forEach(a => {
+    const u = SOCIAL[a.dataset.soc];
+    if (u) { a.href = u; a.target = '_blank'; a.rel = 'noopener'; }
+    else { a.classList.add('soon'); a.title = a.getAttribute('aria-label') + ' · sắp có'; }
+  });
+
   /* mở đầu: lần đầu trong phiên chạy đủ hoạt ảnh, các lần sau hiện ngay */
   if (document.body.classList.contains('home')) {
     let seen = false; try { seen = !!sessionStorage.getItem('afb_open'); sessionStorage.setItem('afb_open', '1'); } catch (e) { }
@@ -39,6 +47,15 @@
     if (RM) { hold = true; flow.classList.add('hold'); }
     new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && !flow._go) { flow._go = 1; show(0); } }), { threshold: .3 }).observe(flow);
   }
+
+  /* bộ ảnh tính năng: bấm ảnh nhỏ để đổi ảnh lớn */
+  document.addEventListener('click', e => {
+    const t = e.target.closest('.th'); if (!t) return;
+    const g = t.closest('.gal'), m = g.querySelector('.gm'), im = m.querySelector('img');
+    g.querySelectorAll('.th').forEach(x => x.classList.toggle('on', x === t));
+    im.style.opacity = 0;
+    setTimeout(() => { im.src = t.dataset.src; im.alt = t.dataset.cap; g.querySelector('.gc').textContent = t.dataset.cap; m.classList.toggle('tall', /\/(b21|e08)\.webp$/.test(t.dataset.src)); im.style.opacity = 1; }, 150);
+  });
 
   /* mua skill: luồng thử (chưa thu tiền thật) */
   const dlg = $('#dlg');
