@@ -74,7 +74,7 @@
     if (started) return; started = true;
     $('gate').classList.add('gone'); $('fctl').hidden = false; film.classList.add('cine');
     au.currentTime = 0; au.load();
-    const p = au.play(); if (p && p.catch) p.catch(() => { /* không phát được tiếng: vẫn chạy hình */ au.muted = true; au.play().catch(() => {}); });
+    const p = au.play(); if (p && p.catch) p.catch(() => { /* không phát được tiếng: vẫn chạy hình */ au.muted = true; $('muteBtn').textContent = 'Bật tiếng'; $('muteBtn').classList.add('hint'); au.play().catch(() => {}); });
     hub3d = window.Scene3D($('fc'), $('fhubs'), {
       clock: () => Math.max(0, au.currentTime - 0.4), noRing: false,
       hubs: [{ n: 'Tổng hợp', s: 'gom về một chỗ', v: [-.62, .42, -.66] }, { n: 'Lưu trữ', s: 'có cấu trúc, không mất', v: [.68, .3, -.67] }, { n: 'Vận hành', s: 'có quy trình, có hạn', v: [-.5, -.52, -.69] }, { n: 'Luân chuyển', s: 'đúng người, đúng lúc', v: [.55, -.45, -.7] }].map(h => { const l = Math.hypot(...h.v); h.v = h.v.map(x => x / l); return h; }),

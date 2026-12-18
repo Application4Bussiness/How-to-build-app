@@ -23,6 +23,12 @@
   /* phim intro: chỉ chạy khi người xem bấm */
   const pi = $('#playIntro');
   if (pi) pi.onclick = () => { if (!window.Film) return; window.Film.open(() => { }); window.Film.play(); };
+  /* link trong email: …?intro=1 ⇒ mở phim intro ngay (trình duyệt chặn tiếng thì chạy hình, nút Bật tiếng sáng lên) */
+  if (/[?&]intro=1/.test(location.search) && pi) {
+    document.body.classList.add('quick', 'ready');
+    history.replaceState(null, '', location.pathname + location.hash);
+    addEventListener('load', () => setTimeout(() => pi.click(), 200));
+  }
 
   /* lọc giải pháp theo bộ phận */
   $$('#chips .chip').forEach(c => c.onclick = () => {
