@@ -3,7 +3,7 @@
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{font-family:BVP,system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
-img{max-width:100%;display:block}
+img{max-width:100%;height:auto;display:block}
 a{color:inherit}
 .w{max-width:1180px;margin:0 auto;padding:0 24px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 20px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--ink);font:600 15.5px BVP,sans-serif;text-decoration:none;cursor:pointer;transition:background .15s,border-color .15s}
@@ -111,8 +111,9 @@ a.card:hover{box-shadow:var(--sh);transform:translateY(-2px)}
 .ph h1{font-size:46px;line-height:1.12;letter-spacing:-.02em;margin-top:14px}
 .ph .lead{font-size:18px;color:var(--ink2);margin-top:16px;max-width:40ch}
 .ph .cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
-.facts{display:flex;gap:28px;margin-top:26px;font-size:14.5px;color:var(--ink3)}
-.facts b{display:block;font-size:20px;color:var(--ink)}
+.facts{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:24px;font-size:15px;color:var(--ink2)}
+.facts li{display:flex;align-items:center;gap:8px}
+.facts li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--gold)}
 .frame{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;box-shadow:var(--sh)}
 .frame .bar{height:30px;display:flex;align-items:center;gap:6px;padding:0 12px;border-bottom:1px solid var(--line);background:#FAFBFC}
 .frame .bar i{width:9px;height:9px;border-radius:50%;background:#DDE2E8}
@@ -209,7 +210,7 @@ a.card:hover{box-shadow:var(--sh);transform:translateY(-2px)}
  .chips{flex-wrap:nowrap;overflow-x:auto;margin-left:-18px;margin-right:-18px;padding:0 18px;scrollbar-width:none}
  .chip{flex:none}
  .ph{padding:32px 0 48px}.ph h1{font-size:32px}.ph .lead{font-size:16.5px}.ph .cta .btn{width:100%}
- .facts{gap:20px}
+ .facts{flex-direction:column;gap:6px}
  .ba .row{grid-template-columns:1fr}.ba .row>div:first-child{border-right:0;padding-bottom:4px}.ba .row>div:last-child{padding-top:0}.ba .hd{display:none!important}
  .skill{padding:22px}.band{padding:28px}.band h2{font-size:23px}.band .btn{width:100%}
  .steps{grid-auto-flow:column;grid-auto-columns:78%;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -18px;padding:0 18px 4px;scrollbar-width:none}

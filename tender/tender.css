@@ -145,3 +145,6 @@ table.tb th{text-transform:none;letter-spacing:0;font-size:13px;background:#F5F6
 .foot .brand{color:#141A22}
 .toc .pt{letter-spacing:0;text-transform:none;font-size:13.5px}
 .part .pk{letter-spacing:0;text-transform:none;font-size:14px}
+.th .bc{position:static;margin-bottom:22px}
+.dev .scr img,.shots img{height:auto}
+img{height:auto}

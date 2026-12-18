@@ -17,6 +17,8 @@ Cập nhật: 18/12/2026. Tài khoản / phiên sau đọc file này để làm 
 - Âm thanh intro: `_src/intro/cutwords.py` (bỏ chữ "miễn phí" khỏi giọng ⇒ voice3.flac, words3.json, script3.txt) ⇒ `retime.py … timing3.json` ⇒ `GAIN=.18 python3 score5.py voice3.flac ../../assets/audio/intro.mp3 1.2 timing3.json`
   (score5 = score4 bỏ riser + boom.mp3 — chính là tiếng "xoẹt"; thêm làm mềm âm gió x / s của giọng). Đổi timing ⇒ chép CUTS + mốc L sang film.js.
 - Văn phong (người dùng chốt): lời thường, gọn, kiểu bán giải pháp cho doanh nghiệp; KHÔNG viết kiểu "Nhãn: nội dung" (Xong khi:, Hoạt ảnh:), "làm thủ công" thay "làm tay", không câu thừa.
+- Mục Skill Idea to App TẠM ẨN khỏi trang chủ (người dùng yêu cầu 18/12/2026, chỉ hiện ứng dụng). Mã hộp mua vẫn ở store.js (chạy khi có #dlg / #buy); khôi phục từ lịch sử git (commit trước "ẩn mục Skill").
+- Ảnh có width/height thì CSS phải có `height:auto` (thiếu ⇒ ảnh bị bóp dẹt khi thu nhỏ). Số liệu viết thành câu xuôi ("Bot tự quét lúc 6 giờ sáng"), không kiểu số to + nhãn nhỏ.
 - Còn dở: video giới thiệu sản phẩm Theo dõi thầu (kịch bản đã duyệt hướng: thu thập ⇒ lưu trữ ⇒ phân tích ⇒ gửi đúng người, ảnh app thật); thu tiền thật VietQR; ảnh thật cho 3 giải pháp "Sắp ra mắt".
 
 ## 1. Đã xong

@@ -81,5 +81,4 @@
 
   /* ảnh đầu trang thẳng dần khi cuộn */
   const scr = $('#scr');
-  addEventListener('scroll', () => { const k = Math.min(1, scrollY / 500); scr.style.transform = 'rotateY(' + (-16 * (1 - k)) + 'deg) rotateX(' + (10 * (1 - k)) + 'deg)'; }, { passive: true });
 })();
