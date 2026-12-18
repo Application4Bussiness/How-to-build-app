@@ -220,3 +220,25 @@ a.card:hover{box-shadow:var(--sh);transform:translateY(-2px)}
 /* phim intro (nền tối riêng, chỉ hiện khi bấm Xem intro) */
 .film{--acc:#E8A75C;--d-sub:#9CA1A9;--d-dim:#6B7079;--ok:#5FBF8A;--ease:cubic-bezier(.2,.7,.1,1);--bg:#07080B;background:#07080B;color:#EEECE6;font-family:BVP,system-ui,sans-serif}
 .film .gate{display:none}
+
+/* biểu tượng */
+.ic{width:18px;height:18px;flex:none;vertical-align:-3px}
+.chip{display:inline-flex;align-items:center;gap:7px}.chip .ic{width:16px;height:16px;opacity:.75}
+.card .seg{display:inline-flex;align-items:center;gap:6px}.card .seg .ic{width:15px;height:15px}
+.card .il .ic{width:56px;height:56px;stroke-width:1.4}
+.card .go .ic{width:16px;height:16px}
+.facts li::before{content:none}.facts .ic{color:var(--gold)}
+.step .si{width:20px;height:20px;color:var(--acc);align-self:center}
+.step .t{align-items:center}
+.ft2 h3{display:flex;align-items:center;gap:10px}.ft2 .hi{width:22px;height:22px;color:var(--acc)}
+.box3 .bi{width:26px;height:26px;color:var(--acc);margin-bottom:12px;display:block}
+.need li{justify-content:flex-start;align-items:center}.need li span{margin-left:auto}.need .li{width:18px;height:18px;margin-right:10px;color:var(--ink2)}
+.ba .row>div:last-child{display:flex;gap:10px;align-items:flex-start}.ba .ok{color:#178A50;margin-top:2px}
+.soc{display:flex;align-items:center;gap:6px;margin-left:auto;font-size:14px}
+.soc span{margin-right:6px}
+.soc a{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;color:var(--ink2);border:1px solid var(--line);background:#fff;transition:color .15s,border-color .15s}
+.soc a .ic{width:18px;height:18px}
+.soc a:hover{color:var(--ink);border-color:#C9D0D9}
+.soc a[data-soc=yt]:hover{color:#FF0000}.soc a[data-soc=fb]:hover{color:#0866FF}.soc a[data-soc=tt]:hover{color:#000}
+.soc a.soon{cursor:default}
+@media (max-width:640px){.soc{margin-left:0;width:100%}}

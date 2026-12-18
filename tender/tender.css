@@ -148,3 +148,9 @@ table.tb th{text-transform:none;letter-spacing:0;font-size:13px;background:#F5F6
 .th .bc{position:static;margin-bottom:22px}
 .dev .scr img,.shots img{height:auto}
 img{height:auto}
+.foot .soc{display:flex;align-items:center;gap:6px;margin-left:auto;font-size:14px}
+.foot .soc span{margin-right:6px}
+.foot .soc a{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;color:#46505E;border:1px solid #E3E7EC;background:#fff}
+.foot .soc .ic{width:18px;height:18px}
+.foot .soc a[data-soc=yt]:hover{color:#FF0000}.foot .soc a[data-soc=fb]:hover{color:#0866FF}
+@media (max-width:640px){.foot .soc{margin-left:0;width:100%}}

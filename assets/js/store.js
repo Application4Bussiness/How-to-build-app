@@ -5,6 +5,14 @@
   const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const toast = m => { const t = $('#toast'); if (!t) return; t.textContent = m; t.classList.add('on'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('on'), 2600); };
 
+  /* kênh mạng xã hội: điền đường dẫn khi có kênh; còn trống thì biểu tượng vẫn hiện, ghi "sắp có" */
+  const SOCIAL = { yt: '', fb: '', tt: '' };
+  $$('[data-soc]').forEach(a => {
+    const u = SOCIAL[a.dataset.soc];
+    if (u) { a.href = u; a.target = '_blank'; a.rel = 'noopener'; }
+    else { a.classList.add('soon'); a.title = a.getAttribute('aria-label') + ' · sắp có'; }
+  });
+
   /* mở đầu: lần đầu trong phiên chạy đủ hoạt ảnh, các lần sau hiện ngay */
   if (document.body.classList.contains('home')) {
     let seen = false; try { seen = !!sessionStorage.getItem('afb_open'); sessionStorage.setItem('afb_open', '1'); } catch (e) { }

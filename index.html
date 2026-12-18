@@ -8,10 +8,11 @@
 <meta name="theme-color" content="#FFFFFF">
 <link rel="preload" href="assets/fonts/QdVMSTAyLFyeg_IDWvOJmVES_HSMIG86Rb0bcw.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/fonts.css">
-<link rel="stylesheet" href="assets/css/store.css?v=4">
+<link rel="stylesheet" href="assets/css/store.css?v=5">
 <link rel="stylesheet" href="assets/css/film.css?v=2">
 </head>
 <body class="home">
+<script src="assets/js/icons.js?v=1"></script>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
  <symbol id="lg" viewBox="0 0 100 100"><defs><radialGradient id="lgBall" cx=".36" cy=".32" r=".75"><stop offset="0" stop-color="#FFE9C7"/><stop offset=".35" stop-color="#E8A75C"/><stop offset=".8" stop-color="#8E5420"/><stop offset="1" stop-color="#5E3512"/></radialGradient></defs><g transform="rotate(-22 50 50)"><path d="M5 50 A45 14 0 0 1 95 50" fill="none" stroke="currentColor" stroke-width="3.6" opacity=".4"/></g><circle cx="50" cy="50" r="29" fill="url(#lgBall)"/><g transform="rotate(-22 50 50)"><path d="M5 50 A45 14 0 0 0 95 50" fill="none" stroke="var(--bg,#fff)" stroke-width="8.5"/><path d="M5 50 A45 14 0 0 0 95 50" fill="none" stroke="currentColor" stroke-width="3.6"/><circle cx="22" cy="60" r="4.2" fill="currentColor"/></g></symbol>
  <symbol id="ic-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
@@ -76,27 +77,27 @@
     <h2 class="h2">Giải pháp</h2>
     <p class="note">Chọn theo bộ phận. Mỗi giải pháp có ảnh thật, cách cài đặt và hướng dẫn từng bước.</p>
     <div class="chips" id="chips">
-      <button class="chip on" data-f="*">Tất cả</button><button class="chip" data-f="sales">Sales</button><button class="chip" data-f="mkt">Marketing</button><button class="chip" data-f="bo">Back office</button><button class="chip" data-f="mi">Thị trường &amp; đối thủ</button>
+      <button class="chip on" data-f="*"><svg class="ic"><use href="#i-layout-grid"/></svg>Tất cả</button><button class="chip" data-f="sales"><svg class="ic"><use href="#i-briefcase-business"/></svg>Sales</button><button class="chip" data-f="mkt"><svg class="ic"><use href="#i-megaphone"/></svg>Marketing</button><button class="chip" data-f="bo"><svg class="ic"><use href="#i-package"/></svg>Back office</button><button class="chip" data-f="mi"><svg class="ic"><use href="#i-radar"/></svg>Thị trường &amp; đối thủ</button>
     </div>
     <div class="grid" id="grid">
       <a class="card" data-g="mi" href="giai-phap/theo-doi-thau/">
         <div class="im"><img src="tender/media/b01.webp" alt="Ứng dụng phân tích kết quả trúng thầu" loading="lazy"></div>
-        <div class="bd"><span class="seg">Thị trường &amp; đối thủ</span><h3>Theo dõi thầu</h3><p>Gói thầu mới, kết quả trúng thầu và nhà thầu đối thủ ở địa bàn của bạn, gửi về email mỗi sáng.</p>
-          <div class="ft"><span class="go">Xem giải pháp<svg><use href="#ic-arrow"/></svg></span></div></div>
+        <div class="bd"><span class="seg"><svg class="ic"><use href="#i-radar"/></svg>Thị trường &amp; đối thủ</span><h3>Theo dõi thầu</h3><p>Gói thầu mới, kết quả trúng thầu và nhà thầu đối thủ ở địa bàn của bạn, gửi về email mỗi sáng.</p>
+          <div class="ft"><span class="go">Xem giải pháp<svg class="ic"><use href="#i-arrow-right"/></svg></span></div></div>
       </a>
       <div class="card dim" data-g="sales">
-        <div class="im"><div class="il"><svg><use href="#ic-route"/></svg></div></div>
-        <div class="bd"><span class="seg">Sales</span><h3>Quản lý đi địa bàn</h3><p>Kế hoạch gặp khách, ảnh tại điểm, đơn hàng chờ duyệt. Quản lý xem ngay trên điện thoại.</p>
+        <div class="im"><div class="il"><svg class="ic"><use href="#i-route"/></svg></div></div>
+        <div class="bd"><span class="seg"><svg class="ic"><use href="#i-briefcase-business"/></svg>Sales</span><h3>Quản lý đi địa bàn</h3><p>Kế hoạch gặp khách, ảnh tại điểm, đơn hàng chờ duyệt. Quản lý xem ngay trên điện thoại.</p>
           <div class="ft"><span class="soon">Sắp ra mắt</span></div></div>
       </div>
       <div class="card dim" data-g="mkt">
-        <div class="im"><div class="il"><svg><use href="#ic-mega"/></svg></div></div>
-        <div class="bd"><span class="seg">Marketing</span><h3>Sự kiện và khảo sát khách hàng</h3><p>Chuẩn bị sự kiện theo mốc, khảo sát bằng mã QR, kết quả vào bảng tính ngay khi khách gửi.</p>
+        <div class="im"><div class="il"><svg class="ic"><use href="#i-megaphone"/></svg></div></div>
+        <div class="bd"><span class="seg"><svg class="ic"><use href="#i-megaphone"/></svg>Marketing</span><h3>Sự kiện và khảo sát khách hàng</h3><p>Chuẩn bị sự kiện theo mốc, khảo sát bằng mã QR, kết quả vào bảng tính ngay khi khách gửi.</p>
           <div class="ft"><span class="soon">Sắp ra mắt</span></div></div>
       </div>
       <div class="card dim" data-g="bo">
-        <div class="im"><div class="il"><svg><use href="#ic-box"/></svg></div></div>
-        <div class="bd"><span class="seg">Back office</span><h3>Kho và xuất hàng</h3><p>Từ đơn đặt hàng đến đóng gói, giao hàng. Mỗi bước có người làm, giờ dự kiến và nhắc việc khi chậm.</p>
+        <div class="im"><div class="il"><svg class="ic"><use href="#i-package"/></svg></div></div>
+        <div class="bd"><span class="seg"><svg class="ic"><use href="#i-package"/></svg>Back office</span><h3>Kho và xuất hàng</h3><p>Từ đơn đặt hàng đến đóng gói, giao hàng. Mỗi bước có người làm, giờ dự kiến và nhắc việc khi chậm.</p>
           <div class="ft"><span class="soon">Sắp ra mắt</span></div></div>
       </div>
     </div>
@@ -104,12 +105,12 @@
 </section>
 
 
-<footer class="foot"><div class="w"><a class="brand" href="./"><svg><use href="#lg"/></svg>AFB</a><span>Application for Business</span></div></footer>
+<footer class="foot"><div class="w"><a class="brand" href="./"><svg><use href="#lg"/></svg>AFB</a><span>Application for Business</span><div class="soc"><span>Theo dõi AFB</span><a data-soc="yt" aria-label="YouTube"><svg class="ic"><use href="#b-youtube"/></svg></a><a data-soc="fb" aria-label="Facebook"><svg class="ic"><use href="#b-facebook"/></svg></a><a data-soc="tt" aria-label="TikTok"><svg class="ic"><use href="#b-tiktok"/></svg></a></div></div></footer>
 
 <div class="toast" id="toast"></div>
 
 <script src="assets/js/scene3d.js" defer></script>
 <script src="assets/js/film.js?v=2" defer></script>
-<script src="assets/js/store.js?v=3" defer></script>
+<script src="assets/js/store.js?v=4" defer></script>
 </body>
 </html>
