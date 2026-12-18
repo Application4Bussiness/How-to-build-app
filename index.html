@@ -3,242 +3,113 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>AFB · Application for Business — Đúng thông tin. Đúng người. Đúng lúc.</title>
-<meta name="description" content="Nền tảng chia sẻ ứng dụng, skill và tiện ích giúp doanh nghiệp tổng hợp, lưu trữ, vận hành và luân chuyển thông tin. Hướng dẫn từng bước, không cần viết mã.">
-<meta name="theme-color" content="#07080B">
+<title>AFB · Giải pháp dữ liệu cho doanh nghiệp</title>
+<meta name="description" content="Giải pháp làm sẵn cho Sales, Marketing, Back office và theo dõi thị trường. Cài vào tài khoản Google của doanh nghiệp, dữ liệu nằm trong Drive của bạn.">
+<meta name="theme-color" content="#FFFFFF">
 <link rel="preload" href="assets/fonts/QdVMSTAyLFyeg_IDWvOJmVES_HSMIG86Rb0bcw.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/fonts.css">
-<link rel="stylesheet" href="assets/css/base.css">
-<link rel="stylesheet" href="assets/css/home.css">
-<link rel="stylesheet" href="assets/css/film.css">
+<link rel="stylesheet" href="assets/css/store.css?v=4">
+<link rel="stylesheet" href="assets/css/film.css?v=2">
 </head>
 <body class="home">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
- <symbol id="lg" viewBox="0 0 100 100"><defs><radialGradient id="lgBall" cx=".36" cy=".32" r=".75"><stop offset="0" stop-color="#FFE9C7"/><stop offset=".35" stop-color="#E8A75C"/><stop offset=".8" stop-color="#8E5420"/><stop offset="1" stop-color="#5E3512"/></radialGradient></defs><g transform="rotate(-22 50 50)"><path d="M5 50 A45 14 0 0 1 95 50" fill="none" stroke="currentColor" stroke-width="3.6" opacity=".4"/></g><circle cx="50" cy="50" r="29" fill="url(#lgBall)"/><g transform="rotate(-22 50 50)"><path d="M5 50 A45 14 0 0 0 95 50" fill="none" stroke="var(--bg,#07080B)" stroke-width="8.5"/><path d="M5 50 A45 14 0 0 0 95 50" fill="none" stroke="currentColor" stroke-width="3.6"/><circle cx="22" cy="60" r="4.2" fill="currentColor"/></g></symbol>
+ <symbol id="lg" viewBox="0 0 100 100"><defs><radialGradient id="lgBall" cx=".36" cy=".32" r=".75"><stop offset="0" stop-color="#FFE9C7"/><stop offset=".35" stop-color="#E8A75C"/><stop offset=".8" stop-color="#8E5420"/><stop offset="1" stop-color="#5E3512"/></radialGradient></defs><g transform="rotate(-22 50 50)"><path d="M5 50 A45 14 0 0 1 95 50" fill="none" stroke="currentColor" stroke-width="3.6" opacity=".4"/></g><circle cx="50" cy="50" r="29" fill="url(#lgBall)"/><g transform="rotate(-22 50 50)"><path d="M5 50 A45 14 0 0 0 95 50" fill="none" stroke="var(--bg,#fff)" stroke-width="8.5"/><path d="M5 50 A45 14 0 0 0 95 50" fill="none" stroke="currentColor" stroke-width="3.6"/><circle cx="22" cy="60" r="4.2" fill="currentColor"/></g></symbol>
  <symbol id="ic-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
  <symbol id="ic-play" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></symbol>
  <symbol id="ic-check" viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
  <symbol id="ic-app" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M10 18.5h4"/></g></symbol>
  <symbol id="ic-skill" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5z"/><path d="M20 5.5A1.5 1.5 0 0 0 18.5 4H13v16h5.5a1.5 1.5 0 0 0 1.5-1.5z"/></g></symbol>
  <symbol id="ic-ext" viewBox="0 0 24 24"><path d="M9 4h4v3a2 2 0 1 0 4 0V4h3v6h-3a2 2 0 1 0 0 4h3v6h-6v-3a2 2 0 1 0-4 0v3H4v-6h3a2 2 0 1 0 0-4H4V4z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
- <symbol id="ic-sum" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 6h6M4 12h6M4 18h6"/><path d="M14 6l4 6-4 6"/><circle cx="20" cy="12" r="1.2" fill="currentColor"/></g></symbol>
- <symbol id="ic-store" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6"><ellipse cx="12" cy="5.5" rx="7.5" ry="2.8"/><path d="M4.5 5.5v13c0 1.5 3.4 2.8 7.5 2.8s7.5-1.3 7.5-2.8v-13M4.5 12c0 1.5 3.4 2.8 7.5 2.8s7.5-1.3 7.5-2.8"/></g></symbol>
- <symbol id="ic-run" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></g></symbol>
- <symbol id="ic-flow" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h13M12 7l5 5-5 5"/><path d="M20 5v14"/></g></symbol>
- <symbol id="ic-claude" viewBox="0 0 24 24"><g fill="currentColor"><path d="M12 2.6l1.1 6.6 4.3-5.1-2.4 6.3 6.4-2.2-5.2 4.3 6.6 1.1-6.6 1.1 5.2 4.3-6.4-2.2 2.4 6.3-4.3-5.1L12 21.4l-1.1-6.6-4.3 5.1 2.4-6.3-6.4 2.2 5.2-4.3L1.2 10.4l6.6-1.1L2.6 5l6.4 2.2L6.6 1"/></g></symbol>
- <symbol id="ic-lock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4.5" y="10.5" width="15" height="10" rx="2.2"/><path d="M8 10.5V7.8a4 4 0 0 1 8 0v2.7"/></g></symbol>
+ <symbol id="ic-route" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="18" r="2.4"/><circle cx="18" cy="6" r="2.4"/><path d="M8.4 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.6"/></g></symbol>
+ <symbol id="ic-mega" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M3.5 10v4h3l8 4.5v-13L6.5 10z"/><path d="M18 9a4 4 0 0 1 0 6"/><path d="M6.5 14l1.5 5h2.5l-1.3-4.2"/></g></symbol>
+ <symbol id="ic-box" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/></g></symbol>
+ <symbol id="ic-chat" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M4 5h16v11h-9l-5 4v-4H4z"/><path d="M8 9.5h8M8 12.5h5"/></g></symbol>
 </svg>
 
-<!-- PHIM MỞ ĐẦU -->
+<!-- PHIM GIỚI THIỆU (chỉ mở khi bấm Xem intro) -->
 <div class="film" id="film" hidden>
-  <div class="gate" id="gate">
-    <div>
-      <svg class="glogo"><use href="#lg"/></svg>
-      <div class="fk">AFB · Kho ứng dụng miễn phí cho doanh nghiệp</div>
-      <h1>Đúng thông tin.<br>Đúng người. Đúng lúc.</h1>
-      <p>Phim giới thiệu 50 giây. Nên bật âm thanh.</p>
-      <div class="gb">
-        <button class="btn pri" id="playFilm"><svg><use href="#ic-play"/></svg>Xem intro</button>
-        <button class="btn" id="skipGate">Vào thẳng trang</button>
-      </div>
-      <small>Giọng đọc tiếng Việt · có phụ đề</small>
-    </div>
-  </div>
+  <div class="gate" id="gate"><div><button id="playFilm" hidden></button><button id="skipGate" hidden></button></div></div>
   <div class="bars"></div>
   <canvas class="fc" id="fc"></canvas><div class="fhubs" id="fhubs"></div>
   <div id="scenes"></div>
   <div class="sub" id="sub"></div>
-  <div class="fctl" id="fctl" hidden><button id="ccBtn">Phụ đề: bật</button><button id="muteBtn">Tắt tiếng</button><button id="skipFilm">Bỏ qua</button></div>
+  <div class="fctl" id="fctl" hidden><button id="ccBtn">Phụ đề: bật</button><button id="muteBtn">Tắt tiếng</button><button id="skipFilm">Đóng</button></div>
   <div class="fprog" id="fprog"></div>
   <div class="fvig"></div><div class="fgrain"></div>
-  <audio id="fa" preload="none" src="assets/audio/intro.mp3"></audio>
+  <audio id="fa" preload="none" src="assets/audio/intro.mp3?v=2"></audio>
 </div>
 
-<header class="top" id="top">
-  <div class="wrap">
-    <a class="brand" href="./"><svg class="lgo"><use href="#lg"/></svg><span><b>AFB</b><small>Application for Business</small></span></a>
-    <nav class="nav">
-      <a href="#bai-toan">Bốn bài toán</a><a href="#chuyen-de">Chuyên đề</a><a href="#nen-tang">Nền tảng</a><a href="#cach-xay">Cách xây</a><a href="#skill">Skill</a>
-    </nav>
-    <div class="lang" role="group" aria-label="Ngôn ngữ"><button class="on">VI</button><button data-en title="Bản tiếng Anh sắp có">EN</button></div>
+<header class="top">
+  <div class="w">
+    <a class="brand" href="./"><svg><use href="#lg"/></svg>AFB</a>
+    <nav><a href="#giai-phap">Giải pháp</a><a href="tender/">Hướng dẫn cài đặt</a></nav>
   </div>
 </header>
 
-<section class="hero" id="hero">
-  <canvas id="sc"></canvas><div class="hubs" id="hubs"></div>
-  <div class="vig"></div><div class="grain"></div>
-  <div class="wrap hc">
-    <div class="kick">AFB · Kho ứng dụng miễn phí cho doanh nghiệp</div>
-    <h1 id="h1">Đúng thông tin. <em>Đúng người.</em> Đúng lúc.</h1>
-    <p class="lead">Kho ứng dụng, bộ kỹ năng và tiện ích miễn phí giúp doanh nghiệp tổng hợp, lưu trữ, vận hành và luân chuyển thông tin, từ bán hàng, tiếp thị đến kho, đào tạo và quản lý. Mỗi công cụ đi kèm hướng dẫn từng bước.</p>
-    <div class="cta">
-      <a class="btn pri" href="#chuyen-de">Xem các chuyên đề<svg><use href="#ic-arrow"/></svg></a>
-      <button class="btn" id="replay"><svg><use href="#ic-play"/></svg>Xem intro</button>
-    </div>
-    <div class="meta"><span><b>3</b>loại công cụ: ứng dụng · skill · tiện ích</span><span><b>6</b>chuyên đề</span><span><b>0</b>dòng mã phải tự viết</span></div>
-  </div>
-  <div class="cue"><i></i>Cuộn xuống</div>
-</section>
-
-<!-- BỐN BÀI TOÁN -->
-<section class="sec light" id="bai-toan">
-  <div class="wrap">
-    <div class="kick rv">Vì sao có nền tảng này</div>
-    <h2 class="h2 rv d1">Bốn bài toán cốt lõi của mọi doanh nghiệp</h2>
-    <p class="lead rv d2">Thông tin đến từ khắp nơi: bảng tính của từng phòng, hộp thư, phần mềm nội bộ, trang web của đối tác, cổng đấu thầu. Doanh nghiệp chậm không vì thiếu dữ liệu, mà vì dữ liệu không đến đúng người vào đúng lúc. Mọi công cụ trên nền tảng này đều nhằm giải một trong bốn bài toán dưới đây.</p>
-    <div class="prin four">
-      <div class="rv"><svg><use href="#ic-sum"/></svg><b>Tổng hợp</b><p>Gom dữ liệu từ nhiều nguồn về một chỗ, tự động theo giờ: bảng tính các phòng ban, email, website, cổng thông tin công.</p></div>
-      <div class="rv d1"><svg><use href="#ic-store"/></svg><b>Lưu trữ</b><p>Một kho có cấu trúc, ghi rõ nguồn và thời điểm, không trùng, không mất. Dữ liệu nằm trong tài khoản Google của chính công ty.</p></div>
-      <div class="rv d2"><svg><use href="#ic-run"/></svg><b>Vận hành</b><p>Quy trình có người phụ trách, người duyệt và hạn xử lý. Việc lặp lại chạy theo lịch, không phụ thuộc trí nhớ của ai.</p></div>
-      <div class="rv d3"><svg><use href="#ic-flow"/></svg><b>Luân chuyển</b><p>Đưa con số đến đúng người trước khi cần quyết định: email buổi sáng, thông báo trên điện thoại, báo cáo tự tổng hợp.</p></div>
-    </div>
-    <div class="who rv"><i>A</i><span>Người chia sẻ là một quản lý ngành hàng tại một hãng thiết bị y tế ở Việt Nam. Các công cụ ở đây được xây cho công việc thật, rồi hệ thống hoá lại để bạn áp dụng cho doanh nghiệp của mình.</span></div>
+<section class="open" id="open">
+  <div class="in">
+    <svg class="mark" viewBox="0 0 100 100" aria-label="AFB">
+      <defs>
+        <radialGradient id="mkBall" cx=".36" cy=".32" r=".75"><stop offset="0" stop-color="#FFF1DC"/><stop offset=".35" stop-color="#EBAE63"/><stop offset=".8" stop-color="#9A5E25"/><stop offset="1" stop-color="#5E3512"/></radialGradient>
+        <linearGradient id="mkSheen" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".75"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+        <clipPath id="mkClip"><circle cx="50" cy="50" r="29"/></clipPath>
+      </defs>
+      <g transform="rotate(-22 50 50)"><path class="rb" pathLength="100" d="M5 50 A45 14 0 0 1 95 50" fill="none" stroke="currentColor" stroke-width="3.2" opacity=".35"/></g>
+      <g class="ball"><circle cx="50" cy="50" r="29" fill="url(#mkBall)"/><g clip-path="url(#mkClip)"><rect class="sheen" x="35" y="0" width="18" height="100" fill="url(#mkSheen)"/></g></g>
+      <g transform="rotate(-22 50 50)">
+        <path class="gap" pathLength="100" d="M5 50 A45 14 0 0 0 95 50" fill="none" stroke="#fff" stroke-width="8"/>
+        <path class="rf" pathLength="100" d="M5 50 A45 14 0 0 0 95 50" fill="none" stroke="currentColor" stroke-width="3.2"/>
+        <circle class="dot" cx="22" cy="60" r="4.2" fill="currentColor"/>
+      </g>
+    </svg>
+    <div class="word" aria-hidden="true"><span>A</span><span>F</span><span>B</span></div>
+    <div class="sub2">Application for Business</div>
+    <div class="slog"><span style="animation-delay:1.75s">Đúng</span> <span style="animation-delay:1.85s">thông</span> <span style="animation-delay:1.95s">tin.</span> <span class="g" style="animation-delay:2.15s">Đúng</span> <span class="g" style="animation-delay:2.25s">người.</span> <span style="animation-delay:2.45s">Đúng</span> <span style="animation-delay:2.55s">lúc.</span></div>
+    <button class="vid" id="playIntro"><i><svg><use href="#ic-play"/></svg></i>Xem intro</button>
+    <p class="lead">Giải pháp làm sẵn cho Sales, Marketing, Back office và theo dõi thị trường. Cài vào tài khoản Google của doanh nghiệp, dữ liệu nằm trong Drive của bạn.</p>
+    <div class="cta"><a class="btn p" href="#giai-phap">Xem giải pháp<svg><use href="#ic-arrow"/></svg></a><a class="btn" href="giai-phap/theo-doi-thau/">Theo dõi thầu</a></div>
   </div>
 </section>
 
-<!-- BỘ CÔNG CỤ -->
-<section class="sec" id="bo-cong-cu">
-  <div class="wrap">
-    <div class="kick rv">Bộ công cụ</div>
-    <h2 class="h2 rv d1">Ba loại công cụ, một luồng thông tin</h2>
-    <div class="kinds">
-      <article class="kd rv"><svg><use href="#ic-app"/></svg><h3>Ứng dụng</h3><p>Ứng dụng web chạy trên máy tính và điện thoại, cài như một ứng dụng. Nhân viên nhập liệu, quản lý xem số, mọi người cùng một nguồn.</p><span>CRM · đơn hàng · kho · đào tạo · báo cáo</span></article>
-      <article class="kd rv d1"><svg><use href="#ic-skill"/></svg><h3>Skill</h3><p>Bộ hướng dẫn giúp Claude làm việc đúng cách của công ty: mẫu báo cáo, thuật ngữ sản phẩm, chuẩn trình bày, quy trình phân tích.</p><span>báo cáo tháng · phân tích thị trường · soạn email</span></article>
-      <article class="kd rv d2"><svg><use href="#ic-ext"/></svg><h3>Tiện ích</h3><p>Tiện ích trình duyệt và bot tự chạy, đi lấy thông tin thị trường thay bạn rồi gửi về đúng bảng dữ liệu.</p><span>gói thầu · giá cả · đối thủ · tin ngành</span></article>
+<section class="sec alt" id="giai-phap">
+  <div class="w">
+    <h2 class="h2">Giải pháp</h2>
+    <p class="note">Chọn theo bộ phận. Mỗi giải pháp có ảnh thật, cách cài đặt và hướng dẫn từng bước.</p>
+    <div class="chips" id="chips">
+      <button class="chip on" data-f="*">Tất cả</button><button class="chip" data-f="sales">Sales</button><button class="chip" data-f="mkt">Marketing</button><button class="chip" data-f="bo">Back office</button><button class="chip" data-f="mi">Thị trường &amp; đối thủ</button>
     </div>
-  </div>
-</section>
-
-<!-- CHUYÊN ĐỀ -->
-<section class="sec" id="chuyen-de">
-  <div class="wrap">
-    <div class="kick rv">Chuyên đề</div>
-    <h2 class="h2 rv d1">Mỗi phòng ban, một bộ công cụ</h2>
-    <p class="lead rv d2">Mỗi chuyên đề gồm ứng dụng, skill hoặc tiện ích đã chạy thật, kèm hướng dẫn từng bước, prompt sao chép được và tệp mẫu để tải về.</p>
-    <div class="tracks">
-      <a class="tk open rv" href="tender/"><span class="no">01</span><svg class="ico"><use href="#ic-ext"/></svg><h3>Đấu thầu &amp; thị trường</h3><p>Tự tìm gói thầu mới, tải hồ sơ, tổng hợp kết quả trúng thầu, gửi email mỗi sáng và xem thị trường trên ứng dụng phân tích.</p><div class="st"><span class="badge">Đã mở</span><span class="go"><svg width="18" height="18"><use href="#ic-arrow"/></svg></span></div></a>
-      <div class="tk rv d1"><span class="no">02</span><svg class="ico"><use href="#ic-app"/></svg><h3>Bán hàng &amp; CRM</h3><p>Kế hoạch đi địa bàn, cơ hội bán hàng, đơn hàng chờ duyệt, bản đồ khách hàng. Nhân viên cập nhật trên điện thoại, quản lý thấy ngay.</p><div class="st"><span class="badge">Sắp ra mắt</span></div></div>
-      <div class="tk rv d2"><span class="no">03</span><svg class="ico"><use href="#ic-flow"/></svg><h3>Marketing &amp; sự kiện</h3><p>Chuẩn bị sự kiện theo mốc, duyệt ấn phẩm nhiều cấp, đo hiệu quả bài đăng và tin nhắn khách hàng.</p><div class="st"><span class="badge">Sắp ra mắt</span></div></div>
-      <div class="tk rv d3"><span class="no">04</span><svg class="ico"><use href="#ic-store"/></svg><h3>Kho &amp; đơn hàng</h3><p>Từ đơn đặt hàng đến lấy hàng, đóng gói, giao hàng: mỗi bước có người làm, có giờ dự kiến, có nhắc khi chậm.</p><div class="st"><span class="badge">Sắp ra mắt</span></div></div>
-      <div class="tk rv d1"><span class="no">05</span><svg class="ico"><use href="#ic-skill"/></svg><h3>Đào tạo</h3><p>Lịch đào tạo, học online bằng video, bài kiểm tra, chứng chỉ khi học xong và bảng xếp hạng học viên.</p><div class="st"><span class="badge">Sắp ra mắt</span></div></div>
-      <div class="tk rv d2"><span class="no">06</span><svg class="ico"><use href="#ic-sum"/></svg><h3>Quản lý &amp; báo cáo</h3><p>Báo cáo tuần, tháng tự tổng hợp từ các ứng dụng khác; KPI theo người, cảnh báo việc trễ hạn, gửi đúng người, đúng giờ.</p><div class="st"><span class="badge">Sắp ra mắt</span></div></div>
-      <div class="tk ask rv d3"><span class="no">+</span><h3>Bạn cần chuyên đề nào?</h3><p>Gửi đề xuất về công việc bạn muốn tự động hoá. Chủ đề được nhiều người chọn sẽ ra trước.</p><div class="st"><span class="badge">Góp ý</span></div></div>
-    </div>
-  </div>
-</section>
-
-<!-- NỀN TẢNG -->
-<section class="sec" id="nen-tang">
-  <div class="wrap">
-    <div class="kick rv">Nền tảng kỹ thuật</div>
-    <h2 class="h2 rv d1">Một ứng dụng gồm những lớp nào</h2>
-    <p class="lead rv d2">Mọi chuyên đề dùng chung một kiến trúc. Bấm vào từng lớp để xem nó làm gì. Bạn không phải tự viết lớp nào: Claude Code viết, bạn duyệt.</p>
-    <div class="plat">
-      <div class="stackv rv">
-        <div class="stack" id="stack">
-          <div class="ly" style="--i:0" data-l="3"><div class="grid"></div><span class="chip">04</span><div class="lt">Tự động<small>GitHub Actions</small></div></div>
-          <div class="ly" style="--i:1" data-l="2"><div class="grid"></div><span class="chip">03</span><div class="lt">Dữ liệu<small>Google Sheets · Drive</small></div></div>
-          <div class="ly" style="--i:2" data-l="1"><div class="grid"></div><span class="chip">02</span><div class="lt">Máy chủ<small>Google Apps Script</small></div></div>
-          <div class="ly on" style="--i:3" data-l="0"><div class="grid"></div><span class="chip">01</span><div class="lt">Giao diện<small>GitHub Pages</small></div></div>
-          <i class="flow"></i><i class="flow b"></i>
-        </div>
-        <button class="builder" data-l="4"><svg><use href="#ic-claude"/></svg><div><b>Claude Code</b><span>Người xây mọi lớp</span></div></button>
+    <div class="grid" id="grid">
+      <a class="card" data-g="mi" href="giai-phap/theo-doi-thau/">
+        <div class="im"><img src="tender/media/b01.webp" alt="Ứng dụng phân tích kết quả trúng thầu" loading="lazy"></div>
+        <div class="bd"><span class="seg">Thị trường &amp; đối thủ</span><h3>Theo dõi thầu</h3><p>Gói thầu mới, kết quả trúng thầu và nhà thầu đối thủ ở địa bàn của bạn, gửi về email mỗi sáng.</p>
+          <div class="ft"><span class="go">Xem giải pháp<svg><use href="#ic-arrow"/></svg></span></div></div>
+      </a>
+      <div class="card dim" data-g="sales">
+        <div class="im"><div class="il"><svg><use href="#ic-route"/></svg></div></div>
+        <div class="bd"><span class="seg">Sales</span><h3>Quản lý đi địa bàn</h3><p>Kế hoạch gặp khách, ảnh tại điểm, đơn hàng chờ duyệt. Quản lý xem ngay trên điện thoại.</p>
+          <div class="ft"><span class="soon">Sắp ra mắt</span></div></div>
       </div>
-      <div class="pnl rv d1" id="pnl">
-        <div class="ptab" id="ptab"></div>
-        <div class="body" id="pbody"></div>
+      <div class="card dim" data-g="mkt">
+        <div class="im"><div class="il"><svg><use href="#ic-mega"/></svg></div></div>
+        <div class="bd"><span class="seg">Marketing</span><h3>Sự kiện và khảo sát khách hàng</h3><p>Chuẩn bị sự kiện theo mốc, khảo sát bằng mã QR, kết quả vào bảng tính ngay khi khách gửi.</p>
+          <div class="ft"><span class="soon">Sắp ra mắt</span></div></div>
+      </div>
+      <div class="card dim" data-g="bo">
+        <div class="im"><div class="il"><svg><use href="#ic-box"/></svg></div></div>
+        <div class="bd"><span class="seg">Back office</span><h3>Kho và xuất hàng</h3><p>Từ đơn đặt hàng đến đóng gói, giao hàng. Mỗi bước có người làm, giờ dự kiến và nhắc việc khi chậm.</p>
+          <div class="ft"><span class="soon">Sắp ra mắt</span></div></div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- CÁCH XÂY -->
-<section class="sec light" id="cach-xay">
-  <div class="wrap">
-    <div class="kick rv">Cách xây</div>
-    <h2 class="h2 rv d1">Từ ý tưởng đến ứng dụng chạy thật, qua năm chặng</h2>
-    <p class="lead rv d2">Chặng nào bạn cũng được xem trước rồi mới làm tiếp. Không có bước nào yêu cầu bạn tự viết mã.</p>
-    <ol class="road" id="road"><span class="ln"></span>
-      <li><span class="dot">1</span><b>Mô tả ý tưởng</b><p>Viết vài câu: ai dùng, để làm gì, dữ liệu đang ở đâu. Claude hỏi lại những điểm chưa rõ.</p></li>
-      <li><span class="dot">2</span><b>Duyệt thiết kế</b><p>Nhận bản thiết kế một trang: các màn hình, bảng dữ liệu, ai được xem gì, chi phí.</p></li>
-      <li><span class="dot">3</span><b>Bấm thử bản demo</b><p>Giao diện chạy với dữ liệu mẫu trên máy tính và điện thoại. Sửa đến khi bạn đồng ý.</p></li>
-      <li><span class="dot">4</span><b>Đưa lên mạng</b><p>Tạo kho GitHub, bảng tính, máy chủ Apps Script theo hướng dẫn có hình. Ứng dụng có địa chỉ riêng.</p></li>
-      <li><span class="dot">5</span><b>Vận hành, cải tiến</b><p>Mỗi yêu cầu mới thành một đề xuất thay đổi để bạn duyệt. Hệ thống lớn dần theo nhu cầu.</p></li>
-    </ol>
-  </div>
-</section>
 
-<!-- SKILL TRẢ PHÍ -->
-<section class="sec" id="skill">
-  <div class="wrap">
-    <div class="kick rv">Skill Idea to App</div>
-    <h2 class="h2 rv d1">Trợ lý dựng ứng dụng theo đúng quy trình trên</h2>
-    <div class="skillx">
-      <div class="sk-l rv">
-        <p class="lead" style="margin:0">Cài skill vào Claude, rồi chỉ cần nói "Tôi muốn làm ứng dụng…". Claude sẽ hỏi đúng câu, dựng bản thiết kế, bản demo và hướng dẫn bạn đưa lên mạng.</p>
-        <ul>
-          <li><svg><use href="#ic-check"/></svg>Bộ câu hỏi dẫn dắt từ ý tưởng đến bản thiết kế một trang</li>
-          <li><svg><use href="#ic-check"/></svg>Khung ứng dụng dựng sẵn: đăng nhập bằng mã email, mở tức thì, cài lên điện thoại</li>
-          <li><svg><use href="#ic-check"/></svg>Máy chủ Apps Script mẫu, lưu dữ liệu vào Google Sheets</li>
-          <li><svg><use href="#ic-check"/></svg>Công cụ chụp ảnh, đo tốc độ, rà soát ứng dụng có sẵn</li>
-          <li><svg><use href="#ic-check"/></svg>11 bộ hướng dẫn bằng hình: GitHub, Apps Script, cài ứng dụng lên điện thoại…</li>
-        </ul>
-        <ol class="inst"><li>Tải tệp .zip sau khi thanh toán</li><li>Mở claude.ai ▸ Customize ▸ Skills ▸ tải tệp lên</li><li>Gõ: "Tôi muốn làm ứng dụng quản lý …"</li></ol>
-      </div>
-      <div class="sk-r rv d1">
-        <div class="kick">Một lần tải</div>
-        <div class="price">20.000 đ<small>/ lượt tải</small></div>
-        <p class="note">Thanh toán bằng chuyển khoản qua mã QR. Hệ thống tự xác nhận và gửi liên kết tải về email của bạn.</p>
-        <ul class="sk-pts">
-          <li><svg><use href="#ic-lock"/></svg>Liên kết tải riêng cho từng người, hiệu lực 24 giờ</li>
-          <li><svg><use href="#ic-check"/></svg>Nhận bản cập nhật trong 30 ngày</li>
-        </ul>
-        <button class="btn pri" id="buy">Mua và tải skill<svg><use href="#ic-arrow"/></svg></button>
-      </div>
-    </div>
-  </div>
-</section>
+<footer class="foot"><div class="w"><a class="brand" href="./"><svg><use href="#lg"/></svg>AFB</a><span>Application for Business</span></div></footer>
 
-<footer class="foot">
-  <div class="wrap">
-    <a class="brand" href="./"><svg class="lgo"><use href="#lg"/></svg><span><b>AFB</b><small>Application for Business</small></span></a>
-    <span>Hướng dẫn xây công cụ thông tin cho doanh nghiệp</span>
-    <span class="sp">Ví dụ minh hoạ dùng dữ liệu công khai hoặc dữ liệu mẫu; tên hãng, nhà thầu đã ẩn danh.</span>
-  </div>
-</footer>
-
-<!-- HỘP THOẠI MUA -->
-<div class="dlg" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dlgT">
-  <div class="box">
-    <button class="x" data-close aria-label="Đóng">×</button>
-    <div data-step="1">
-      <h3 id="dlgT">Mua skill Idea to App</h3>
-      <p class="s">20.000 đ · liên kết tải gửi về email này</p>
-      <label for="em">Email nhận liên kết tải</label>
-      <input id="em" type="email" placeholder="ten@congty.vn" autocomplete="email">
-      <button class="btn pri" id="mkOrder">Tạo mã thanh toán</button>
-    </div>
-    <div data-step="2" hidden>
-      <h3>Quét mã để chuyển khoản</h3>
-      <p class="s">Giữ nguyên nội dung chuyển khoản để hệ thống tự nhận ra đơn của bạn.</p>
-      <div class="qrw"><div><canvas id="qr" width="134" height="134"></canvas><div class="demo">MÃ MINH HOẠ</div></div>
-        <div class="kv"><div><span>Số tiền</span><b>20.000 đ</b></div><div><span>Nội dung</span><b class="code" id="ocode">A4B 0000</b></div><div><span>Ngân hàng</span><b>(điền sau)</b></div><div><span>Chủ tài khoản</span><b>(điền sau)</b></div></div></div>
-      <div class="wait"><i class="spin"></i><span>Đang chờ tiền về. Trang tự cập nhật, bạn không cần tải lại.</span></div>
-      <button class="btn" id="simPay">Bản demo: giả lập đã nhận tiền</button>
-    </div>
-    <div data-step="3" hidden>
-      <div class="okc"><svg><use href="#ic-check"/></svg></div>
-      <h3>Đã nhận 20.000 đ</h3>
-      <p class="s">Liên kết tải đã gửi tới <b id="oem"></b>. Liên kết dùng được trong 24 giờ, tối đa 3 lần tải.</p>
-      <button class="btn pri" id="dl">Tải skill (.zip)</button>
-      <button class="lnk" data-close>Đóng</button>
-    </div>
-  </div>
-</div>
 <div class="toast" id="toast"></div>
 
 <script src="assets/js/scene3d.js" defer></script>
-<script src="assets/js/film.js" defer></script>
-<script src="assets/js/home.js" defer></script>
+<script src="assets/js/film.js?v=2" defer></script>
+<script src="assets/js/store.js?v=3" defer></script>
 </body>
 </html>

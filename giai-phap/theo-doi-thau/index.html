@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Theo dõi thầu · AFB</title>
+<meta name="description" content="Gói thầu mới, kết quả trúng thầu và nhà thầu đối thủ ở địa bàn của bạn, gửi về email mỗi sáng. Dữ liệu lấy từ Hệ thống mạng đấu thầu quốc gia và nằm trong Google Drive của doanh nghiệp.">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="stylesheet" href="../../assets/css/fonts.css">
+<link rel="stylesheet" href="../../assets/css/store.css?v=4">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="lg" viewBox="0 0 100 100"><defs><radialGradient id="lgBall" cx=".36" cy=".32" r=".75"><stop offset="0" stop-color="#FFE9C7"/><stop offset=".35" stop-color="#E8A75C"/><stop offset=".8" stop-color="#8E5420"/><stop offset="1" stop-color="#5E3512"/></radialGradient></defs><g transform="rotate(-22 50 50)"><path d="M5 50 A45 14 0 0 1 95 50" fill="none" stroke="currentColor" stroke-width="3.6" opacity=".4"/></g><circle cx="50" cy="50" r="29" fill="url(#lgBall)"/><g transform="rotate(-22 50 50)"><path d="M5 50 A45 14 0 0 0 95 50" fill="none" stroke="#fff" stroke-width="8.5"/><path d="M5 50 A45 14 0 0 0 95 50" fill="none" stroke="currentColor" stroke-width="3.6"/><circle cx="22" cy="60" r="4.2" fill="currentColor"/></g></symbol>
+ <symbol id="ic-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+<header class="top">
+  <div class="w">
+    <a class="brand" href="../../"><svg><use href="#lg"/></svg>AFB</a>
+    <nav><a href="../../#giai-phap">Giải pháp</a><a href="../../tender/">Hướng dẫn cài đặt</a></nav>
+  </div>
+</header>
+
+<section class="ph">
+  <div class="w">
+    <div>
+      <div class="crumb"><a href="../../#giai-phap">Giải pháp</a> / Thị trường &amp; đối thủ</div>
+      <h1>Không bỏ lỡ gói thầu nào ở địa bàn của bạn</h1>
+      <p class="lead">Mỗi sáng, gói thầu mới, kết quả trúng thầu và nhà thầu đối thủ của các bệnh viện bạn theo dõi được gửi về email. Dữ liệu lấy từ Hệ thống mạng đấu thầu quốc gia và nằm trong Google Drive của doanh nghiệp bạn.</p>
+      <div class="cta"><a class="btn p" href="../../tender/">Bắt đầu cài đặt<svg><use href="#ic-arrow"/></svg></a><a class="btn" href="#he-thong">Xem hệ thống làm việc</a></div>
+      <ul class="facts"><li>Bot tự quét lúc 6 giờ sáng</li><li>Email tới từng người lúc 7 giờ 20</li><li>Cài đặt một lần, khoảng 2–3 giờ</li></ul>
+    </div>
+    <div class="frame"><div class="bar"><i></i><i></i><i></i><span>Ứng dụng phân tích kết quả trúng thầu</span></div><img src="../../tender/media/b01.webp" alt="Ứng dụng phân tích kết quả trúng thầu" width="1500" height="937"></div>
+  </div>
+</section>
+
+<section class="sec alt">
+  <div class="w">
+    <h2 class="h2">Việc hằng ngày của nhóm thầu thay đổi thế nào</h2>
+    <div class="ba">
+      <div class="row hd"><div>Trước đây</div><div>Khi có hệ thống</div></div>
+      <div class="row"><div>Mỗi sáng mở cổng đấu thầu, dò từng bệnh viện</div><div>Bot quét lúc 6 giờ, chỉ báo gói mới</div></div>
+      <div class="row"><div>Biết có gói thầu khi đã sát hạn nộp hồ sơ</div><div>Biết ngay ngày đăng, kèm hạn đóng thầu</div></div>
+      <div class="row"><div>Tải hồ sơ, đổi tên tệp, chép số liệu sang bảng tính</div><div>Hồ sơ tự về Drive, mỗi gói một thư mục</div></div>
+      <div class="row"><div>Không rõ ai trúng, trúng giá bao nhiêu</div><div>Thị phần theo hãng, nhà thầu, đơn giá trúng</div></div>
+      <div class="row"><div>Hợp đồng của đối thủ hết hạn mà không ai để ý</div><div>Danh sách hợp đồng sắp hết hạn để chuẩn bị gói kế tiếp</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="he-thong">
+  <div class="w">
+    <h2 class="h2">Hệ thống làm việc mỗi ngày</h2>
+    <p class="note">Bốn bước chạy tự động. Bạn chỉ đọc kết quả.</p>
+    <div class="flow" id="flow">
+      <div class="steps">
+        <button class="step on"><span class="t">Thu thập <small>6:00</small></span><p>Bot vào cổng đấu thầu, tìm gói mới của từng bệnh viện bạn theo dõi, tải thông báo mời thầu, biên bản mở thầu và kết quả.</p><i class="pg"></i></button>
+        <button class="step"><span class="t">Lưu trữ <small>15 phút một lần</small></span><p>Mỗi gói một dòng, mỗi hồ sơ một thư mục. Hàng hóa trúng thầu gộp vào một bảng, không trùng, không thất lạc.</p><i class="pg"></i></button>
+        <button class="step"><span class="t">Phân tích <small>cả ngày</small></span><p>Nhóm hàng của bạn được mua bao nhiêu, của hãng nào, ở tỉnh nào, ai đang trúng và hợp đồng nào sắp hết hạn.</p><i class="pg"></i></button>
+        <button class="step"><span class="t">Gửi đúng người <small>7:20</small></span><p>Mỗi nhân viên nhận email tin thầu của tỉnh mình phụ trách. Bấm vào gói là mở hồ sơ. Không có tin mới thì không gửi.</p><i class="pg"></i></button>
+      </div>
+      <div class="frame shot"><div class="bar"><i></i><i></i><i></i></div><div class="box">
+        <img class="on" src="../../tender/media/e02.webp" alt="Kết quả tìm gói thầu trên cổng đấu thầu">
+        <img src="../../tender/media/b19.webp" alt="Bảng tổng hợp hàng hóa trúng thầu" loading="lazy">
+        <img src="../../tender/media/e12.webp" alt="Màn hình thị trường sản phẩm" loading="lazy">
+        <img src="../../tender/media/b21.webp" alt="Email tin thầu buổi sáng" loading="lazy">
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec alt">
+  <div class="w">
+    <h2 class="h2">Những gì nhóm của bạn nhìn thấy</h2>
+    <div class="feat">
+      <div class="ft2"><div class="im"><img src="../../tender/media/e13.webp" alt="Bản đồ" loading="lazy"></div><div class="bd"><h3>Bản đồ thị trường</h3><p>Tỉnh nào mua nhiều, hãng nào dẫn đầu, gói nào đang mời thầu và còn bao nhiêu ngày.</p></div></div>
+      <div class="ft2"><div class="im"><img src="../../tender/media/e14.webp" alt="Tiến độ thầu" loading="lazy"></div><div class="bd"><h3>Tiến độ từng gói</h3><p>Từ kế hoạch, mời thầu, mở thầu đến kết quả. Cảnh báo gói sắp đóng thầu có hàng của bạn.</p></div></div>
+      <div class="ft2"><div class="im"><img src="../../tender/media/e17.webp" alt="Nhà thầu" loading="lazy"></div><div class="bd"><h3>Nhà thầu đang trúng</h3><p>Công ty nào đang bán, bán hàng của hãng nào, ở đâu, giá trị trúng theo từng năm.</p></div></div>
+      <div class="ft2"><div class="im"><img src="../../tender/media/e18.webp" alt="Đối thủ" loading="lazy"></div><div class="bd"><h3>So sánh với đối thủ</h3><p>Thị phần theo năm của đối thủ và của bạn, nơi đối thủ thay bạn và lý do trượt thầu.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="w">
+    <h2 class="h2">Bộ cài đặt gồm</h2>
+    <div class="box3">
+      <div><b>Hướng dẫn 12 bước</b><p>Có hình, đi từ chuẩn bị tài khoản tới chạy thử và bật lịch tự động.</p></div>
+      <div><b>Prompt soạn sẵn</b><p>Sao chép, dán cho Claude Code. Claude viết toàn bộ phần mềm.</p></div>
+      <div><b>Tệp quy tắc dữ liệu</b><p>Giữ số liệu không trùng, không sai, không mất trong suốt quá trình chạy.</p></div>
+      <div><b>Bảng chọn cấu hình</b><p>Bật, tắt từng phần để thấy hệ thống làm được gì và tốn bao nhiêu mỗi tháng.</p></div>
+    </div>
+    <div class="need">
+      <div><h3>Cần chuẩn bị</h3><ul>
+        <li>Tài khoản Google cho hệ thống<span>bắt buộc</span></li>
+        <li>Tài khoản GitHub<span>bắt buộc</span></li>
+        <li>Gói Claude có Claude Code<span>bắt buộc</span></li>
+        <li>Máy Windows có VNeGP Agent<span>để tải hồ sơ mời thầu</span></li>
+      </ul></div>
+      <div><h3>Chi phí vận hành mỗi tháng</h3><ul>
+        <li>Google, GitHub<span>0 đ với gói thường</span></li>
+        <li>Gói Claude<span>trả cho Anthropic</span></li>
+        <li>Claude API, đọc hồ sơ<span>khoảng 0,004–0,01 USD một gói</span></li>
+        <li>Bản tin Báo Đấu thầu<span>tuỳ chọn, theo báo giá</span></li>
+      </ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec alt">
+  <div class="w">
+    <h2 class="h2">Câu hỏi thường gặp</h2>
+    <div class="faq">
+      <details><summary>Dữ liệu nằm ở đâu?</summary><p>Trong tài khoản Google và GitHub của chính doanh nghiệp bạn. Hồ sơ thầu lưu trên Google Drive, số liệu trên Google Sheets.</p></details>
+      <details><summary>Tôi không biết lập trình thì có cài được không?</summary><p>Được. Bạn giao việc cho Claude Code bằng tiếng Việt theo prompt soạn sẵn. Claude viết mã, chạy thử và gửi bạn duyệt trước khi áp dụng.</p></details>
+      <details><summary>Doanh nghiệp không thuộc ngành y tế dùng được không?</summary><p>Được. Cổng đấu thầu có gói của mọi ngành. Bạn thay danh sách chủ đầu tư và bảng từ khoá nhóm hàng của công ty mình.</p></details>
+      <details><summary>Máy Mac dùng được không?</summary><p>Phần tự động và ứng dụng phân tích chạy trên mọi máy. Riêng tải hồ sơ mời thầu (Chương V, quyết định phê duyệt) cần một máy Windows có VNeGP Agent.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="w">
+    <div class="band"><h2>Bắt đầu cài đặt hệ thống theo dõi thầu cho doanh nghiệp của bạn</h2><a class="btn" href="../../tender/">Mở hướng dẫn cài đặt<svg><use href="#ic-arrow"/></svg></a></div>
+  </div>
+</section>
+
+<footer class="foot"><div class="w"><a class="brand" href="../../"><svg><use href="#lg"/></svg>AFB</a><span>Application for Business</span></div></footer>
+<script src="../../assets/js/store.js?v=3" defer></script>
+</body>
+</html>

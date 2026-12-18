@@ -75,7 +75,7 @@ const SETUP = (function () {
       c: 'Bấm dấu <b>＋</b> ở góc trên ▸ <b>New organization</b>. “Tổ chức” (organization) là một tài khoản đứng tên công ty; các kho mã của hệ thống nằm trong tổ chức này, nhiều người cùng quản lý được.' },
     { s: W('github.com/account/organizations/new', GH('<div class="pg">' + '<div class="h1">Set up your organization</div>' + F('on', 'Organization name', '') + F('oe', 'Contact email', '') + '<div class="row1"><b>This organization belongs to:</b> <span class="mut">My personal account</span></div><div class="right">' + B('nx', 'Next', 'g') + '</div></div>')),
       a: [['t', 'on', 'congty-thau'], ['t', 'oe', 'it@congty.vn'], ['c', 'nx']],
-      c: 'Chọn gói <b>Free</b> (miễn phí), đặt tên tổ chức, ví dụ <b>congty-thau</b>, nhập email liên hệ, bấm <b>Next</b>.' },
+      c: 'Chọn gói <b>Free</b>, đặt tên tổ chức, ví dụ <b>congty-thau</b>, nhập email liên hệ, bấm <b>Next</b>.' },
     { s: W('github.com/new', GH('<div class="pg"><div class="h1">Create a new repository</div>' + F('own', 'Owner', '', 'congty-thau') + F('rn', 'Repository name', '') + '<div class="radio"><span class="rb" data-k="pub">○ Public</span><span class="rb" data-k="pri">○ Private</span></div><div class="right">' + B('cr', 'Create repository', 'g') + '</div></div>')),
       a: [['t', 'rn', 'thau-backend'], ['c', 'pri'], ['c', 'cr']],
       c: 'Bấm ＋ ▸ <b>New repository</b> để tạo <b>kho mã</b> (repository, nơi chứa các tệp chương trình). Kho thứ nhất tên <b>thau-backend</b>, chọn <b>Private</b> (riêng tư): chứa máy chủ và các bot.' },
@@ -217,7 +217,7 @@ const SETUP = (function () {
       c: 'Trên máy đó, mở ứng dụng Tender Result và đăng nhập một lần. Tiện ích tự nhận đăng nhập và báo <b>Đã kết nối</b>. Từ giờ, mỗi phút tiện ích hỏi máy chủ có gói nào cần tải.' },
     { s: W('muasamcong.mof.gov.vn', '<div class="pg cen"><div class="h1">VNeGP Client Agent</div><p class="pp">Phần mềm của Hệ thống mạng đấu thầu quốc gia, cài trên máy Windows, dùng để tải tệp đính kèm.</p>' + B('ag', 'Tải bộ cài', 'b') + '<div class="extpop hid" data-k="pop"><b>Tải hồ sơ thầu</b><span class="ok1">● VNeGP Agent đang chạy · tải được mọi tệp</span></div></div>'),
       a: [['c', 'ag'], ['w', 900], ['s', 'pop']],
-      c: '<b>Tuỳ chọn:</b> cài <b>VNeGP Client Agent</b> từ trang muasamcong (mục Hướng dẫn / Tải phần mềm) và để chạy. Khi đó tiện ích tải thêm <b>tệp đính kèm</b>: Chương V hồ sơ mời thầu (yêu cầu kỹ thuật), quyết định phê duyệt, báo cáo đánh giá.' }
+      c: '<b>Tuỳ chọn:</b> cài <b>VNeGP Client Agent</b> từ trang muasamcong (mục Hướng dẫn / Tải phần mềm) và để chạy. Khi đó tiện ích tải thêm <b>tệp đính kèm</b> như Chương V hồ sơ mời thầu (yêu cầu kỹ thuật), quyết định phê duyệt, báo cáo đánh giá.' }
   ] });
 
   /* 9 — Chạy thử */
@@ -280,7 +280,7 @@ const FLOWS = (function () {
       c: '<b>Tiện ích Chrome</b> nhận việc từ máy chủ và nhờ <b>VNeGP Agent</b> tải những tệp đính kèm mà bot trên mạng không tải được, ví dụ Chương V – yêu cầu kỹ thuật.' },
     { s: W('docs.google.com/spreadsheets/…', IMG('media/e07.webp')) + clock('Mỗi 15 phút', 'Gộp và làm sạch'),
       a: [],
-      c: 'Mỗi 15 phút, mọi danh sách hàng hóa được <b>gộp vào một bảng tổng</b> (thêm tỉnh, chủ đầu tư, số gói), rồi <b>làm sạch</b>: thống nhất tên hãng, đổi đơn vị, xếp nhóm sản phẩm.' },
+      c: 'Mỗi 15 phút, mọi danh sách hàng hóa được <b>gộp vào một bảng tổng</b> (thêm tỉnh, chủ đầu tư, số gói), rồi <b>làm sạch</b> bằng cách thống nhất tên hãng, đổi đơn vị, xếp nhóm sản phẩm.' },
     { s: '<div class="phonew"><div class="phone"><div class="pnh">Gmail · 07:20</div><img alt="" src="media/e08.webp"></div><div class="phx"><div class="ofl"><b>Email buổi sáng</b></div><div class="ofl">Mỗi nhân viên kinh doanh nhận tin của <b>tỉnh mình phụ trách</b></div><div class="ofl">Kết quả mới · gói đang dự · hồ sơ mời thầu mới · kế hoạch mới</div><div class="ofl">Không có tin thì không gửi</div></div></div>' + clock('07:20', 'Email báo cáo'),
       a: [],
       c: '<b>7 giờ 20</b>, mỗi nhân viên kinh doanh nhận một email gồm tin thầu mới của tỉnh mình phụ trách. Bấm vào gói là mở thẳng hồ sơ.' },
@@ -335,7 +335,7 @@ const FLOWS = (function () {
   const EXT = [{ t: 'Tiện ích Chrome', steps: [
     { s: W('chrome://extensions', IMG('media/e10.webp', HOT('c', 26, 29.5, 33, 33) + HOT('lu', 2.8, 9.5, 8.6, 4))), a: [['h', 'lu'], ['h', 'c']],
       c: 'Tiện ích được cài trong Chrome của máy văn phòng và hiện thành thẻ “Tải hồ sơ thầu” trong trang <b>chrome://extensions</b>. Với Chrome tiếng Anh, nút “Tải tiện ích đã giải nén” có tên <b>Load unpacked</b>.' },
-    { s: W('Tiện ích · Tải hồ sơ thầu', '<div class="office"><img class="pop" alt="" src="media/e11.webp"><div class="ofx"><div class="ofl" data-k="a"><b>Trạng thái</b>: VNeGP Agent đang chạy — tải được mọi tệp</div><div class="ofl" data-k="b"><b>Đang tải</b>: số gói và tên bệnh viện</div><div class="ofl" data-k="c"><b>Tải ngay</b> / <b>Tạm dừng</b> / mở ứng dụng</div></div></div>'),
+    { s: W('Tiện ích · Tải hồ sơ thầu', '<div class="office"><img class="pop" alt="" src="media/e11.webp"><div class="ofx"><div class="ofl" data-k="a"><b>Trạng thái</b> · VNeGP Agent đang chạy — tải được mọi tệp</div><div class="ofl" data-k="b"><b>Đang tải</b>: số gói và tên bệnh viện</div><div class="ofl" data-k="c"><b>Tải ngay</b> / <b>Tạm dừng</b> / mở ứng dụng</div></div></div>'),
       a: [['h', 'a'], ['h', 'b'], ['h', 'c']],
       c: 'Bấm biểu tượng tiện ích để xem trạng thái: có VNeGP Agent hay không, đang tải gói nào, tải ngay hoặc tạm dừng.' },
     { s: W('Máy văn phòng', '<div class="pipe"><div class="pn" data-k="a"><svg><use href="#l-googleappsscript"/></svg><b>Máy chủ</b><small>“Gói IB2600604507 cần Chương V”</small></div><span class="pa">→</span><div class="pn" data-k="b"><svg><use href="#l-googlechrome"/></svg><b>Tiện ích</b><small>mở gói trong cửa sổ thu nhỏ</small></div><span class="pa">→</span><div class="pn" data-k="c"><svg style="fill:none;stroke:#b25d00;stroke-width:1.9"><use href="#i-puzzle"/></svg><b>VNeGP Agent</b><small>chạy trên máy này, tải tệp đính kèm</small></div><span class="pa">→</span><div class="pn" data-k="d"><svg><use href="#l-googledrive"/></svg><b>Drive</b><small>đúng thư mục gói</small></div></div>'),
@@ -347,18 +347,18 @@ const FLOWS = (function () {
   const T = (t, ic, img, steps) => ({ t: t, ic: ic, img: img, steps: steps.map(s => ({ r: s[1], c: s[0] })) });
   const TOUR = [
     T('Thị trường sản phẩm', 'i-mk', 'media/e12.webp', [
-      ['<b>Thị trường sản phẩm</b>: một nhóm hàng được mua bao nhiêu, của hãng nào, ở đâu — tính từ kết quả trúng thầu công khai.'],
+      ['<b>Thị trường sản phẩm</b>. Một nhóm hàng được mua bao nhiêu, của hãng nào, ở đâu — tính từ kết quả trúng thầu công khai.'],
       ['Thanh trên cùng có <b>8 chức năng</b>. Bấm để chuyển màn hình.', [0, 5, 82, 7]],
       ['Chọn <b>nhóm sản phẩm</b> và <b>khoảng thời gian</b>. Mọi số liệu bên dưới đổi theo.', [16, 15, 52, 6]],
       ['Danh sách nhóm sản phẩm, kèm tổng giá trị trúng thầu từng nhóm.', [0, 22, 20, 34]],
-      ['<b>Dung lượng thị trường</b>: tổng giá trị trúng thầu, số gói, số chủ đầu tư, số mặt hàng, so với năm trước.', [0, 56, 20, 26]],
+      ['<b>Dung lượng thị trường</b>. Tổng giá trị trúng thầu, số gói, số chủ đầu tư, số mặt hàng, so với năm trước.', [0, 56, 20, 26]],
       ['Giá trị trúng thầu <b>theo tháng</b>: thấy mùa mua sắm của bệnh viện.', [21, 22, 42, 21]],
-      ['<b>Thị phần hãng</b>: mỗi hãng chiếm bao nhiêu phần trăm giá trị. Hãng của bạn được tô vàng.', [21, 43, 42, 28]],
-      ['<b>Phân khúc giá</b>: đơn giá trúng thấp nhất, mức phổ biến và cao nhất — tham khảo khi định giá dự thầu.', [21, 71, 42, 13]],
-      ['<b>Theo tỉnh</b>: tỉnh mua nhiều nhất. Bấm vào tỉnh để xem chi tiết.', [63, 22, 37, 40]],
-      ['<b>Nhà thầu trúng nhiều nhất</b>: các công ty đang bán nhóm hàng này cho bệnh viện.', [63, 62, 37, 24]]]),
+      ['<b>Thị phần hãng</b>. Mỗi hãng chiếm bao nhiêu phần trăm giá trị. Hãng của bạn được tô vàng.', [21, 43, 42, 28]],
+      ['<b>Phân khúc giá</b>. Đơn giá trúng thấp nhất, mức phổ biến và cao nhất — tham khảo khi định giá dự thầu.', [21, 71, 42, 13]],
+      ['<b>Theo tỉnh</b>. Tỉnh mua nhiều nhất. Bấm vào tỉnh để xem chi tiết.', [63, 22, 37, 40]],
+      ['<b>Nhà thầu trúng nhiều nhất</b>. Các công ty đang bán nhóm hàng này cho bệnh viện.', [63, 62, 37, 24]]]),
     T('Bản đồ', 'i-map', 'media/e13.webp', [
-      ['<b>Bản đồ</b>: nhìn toàn quốc, tỉnh nào mua nhiều, ai đang bán ở đó.'],
+      ['<b>Bản đồ</b>. Nhìn toàn quốc, tỉnh nào mua nhiều, ai đang bán ở đó.'],
       ['Chọn tô màu theo <b>giá trị trúng</b>, <b>số gói</b> hoặc <b>gói đang mời thầu</b>.', [46, 15, 22, 5]],
       ['Tỉnh màu đậm là nơi mua nhiều. Bấm vào tỉnh để xem.', [0, 22, 25, 74]],
       ['<b>Xếp hạng tỉnh</b> theo giá trị và số gói.', [25, 22, 38, 50]],
@@ -367,49 +367,49 @@ const FLOWS = (function () {
       ['<b>Hãng dẫn đầu</b> tại tỉnh; hãng của bạn tô vàng.', [64, 54, 36, 13]],
       ['<b>Gói đang mời thầu</b>, kèm số ngày còn lại trước khi đóng thầu.', [64, 67, 36, 15]]]),
     T('Tiến độ thầu', 'i-flow', 'media/e14.webp', [
-      ['<b>Tiến độ thầu</b>: mỗi gói đi qua 4 bước, từ kế hoạch đến kết quả.'],
-      ['<b>Cảnh báo</b>: gói sắp đóng thầu có hàng thuộc nhóm bạn theo dõi.', [0, 11, 100, 5]],
+      ['<b>Tiến độ thầu</b>. Mỗi gói đi qua 4 bước, từ kế hoạch đến kết quả.'],
+      ['<b>Cảnh báo</b>. Gói sắp đóng thầu có hàng thuộc nhóm bạn theo dõi.', [0, 11, 100, 5]],
       ['Xem tất cả hoặc chỉ <b>bệnh viện bạn theo dõi</b>.', [50, 15, 17, 6]],
-      ['<b>Kế hoạch lựa chọn nhà thầu</b>: bệnh viện dự kiến mua gì, khi nào.', [0, 23, 25, 62]],
-      ['<b>Đang mời thầu</b>: hạn đóng thầu; số dòng hàng trong hồ sơ mời thầu khớp nhóm của bạn.', [25, 23, 25, 62]],
-      ['<b>Đã mở thầu</b>: số nhà thầu tham dự, thứ hạng giá của bạn.', [50, 23, 25, 62]],
-      ['<b>Có kết quả</b>: nhà thầu trúng, giá trúng. Bấm vào gói để xem hồ sơ.', [75, 23, 25, 62]]]),
+      ['<b>Kế hoạch lựa chọn nhà thầu</b>. Bệnh viện dự kiến mua gì, khi nào.', [0, 23, 25, 62]],
+      ['<b>Đang mời thầu</b>. Hạn đóng thầu; số dòng hàng trong hồ sơ mời thầu khớp nhóm của bạn.', [25, 23, 25, 62]],
+      ['<b>Đã mở thầu</b>. Số nhà thầu tham dự, thứ hạng giá của bạn.', [50, 23, 25, 62]],
+      ['<b>Có kết quả</b>. Nhà thầu trúng, giá trúng. Bấm vào gói để xem hồ sơ.', [75, 23, 25, 62]]]),
     T('Theo dõi gói thầu', 'i-down', 'media/e15.webp', [
-      ['<b>Theo dõi gói thầu</b>: chọn bệnh viện cần theo dõi; hệ thống tự tải hồ sơ về Google Drive.'],
+      ['<b>Theo dõi gói thầu</b>. Chọn bệnh viện cần theo dõi; hệ thống tự tải hồ sơ về Google Drive.'],
       ['Các thẻ phụ: tài liệu đã tải, hàng hóa, từ khoá, độ phủ dữ liệu.', [0, 20, 100, 6]],
-      ['<b>Trạng thái máy tải</b>: tiện ích Chrome đang bật, VNeGP Agent đang chạy.', [5, 28, 90, 5]],
+      ['<b>Trạng thái máy tải</b>. Tiện ích Chrome đang bật, VNeGP Agent đang chạy.', [5, 28, 90, 5]],
       ['Bốn con số: bệnh viện theo dõi, tin mới 7 ngày, gói đã có hồ sơ, gói đang chờ tải.', [0, 35, 100, 8]],
       ['Danh sách <b>bệnh viện đang theo dõi</b>. Bấm <b>Thêm</b> để thêm bệnh viện và chọn loại tin.', [0, 44, 25, 27]],
-      ['<b>Tiến trình tải</b>: gói nào đang chờ, đang tải, đã lên Drive.', [25, 44, 75, 34]],
-      ['<b>Tải ngay</b>: dán một hoặc nhiều số gói (bắt đầu bằng IB hoặc PL), bấm Tải ngay.', [26, 77, 72, 13]]]),
+      ['<b>Tiến trình tải</b>. Gói nào đang chờ, đang tải, đã lên Drive.', [25, 44, 75, 34]],
+      ['<b>Tải ngay</b>. Dán một hoặc nhiều số gói (bắt đầu bằng IB hoặc PL), bấm Tải ngay.', [26, 77, 72, 13]]]),
     T('Chủ đầu tư', 'i-inv', 'media/e16.webp', [
-      ['<b>Chủ đầu tư</b>: một bệnh viện mua gì, của hãng nào, qua các năm.'],
+      ['<b>Chủ đầu tư</b>. Một bệnh viện mua gì, của hãng nào, qua các năm.'],
       ['Chọn bệnh viện, khoảng năm; xem <b>cả hợp đồng</b> hoặc <b>trung bình mỗi năm</b>.', [10, 14, 56, 6]],
       ['Tổng giá trị trúng thầu và số gói.', [0, 22, 50, 13]],
       ['<b>Hãng trúng qua các năm</b> theo từng nhóm sản phẩm: thấy bệnh viện đổi hãng lúc nào.', [0, 33, 50, 25]],
       ['<b>Hãng có giá trị trúng lớn nhất</b> tại bệnh viện.', [0, 57, 50, 20]],
-      ['<b>Gói gần đây</b>: ngày có kết quả, giá trị, nhà thầu trúng, số nhà thầu tham dự.', [50, 22, 50, 30]],
-      ['<b>Mặt hàng mua nhiều nhất</b>: số lượng, đơn giá, tháng.', [50, 53, 50, 30]]]),
+      ['<b>Gói gần đây</b>. Ngày có kết quả, giá trị, nhà thầu trúng, số nhà thầu tham dự.', [50, 22, 50, 30]],
+      ['<b>Mặt hàng mua nhiều nhất</b>. Số lượng, đơn giá, tháng.', [50, 53, 50, 30]]]),
     T('Nhà thầu', 'i-win', 'media/e17.webp', [
-      ['<b>Nhà thầu</b>: các công ty đang trúng thầu, họ bán hàng của hãng nào, ở đâu.'],
+      ['<b>Nhà thầu</b>. Các công ty đang trúng thầu, họ bán hàng của hãng nào, ở đâu.'],
       ['Tìm nhà thầu theo tên; chọn năm; xếp theo giá trị hoặc số gói.', [8, 15, 32, 5]],
       ['<b>Bảng xếp hạng</b> nhà thầu. Bấm một dòng để xem hồ sơ.', [0, 22, 23, 46]],
-      ['<b>Hồ sơ nhà thầu</b>: giá trị trúng, số gói, số chủ đầu tư, số tỉnh.', [23, 22, 57, 10]],
+      ['<b>Hồ sơ nhà thầu</b>. Giá trị trúng, số gói, số chủ đầu tư, số tỉnh.', [23, 22, 57, 10]],
       ['Giá trị trúng <b>theo từng năm</b>.', [23, 31, 57, 15]],
       ['<b>Hãng</b> mà nhà thầu này phân phối.', [23, 45, 57, 11]],
       ['Các <b>gói trúng gần đây</b>.', [23, 57, 57, 23]],
       ['<b>Bản đồ địa bàn</b> hoạt động.', [79, 22, 21, 68]]]),
     T('Đối thủ', 'i-star', 'media/e18.webp', [
-      ['<b>Đối thủ</b>: so sánh một hãng với hãng của bạn; bot tự nghiên cứu khi bạn bấm Cập nhật.'],
+      ['<b>Đối thủ</b>. So sánh một hãng với hãng của bạn; bot tự nghiên cứu khi bạn bấm Cập nhật.'],
       ['Chọn hãng đối thủ và khoảng năm.', [7, 15, 25, 5]],
-      ['<b>Thị phần theo năm</b>: hãng đối thủ và hãng của bạn.', [0, 22, 46, 32]],
-      ['<b>Điểm chính</b>: nơi đối thủ thay bạn, lý do trượt.', [0, 53, 46, 13]],
+      ['<b>Thị phần theo năm</b>. Hãng đối thủ và hãng của bạn.', [0, 22, 46, 32]],
+      ['<b>Điểm chính</b>. Nơi đối thủ thay bạn, lý do trượt.', [0, 53, 46, 13]],
       ['<b>Tỉnh mua nhiều nhất</b> hàng của đối thủ.', [0, 65, 46, 20]],
-      ['<b>Cập nhật nghiên cứu</b>: bot chạy nền (dùng Claude API, có phí). <b>Tải Excel</b>: lấy toàn bộ bảng.', [76, 14, 24, 6]],
+      ['<b>Cập nhật nghiên cứu</b>. Bot chạy nền (dùng Claude API, có phí). <b>Tải Excel</b>: lấy toàn bộ bảng.', [76, 14, 24, 6]],
       ['Bot làm lần lượt: đọc kết quả trúng thầu, mở trang hãng, tải catalogue, tra chứng nhận, đọc hồ sơ mời thầu, dựng bảng so sánh.', [47, 22, 26, 60]],
       ['Kết quả có <b>đường dẫn nguồn</b> để kiểm tra lại.', [73, 22, 27, 57]]]),
     T('Thông số kỹ thuật', 'i-spec', 'media/e19.webp', [
-      ['<b>Thông số kỹ thuật</b>: thông số của bạn so với từng hãng đã trúng thầu.'],
+      ['<b>Thông số kỹ thuật</b>. Thông số của bạn so với từng hãng đã trúng thầu.'],
       ['Chọn nhóm sản phẩm, năm; xem bảng so sánh hoặc từng hãng.', [14, 15, 38, 5]],
       ['Mỗi dòng là một <b>yêu cầu kỹ thuật</b> thường gặp trong hồ sơ mời thầu; mỗi cột là một hãng.', [0, 22, 100, 37]],
       ['Cột <b>hãng của bạn</b>.', [22, 22, 10, 37]],
@@ -560,7 +560,7 @@ FLOWS.EXT[0].steps.forEach(s => { if (!s.w) s.w = 'pc'; });
     C('k3', 140, 'tệp hồ sơ tải về', 'lưu đúng thư mục Drive', 'i-file') + C('k4', 2400, 'dòng hàng hóa được gộp', 'đã làm sạch, xếp nhóm', 'i-merge') + C('k5', 12, 'email gửi đi', 'mỗi người đúng tỉnh mình', 'i-mail') + '</div></div>';
   const bar = (k, lb, h, w, cls) => '<div class="br"><span class="bl">' + lb + '</span><div class="bt"><i class="bf ' + cls + '" data-k="' + k + '" style="--w:' + w + '%"></i></div><b>' + h + '</b></div>';
   const TIME = '<div class="gain"><div class="gt">Thời gian nhân viên phải bỏ ra mỗi ngày</div><div class="cmp">' +
-    '<div class="cg"><div class="ch2">Làm tay</div>' + bar('b0', 'Tìm gói ở 40 bệnh viện', '2 giờ', 24, 'm') + bar('b1', 'Tải hồ sơ 35 gói', '3,5 giờ', 41, 'm') + bar('b2', 'Gộp, làm sạch số liệu', '2 giờ', 24, 'm') + bar('b3', 'Soạn, gửi email cho nhóm', '1 giờ', 12, 'm') +
+    '<div class="cg"><div class="ch2">Làm thủ công</div>' + bar('b0', 'Tìm gói ở 40 bệnh viện', '2 giờ', 24, 'm') + bar('b1', 'Tải hồ sơ 35 gói', '3,5 giờ', 41, 'm') + bar('b2', 'Gộp, làm sạch số liệu', '2 giờ', 24, 'm') + bar('b3', 'Soạn, gửi email cho nhóm', '1 giờ', 12, 'm') +
     '<div class="tot">Tổng: <b>khoảng 8,5 giờ / ngày</b></div></div>' +
     '<div class="cg a"><div class="ch2">Hệ thống tự động</div>' + bar('b4', 'Bot tự thực hiện', 'không mất thời gian', 2, 'a') +
     '<div class="tot a hid" data-k="ok">Xong <b>trước 7:20</b> mỗi sáng · nhân viên chỉ đọc email</div></div></div></div>';
@@ -570,7 +570,7 @@ FLOWS.EXT[0].steps.forEach(s => { if (!s.w) s.w = 'pc'; });
     { s: W('Bảng theo dõi', DAY), w: 'gh', a: [['n', 'k0'], ['n', 'k1'], ['n', 'k2'], ['n', 'k3'], ['n', 'k4'], ['n', 'k5']], d: 3200,
       c: 'Ví dụ với 40 bệnh viện: mỗi ngày bot kiểm tra khoảng <b>1.300 gói</b>, tìm ra khoảng <b>35 gói mới</b>, tải <b>140 tệp</b> hồ sơ và gộp <b>2.400 dòng</b> hàng hóa trúng thầu.' },
     { s: W('So sánh', TIME), a: [['g', 'b0'], ['g', 'b1'], ['g', 'b2'], ['g', 'b3'], ['g', 'b4'], ['s', 'ok']], d: 3600,
-      c: 'Nếu làm tay, khối lượng này mất <b>khoảng 8,5 giờ mỗi ngày</b>. Với hệ thống, mọi việc hoàn tất trước 7 giờ 20 mà nhân viên <b>không phải làm thêm bước nào</b>.' },
+      c: 'Nếu làm thủ công, khối lượng này mất <b>khoảng 8,5 giờ mỗi ngày</b>. Với hệ thống, mọi việc hoàn tất trước 7 giờ 20 mà nhân viên <b>không phải làm thêm bước nào</b>.' },
     { s: W('Một tháng', MON), w: 'gh', a: [['n', 'm0'], ['n', 'm1'], ['n', 'm2']], d: 3600,
       c: 'Sau một tháng: khoảng <b>220 giờ công</b> được giải phóng, <b>3.600 tệp</b> hồ sơ và <b>60.000 dòng</b> hàng hóa sẵn sàng để phân tích.' }
   ] }];
@@ -882,7 +882,7 @@ const SCOPE = (function () {
       last[i] = v[1]; return '<tr' + (chg ? ' class="chg"' : '') + '><td>' + L(r[3], r[0]) + '</td><td class="r ' + v[0] + '">' + (v[0] === 'y' ? '✓ ' : v[0] === 'n' ? '✗ ' : '~ ') + v[1] + '</td><td class="w">nhánh ' + r[2] + '</td></tr>'; }).join('');
     const m = o.n * 30, lo = m * 0.004, hi = m * 0.010;
     cost.innerHTML = '<div>Luôn trả<b>Gói Claude cho Claude Code</b>Pro trở lên, theo gói công ty chọn</div>' +
-      '<div>Nhánh 1 · Báo Đấu thầu<b>' + (o.bdt ? 'Theo báo giá' : 'Không tốn') + '</b>' + (o.bdt ? 'gói dịch vụ thông tin, phải mua' : 'dùng bot quét miễn phí') + '</div>' +
+      '<div>Nhánh 1 · Báo Đấu thầu<b>' + (o.bdt ? 'Theo báo giá' : 'Không tốn') + '</b>' + (o.bdt ? 'gói dịch vụ thông tin, phải mua' : 'chỉ dùng bot quét') + '</div>' +
       '<div>Nhánh 3 · Claude API<b>' + (o.api ? f1(lo) + ' – ' + f1(hi) + ' USD / tháng' : 'Không tốn') + '</b>' + (o.api ? '≈ ' + f1(lo * 26000 / 1e6) + ' – ' + f1(hi * 26000 / 1e6) + ' triệu đ · ' + m.toLocaleString('vi-VN') + ' gói / tháng' : 'xếp nhóm bằng từ khoá') + '</div>';
   }
   const PRE = { min: { bdt: 0, agent: 0, api: 0, mail: 1 }, std: { bdt: 0, agent: 1, api: 1, mail: 1 }, full: { bdt: 1, agent: 1, api: 1, mail: 1 } };

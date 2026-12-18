@@ -144,6 +144,7 @@
 .sub .en span.on{opacity:1}
 .film.nocc .sub{opacity:0}
 .fctl{position:absolute;top:18px;right:18px;z-index:10;display:flex;gap:8px}
+.fctl[hidden]{display:none}
 .fctl button{border:1px solid rgba(255,255,255,.18);background:rgba(10,12,16,.6);backdrop-filter:blur(8px);color:#E8E6E0;border-radius:999px;padding:8px 14px;font-size:13px;cursor:pointer}
 .fctl button:hover{border-color:rgba(255,255,255,.4)}
 .fprog{position:absolute;left:0;bottom:0;height:2px;background:var(--acc);z-index:10;width:0}
