@@ -8,6 +8,17 @@ Cập nhật: 18/12/2026. Tài khoản / phiên sau đọc file này để làm 
 - Đã kiểm trang thật: trang chủ + `tender/` không lỗi, không tràn ngang ở 1440 px và 390 px.
 - Phiên sau: làm tiếp mục 2 bên dưới.
 
+
+## 0b. Đợt 18/12/2026 (chiều) — trang bán giải pháp, nền sáng (người dùng chọn phương án A)
+- Trang chủ `index.html` + `assets/css/store.css` + `assets/js/store.js`: mở bằng hoạt ảnh logo (vòng sáng, quả cầu, chữ AFB có ánh vàng lướt qua, khẩu hiệu từng chữ) rồi mới hiện nút nhỏ **Xem intro** và các nút; không tiếng. Lần sau trong cùng phiên hiện ngay (`sessionStorage afb_open`).
+  Phim intro (film.js) CHỈ chạy khi bấm Xem intro (bấm là có tiếng). Đã bỏ: 3D hero, khối "lớp kiến trúc", "5 chặng", ghi chú người chia sẻ / người xây / ẩn danh, chữ "miễn phí" ở mọi nơi.
+- 4 nhóm giải pháp: Sales · Marketing · Back office · Thị trường & đối thủ. Giải pháp có trang riêng ở `giai-phap/<tên>/` (mẫu: `giai-phap/theo-doi-thau/`). Giải pháp không thu tiền thì KHÔNG ghi "miễn phí", chỉ ghi giá ở sản phẩm trả phí.
+- `tender/` = Hướng dẫn cài đặt của giải pháp Theo dõi thầu, đã chuyển nền sáng (khối cuối `tender.css`).
+- Âm thanh intro: `_src/intro/cutwords.py` (bỏ chữ "miễn phí" khỏi giọng ⇒ voice3.flac, words3.json, script3.txt) ⇒ `retime.py … timing3.json` ⇒ `GAIN=.18 python3 score5.py voice3.flac ../../assets/audio/intro.mp3 1.2 timing3.json`
+  (score5 = score4 bỏ riser + boom.mp3 — chính là tiếng "xoẹt"; thêm làm mềm âm gió x / s của giọng). Đổi timing ⇒ chép CUTS + mốc L sang film.js.
+- Văn phong (người dùng chốt): lời thường, gọn, kiểu bán giải pháp cho doanh nghiệp; KHÔNG viết kiểu "Nhãn: nội dung" (Xong khi:, Hoạt ảnh:), "làm thủ công" thay "làm tay", không câu thừa.
+- Còn dở: video giới thiệu sản phẩm Theo dõi thầu (kịch bản đã duyệt hướng: thu thập ⇒ lưu trữ ⇒ phân tích ⇒ gửi đúng người, ảnh app thật); thu tiền thật VietQR; ảnh thật cho 3 giải pháp "Sắp ra mắt".
+
 ## 1. Đã xong
 - Thương hiệu **AFB** (dòng mô tả "Application for Business"), định vị "Kho ứng dụng miễn phí cho doanh nghiệp":
   ứng dụng · bộ kỹ năng · tiện ích cho 4 bài toán xử lý thông tin (Tổng hợp · Lưu trữ · Vận hành · Luân chuyển).

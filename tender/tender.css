@@ -121,3 +121,27 @@ table.tb{font-size:15px}
 .shots figcaption{font-size:14px}
 .th .bc{display:block}
 .top .brand{color:var(--d-ink)}
+
+/* 18/12/2026 · cùng kiểu cửa hàng (nền sáng, phẳng) */
+body.tender{--bg:#fff;--l-bg:#fff;--l-line:#E3E7EC;--l-ink:#141A22;--l-sub:#46505E;--acc-ink:#1F5BD8;--acc:#1F5BD8;background:#fff}
+.tender .top,.tender .top.solid{position:sticky;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-bottom:1px solid #E3E7EC}
+.tender .top .brand,.tender .nav a{color:#141A22}.tender .nav a:hover,.tender .nav a.on{background:#F1F3F6;color:#141A22}
+.tender .top .brand small{color:#7A8391}
+.th{background:#fff;color:#141A22;padding:40px 0 10px}
+.th .bc,.th .bc a{color:#7A8391}
+.th .lead,.th .stats div{color:#46505E}.th .stats b{color:#141A22}
+.th h1{font-size:clamp(32px,4vw,48px);letter-spacing:-.02em;line-height:1.12}
+.dev{perspective:none;padding-bottom:20px}
+.dev .scr{transform:none!important;border:1px solid #E3E7EC;box-shadow:0 14px 40px rgba(20,26,34,.10);border-radius:12px}
+.dev figcaption{color:#7A8391}
+.th .btn{border:1px solid #E3E7EC;background:#fff;color:#141A22}.th .btn.pri{background:#1F5BD8;border-color:#1F5BD8;color:#fff}
+table.tb th{text-transform:none;letter-spacing:0;font-size:13px;background:#F5F6F8}
+.lvl{letter-spacing:0}
+.note{background:#F5F8FE;color:#2B3542}
+.cards4 div,.mx label,.pr,.rules details{background:#fff}
+.pf{background:#F5F6F8}
+.toc a:hover{background:#F1F3F6}
+.foot{background:#fff!important;color:#7A8391;border-top:1px solid #E3E7EC}
+.foot .brand{color:#141A22}
+.toc .pt{letter-spacing:0;text-transform:none;font-size:13.5px}
+.part .pk{letter-spacing:0;text-transform:none;font-size:14px}

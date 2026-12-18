@@ -2,24 +2,24 @@
 (function () {
   'use strict';
   const OFF = 1.2;
-  const CUTS = [[5.9, 0.35], [8.9, 0.5], [12.74, 0.4], [16.14, 0.35], [19.42, 1.3], [22.78, 0.6], [26.54, 0.4], [30.297, 0.45], [32.702, 0.4], [36.017, 0.8], [38.497, 1.1]];
+  const CUTS = [[5.775, 0.35], [8.86, 0.5], [12.455, 0.4], [15.905, 0.35], [19.18, 1.3], [21.98, 0.6], [25.745, 0.4], [29.572, 0.45], [32.067, 0.4], [35.402, 0.8], [37.937, 1.1]];
   const at = t => { let s = t; for (const c of CUTS) if (c[0] < t) s += c[1]; return s + OFF; };
 
   // lời đọc: [câu, mốc bắt đầu từng từ, mốc kết thúc, ẩn phụ đề vì chữ đã hiện trên cảnh]
   const L = [
-    ["Mỗi doanh nghiệp đều vận hành bằng thông tin.", [0, 0.2, 0.4, 0.72, 0.96, 1.12, 1.44, 1.68, 1.92], 2.16, 1],
+    ["Mỗi doanh nghiệp đều vận hành bằng thông tin.", [0.0, 0.2, 0.4, 0.72, 0.96, 1.12, 1.44, 1.68, 1.92], 2.16, 1],
     ["Đơn hàng. Khách hàng. Tồn kho. Báo cáo.", [2.64, 2.88, 3.44, 3.68, 4.24, 4.48, 5.12, 5.36], 5.84, 1],
-    ["Gói thầu. Giá đối thủ. Tín hiệu thị trường.", [6, 6.24, 6.88, 7.04, 7.28, 7.76, 7.92, 8.16, 8.4], 8.8, 1],
+    ["Gói thầu. Giá đối thủ. Tín hiệu thị trường.", [6.0, 6.24, 6.88, 7.04, 7.28, 7.76, 7.92, 8.16, 8.4], 8.8, 1],
     ["Thông tin đến từ khắp nơi… nhưng hiếm khi đến đúng lúc.", [8.96, 9.12, 9.44, 9.68, 9.92, 10.16, 10.92, 11.28, 11.6, 11.84, 12.04, 12.24], 12.48, 1],
-    ["Tổng hợp. Lưu trữ. Vận hành. Luân chuyển.", [12.8, 13.04, 13.52, 13.76, 14.4, 14.64, 15.2, 15.44], 16, 1],
-    ["Bốn bài toán xử lý thông tin cốt lõi của mọi doanh nghiệp.", [16.24, 16.48, 16.64, 16.96, 17.16, 17.32, 17.52, 17.76, 18, 18.32, 18.56, 18.76, 18.96], 19.2, 1],
-    ["AFB · Kho ứng dụng miễn phí cho doanh nghiệp.", [19.52, 19.92, 20.16, 20.72, 20.96, 21.12, 21.36, 21.6, 21.92, 22.12, 22.32], 22.56, 1],
-    ["Ứng dụng, bộ kỹ năng và tiện ích… để giải bốn bài toán ấy.", [22.8, 23.04, 23.52, 23.68, 23.88, 24.16, 24.32, 24.56, 24.92, 25.12, 25.44, 25.68, 25.84, 26.08], 26.24, 0],
-    ["Từ bán hàng, tiếp thị… đến kho, đào tạo và quản lý.", [26.56, 26.72, 26.96, 27.48, 27.68, 28.12, 28.32, 28.922, 29.162, 29.442, 29.602, 29.842], 30.082, 0],
-    ["Mỗi công cụ, một hướng dẫn từng bước.", [30.402, 30.642, 30.882, 31.322, 31.522, 31.762, 32.002, 32.242], 32.722, 1],
-    ["Để thông tin chảy thông suốt… và quyết định đến nhanh hơn.", [32.762, 32.922, 33.122, 33.362, 33.682, 33.922, 34.362, 34.562, 34.762, 35.042, 35.282, 35.522], 36.082, 1],
-    ["Đúng thông tin. Đúng người. Đúng lúc.", [36.135, 36.322, 36.482, 37.095, 37.282, 37.895, 38.082], 38.562, 1],
-    ["AFB · Kho ứng dụng miễn phí cho doanh nghiệp.", [38.682, 39.042, 39.282, 39.802, 40.082, 40.242, 40.442, 40.722, 41.042, 41.242, 41.442], 41.842, 1]
+    ["Tổng hợp. Lưu trữ. Vận hành. Luân chuyển.", [12.8, 13.04, 13.52, 13.76, 14.4, 14.64, 15.2, 15.44], 16.0, 1],
+    ["Bốn bài toán xử lý thông tin cốt lõi của mọi doanh nghiệp.", [16.24, 16.48, 16.64, 16.96, 17.16, 17.32, 17.52, 17.76, 18.0, 18.32, 18.56, 18.76, 18.96], 19.2, 1],
+    ["AFB · Kho ứng dụng cho doanh nghiệp.", [19.52, 19.92, 20.16, 20.72, 20.96, 21.12, 21.36, 21.56, 21.76], 22.0, 1],
+    ["Ứng dụng, bộ kỹ năng và tiện ích… để giải bốn bài toán ấy.", [22.24, 22.48, 22.96, 23.12, 23.32, 23.6, 23.76, 24.0, 24.36, 24.56, 24.88, 25.12, 25.28, 25.52], 25.68, 0],
+    ["Từ bán hàng, tiếp thị… đến kho, đào tạo và quản lý.", [26.0, 26.16, 26.4, 26.92, 27.12, 27.56, 27.76, 28.362, 28.602, 28.882, 29.042, 29.282], 29.522, 0],
+    ["Mỗi công cụ, một hướng dẫn từng bước.", [29.842, 30.082, 30.322, 30.762, 30.962, 31.202, 31.442, 31.682], 32.162, 1],
+    ["Để thông tin chảy thông suốt… và quyết định đến nhanh hơn.", [32.202, 32.362, 32.562, 32.802, 33.122, 33.362, 33.802, 34.002, 34.202, 34.482, 34.722, 34.962], 35.522, 1],
+    ["Đúng thông tin. Đúng người. Đúng lúc.", [35.575, 35.762, 35.922, 36.535, 36.722, 37.335, 37.522], 38.002, 1],
+    ["AFB · Kho ứng dụng cho doanh nghiệp.", [38.122, 38.482, 38.722, 39.242, 39.522, 39.682, 39.882, 40.082, 40.282], 40.682, 1]
   ].map(l => ({ text: l[0], w: l[1].map(at), end: at(l[2]), ns: l[3] }));
   const W = (i, k) => L[i].w[k];
 
@@ -31,7 +31,7 @@
     ['b', W(1, 0) - .3, W(3, 0), '<div class="kin" id="kin"></div>'],
     ['c', W(3, 0), W(4, 0) - .2, '<div class="mid"><span data-w="3,0">Thông</span> <span data-w="3,1">tin</span> <span data-w="3,2">đến</span> <span data-w="3,3">từ</span> <span data-w="3,4">khắp</span> <span data-w="3,5">nơi…</span><br><span class="soft"><span data-w="3,6">nhưng</span> <span data-w="3,7">hiếm</span> <span data-w="3,8">khi</span> <span data-w="3,9">đến</span> <em><span data-w="3,10">đúng</span> <span data-w="3,11">lúc.</span></em></span></div>'],
     ['d', W(4, 0) - .2, W(6, 0) - .1, '<div class="fourw"><b data-w="4,0">Tổng hợp</b><b data-w="4,2">Lưu trữ</b><b data-w="4,4">Vận hành</b><b data-w="4,6">Luân chuyển</b></div><div class="mid low" data-w="5,0">Bốn bài toán xử lý thông tin<br>cốt lõi của mọi doanh nghiệp.</div>'],
-    ['e', W(6, 0) - .1, W(7, 0) - .2, '<div class="endc" style="text-align:center"><svg class="elogo"><use href="#lg"/></svg><div class="big sweep afb">AFB</div><div class="tagl big2" data-w="6,3">Kho ứng dụng miễn phí cho doanh nghiệp</div><div class="tagl2">Application for Business</div></div>'],
+    ['e', W(6, 0) - .1, W(7, 0) - .2, '<div class="endc" style="text-align:center"><svg class="elogo"><use href="#lg"/></svg><div class="big sweep afb">AFB</div><div class="tagl big2" data-w="6,3">Kho ứng dụng cho doanh nghiệp</div><div class="tagl2">Application for Business</div></div>'],
     ['f', W(7, 0) - .2, W(8, 0) - .1, '<div><div class="trio"><div class="tc" data-w="7,0"><svg><use href="#ic-app"/></svg><b>Ứng dụng</b><span>Thu thập, lưu trữ, vận hành dữ liệu nội bộ</span></div><div class="tc" data-w="7,2"><svg><use href="#ic-skill"/></svg><b>Bộ kỹ năng</b><span>Claude làm việc theo đúng chuẩn của công ty</span></div><div class="tc" data-w="7,6"><svg><use href="#ic-ext"/></svg><b>Tiện ích</b><span>Thông tin thị trường tự tìm đến</span></div></div><div class="mid sm" data-w="7,8">…để giải bốn bài toán ấy.</div></div>'],
     ['g', W(8, 0) - .1, W(9, 0) - .1, '<div class="deps"><span data-w="8,1">Bán hàng</span><span data-w="8,3">Tiếp thị</span><span data-w="8,6">Kho</span><span data-w="8,7">Đào tạo</span><span data-w="8,10">Quản lý</span></div>' +
       '<div class="apps4 wide"><div class="ap" data-w="8,1"><h5>Bán hàng · CRM</h5><div class="kan"><div></div><div></div><div></div><i class="kc c1"></i><i class="kc c2"></i><i class="kc c3"></i></div></div>' +
@@ -41,7 +41,7 @@
     ['h', W(9, 0) - .1, W(10, 0) - .1, '<div class="duo"><div class="tx"><div class="fk">Hướng dẫn</div><div class="mid">Mỗi công cụ, một hướng dẫn từng bước.</div></div><div class="mock"><div class="mbar"><i></i><i></i><i></i><span>Hướng dẫn · chuyên đề</span></div><ol class="gst"><li data-w="9,0"><b>1</b>Chuẩn bị tài khoản, dữ liệu</li><li data-w="9,3"><b>2</b>Sao chép prompt, giao việc cho Claude</li><li data-w="9,5"><b>3</b>Bấm thử bản demo</li><li data-w="9,7"><b>4</b>Bật chạy tự động</li></ol><div class="pcard" data-w="9,4"><span>Prompt tạo bot tìm gói mới</span><em>Sao chép</em></div></div></div>'],
     ['i', W(10, 0) - .1, W(11, 0) - .2, '<div class="duo"><div class="tx"><div class="fk">Luân chuyển</div><div class="mid">Thông tin chảy thông suốt. Quyết định đến nhanh hơn.</div></div><div class="mock"><div class="dash"><div class="kpi"><small>Doanh số tháng</small><b data-n="128">0<em>▲ 12%</em></b><svg class="spark" viewBox="0 0 200 70" preserveAspectRatio="none"><path d="M0 60 L25 52 L50 55 L75 40 L100 44 L125 30 L150 33 L175 18 L200 12"/></svg></div><div style="display:grid;gap:10px;align-content:start"><div class="noti"><i></i><div><b>07:20 · Báo cáo buổi sáng</b><span>3 việc cần duyệt hôm nay</span></div></div><div class="kpi"><small>Đơn chờ duyệt</small><b>3</b></div></div></div><div class="go-ok">Đã duyệt · 07:42</div></div></div>'],
     ['j', W(11, 0) - .2, W(12, 0) - .25, '<div class="big stack3"><div data-w="11,0">Đúng thông tin.</div><div data-w="11,3"><em>Đúng người.</em></div><div data-w="11,5">Đúng lúc.</div></div>'],
-    ['k', W(12, 0) - .25, 999, '<div class="endc" style="text-align:center"><svg class="elogo"><use href="#lg"/></svg><div class="big sweep afb">AFB</div><div class="tagl big2" data-w="12,3">Kho ứng dụng miễn phí cho doanh nghiệp</div><div class="tagl2">Application for Business</div></div>']
+    ['k', W(12, 0) - .25, 999, '<div class="endc" style="text-align:center"><svg class="elogo"><use href="#lg"/></svg><div class="big sweep afb">AFB</div><div class="tagl big2" data-w="12,3">Kho ứng dụng cho doanh nghiệp</div><div class="tagl2">Application for Business</div></div>']
   ];
 
   let film, au, scn, hub3d, raf = 0, cur = -1, done = null, started = false, subI = -1;

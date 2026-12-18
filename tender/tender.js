@@ -71,7 +71,7 @@
   function paint() {
     const n = Object.keys(done).filter(k => done[k]).length;
     $('#pgT').textContent = n + ' / ' + steps.length + ' bước'; $('#pgB').style.width = (n / steps.length * 100) + '%';
-    $$('.mk').forEach(b => { const on = !!done[b.dataset.s]; b.classList.toggle('on', on); b.textContent = on ? '✓ Đã xong' : 'Đánh dấu đã xong'; });
+    $$('.mk').forEach(b => { const on = !!done[b.dataset.s]; b.classList.toggle('on', on); b.textContent = on ? 'Đã xong' : 'Đã xong bước này'; });
     $$('#toc a').forEach(a => a.classList.toggle('dn', !!done[a.dataset.s]));
   }
   $$('.mk').forEach(b => b.onclick = () => { done[b.dataset.s] = !done[b.dataset.s]; try { localStorage.setItem(KEY, JSON.stringify(done)); } catch (e) { } paint(); if (done[b.dataset.s]) toast('Đã lưu tiến độ trên máy này.'); });
