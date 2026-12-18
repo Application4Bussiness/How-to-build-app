@@ -51,6 +51,7 @@ a{color:inherit}
 .slog{margin-top:34px;font-size:40px;font-weight:700;letter-spacing:-.015em;line-height:1.2}
 .slog span{display:inline-block;opacity:0;transform:translateY(14px);animation:up .6s cubic-bezier(.2,.8,.2,1) forwards}
 .slog .g{color:var(--gold)}
+.slog .mb{display:none}
 .vid{margin-top:26px;display:inline-flex;align-items:center;gap:9px;height:38px;padding:0 16px 0 6px;border-radius:999px;border:1px solid var(--line);background:#fff;font:600 14px BVP,sans-serif;color:var(--ink2);cursor:pointer;opacity:0;animation:fade .7s 2.75s forwards}
 .vid i{width:28px;height:28px;border-radius:50%;background:var(--ink);display:grid;place-items:center}
 .vid i svg{width:12px;height:12px;color:#fff;margin-left:2px}
@@ -201,8 +202,8 @@ a.card:hover{box-shadow:var(--sh);transform:translateY(-2px)}
  .ph .w,.flow,.skill{grid-template-columns:1fr}.flow{gap:18px}
 }
 @media (max-width:640px){
- .w{padding:0 18px}.top nav{display:none}
- .mark{width:132px;height:132px}.word{font-size:56px;margin-top:18px}.slog{font-size:28px;margin-top:26px}
+ .w{padding:0 18px}.top nav{gap:16px;font-size:14.5px}.top nav .dk{display:none}
+ .mark{width:104px;height:104px}.word{font-size:50px;margin-top:14px}.slog .mb{display:inline}.open{padding-top:24px;padding-bottom:40px}.slog{margin-top:22px}.vid{margin-top:18px}.open .lead{margin-top:20px}.slog{font-size:28px;margin-top:26px}
  .open{min-height:calc(100svh - 64px)}.open .lead{font-size:16.5px}
  .open .cta .btn{width:100%}
  .sec{padding:52px 0}.h2{font-size:26px}

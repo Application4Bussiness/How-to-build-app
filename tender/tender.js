@@ -55,11 +55,28 @@
   /* trình phát hoạt ảnh: chỉ tải khi gần tới */
   const pio = new IntersectionObserver(es => es.forEach(e => {
     if (!e.isIntersecting) return; const b = e.target; pio.unobserve(b);
-    const f = document.createElement('iframe'); f.loading = 'lazy'; f.title = b.querySelector('.ph').textContent; f.src = 'player.html?p=' + b.dataset.p; b.appendChild(f);
+    const f = document.createElement('iframe'); f.loading = 'lazy'; f.allow = 'fullscreen'; f.title = b.querySelector('.ph').textContent; f.src = 'player.html?p=' + b.dataset.p; b.appendChild(f);
     f.onload = () => b.classList.add('ld');
   }), { rootMargin: '400px 0px' });
   $$('.pf').forEach(b => pio.observe(b));
-  addEventListener('message', e => { const d = e.data; if (!d || !d.a4bPlayer) return; $$('.pf iframe').forEach(f => { if (f.contentWindow === e.source) f.style.height = (d.h + 2) + 'px'; }); });
+  addEventListener('message', e => {
+    const d = e.data; if (!d) return;
+    if (d.a4bFull) return openFull(d);
+    if (!d.a4bPlayer) return; $$('.pf iframe').forEach(f => { if (f.contentWindow === e.source) f.style.height = (d.h + 2) + 'px'; });
+  });
+  /* xem toàn màn hình: điện thoại dọc ⇒ xoay ngang cho chữ to, rõ */
+  function openFull(d) {
+    closeFull();
+    const o = document.createElement('div'); o.className = 'pfo'; o.setAttribute('role', 'dialog'); o.setAttribute('aria-label', 'Xem hướng dẫn toàn màn hình');
+    const rot = innerWidth < innerHeight && innerWidth < 760;
+    o.innerHTML = '<iframe title="Hướng dẫn" src="player.html?p=' + encodeURIComponent(d.a4bFull) + '&full=1&set=' + (d.set | 0) + '"></iframe><button class="pfx" type="button" aria-label="Đóng">×</button>';
+    if (rot) o.classList.add('rot');
+    document.body.appendChild(o); document.documentElement.classList.add('pfo-on');
+    o.querySelector('.pfx').onclick = closeFull; o.querySelector('.pfx').focus();
+  }
+  function closeFull() { const o = document.querySelector('.pfo'); if (o) o.remove(); document.documentElement.classList.remove('pfo-on'); }
+  addEventListener('keydown', e => { if (e.key === 'Escape') closeFull(); });
+  addEventListener('orientationchange', () => { const o = document.querySelector('.pfo'); if (o) setTimeout(() => o.classList.toggle('rot', innerWidth < innerHeight && innerWidth < 760), 250); });
 
   /* tiến độ + mục lục */
   const KEY = 'afb_tender_done';

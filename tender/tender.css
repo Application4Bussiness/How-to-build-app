@@ -62,8 +62,8 @@ table.tb td.y{color:#1E5E3C;font-weight:600}table.tb td.n{color:#9A9A9A}
 .lvl.o{background:#EFE6D4;color:#7A4E17}
 
 /* trình phát */
-.pf{margin:18px 0;border-radius:16px;overflow:hidden;background:#F1EEE7;min-height:120px;position:relative}
-.pf iframe{display:block;width:100%;border:0;height:520px;transition:height .3s}
+.pf{margin:18px 0;border-radius:16px;overflow:hidden;background:#F1EEE7;min-height:120px;position:relative;container-type:inline-size}
+.pf iframe{display:block;width:100%;border:0;height:calc(56.25cqw + 150px)}
 .pf .ph{position:absolute;inset:0;display:grid;place-items:center;color:var(--l-sub);font-size:14px}
 .pf.ld .ph{display:none}
 
@@ -111,7 +111,7 @@ table.tb td.y{color:#1E5E3C;font-weight:600}table.tb td.n{color:#9A9A9A}
 .tiers b{display:block;margin:2px 0 4px;font-size:14px}
 
 @media (max-width:1000px){.lay{grid-template-columns:1fr}.side{position:static;max-height:none}.toc{display:none}.th .wrap{grid-template-columns:1fr}.mx{grid-template-columns:1fr}.tiers{grid-template-columns:1fr 1fr}}
-@media (max-width:600px){.st{padding:24px 18px}.cards4,.shots{grid-template-columns:1fr}.pf iframe{height:360px}.th{padding-top:120px}.pr .ph2{flex-wrap:wrap}.th .stats{grid-template-columns:repeat(3,1fr);gap:10px}}
+@media (max-width:600px){.st{padding:24px 18px}.cards4,.shots{grid-template-columns:1fr}.pf iframe{height:calc(56.25cqw + 190px)}.th{padding-top:120px}.pr .ph2{flex-wrap:wrap}.th .stats{grid-template-columns:repeat(3,1fr);gap:10px}}
 .st p,.st ul.ck li{font-size:16.5px}
 .cards4 span{font-size:15px}.cards4 b{font-size:16.5px}
 table.tb{font-size:15px}
@@ -154,3 +154,12 @@ img{height:auto}
 .foot .soc .ic{width:18px;height:18px}
 .foot .soc a[data-soc=yt]:hover{color:#FF0000}.foot .soc a[data-soc=fb]:hover{color:#0866FF}
 @media (max-width:640px){.foot .soc{margin-left:0;width:100%}}
+.tiers small{letter-spacing:0;font-size:12.5px}
+
+/* 12/2026: xem hoạt ảnh toàn màn hình */
+.pfo{position:fixed;inset:0;z-index:200;background:#0E1420;display:grid;place-items:center}
+.pfo iframe{border:0;width:100vw;height:100vh;height:100dvh;background:#0E1420}
+.pfo.rot iframe{position:absolute;left:50%;top:50%;width:100vh;width:100dvh;height:100vw;transform:translate(-50%,-50%) rotate(90deg)}
+.pfo .pfx{position:fixed;top:10px;right:10px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.92);color:#111;font-size:26px;line-height:1;cursor:pointer;z-index:2;box-shadow:0 2px 10px rgba(0,0,0,.3)}
+.pfo.rot .pfx{top:auto;bottom:10px}
+html.pfo-on,html.pfo-on body{overflow:hidden}

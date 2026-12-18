@@ -204,7 +204,7 @@ pre{background:var(--soft);border:1px solid var(--line);border-radius:8px;paddin
 .tag2{position:absolute;background:#D97757;color:#fff;font-weight:700;font-size:12.5px;border-radius:8px;padding:3px 9px}
 .clk{position:absolute;left:14px;bottom:14px;background:rgba(21,25,30,.9);color:#fff;border-radius:12px;padding:8px 14px;display:flex;flex-direction:column;line-height:1.15;z-index:5}
 .clk b{font-size:26px}.clk span{font-size:12.5px;opacity:.85}
-.cur{position:absolute;width:26px;height:26px;z-index:20;transition:left .7s cubic-bezier(.4,0,.2,1),top .7s cubic-bezier(.4,0,.2,1);pointer-events:none}
+.cur{position:absolute;left:0;top:0;width:26px;height:26px;z-index:20;transition:transform .7s cubic-bezier(.4,0,.2,1);pointer-events:none;will-change:transform}
 .cur svg{width:26px;height:26px;fill:#111;stroke:#fff;stroke-width:1.5;filter:drop-shadow(0 1px 2px rgba(0,0,0,.4))}
 .rip{position:absolute;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;border:3px solid #D97757;z-index:19;animation:rip .6s ease-out forwards;pointer-events:none}
 @keyframes rip{to{transform:scale(5);opacity:0}}
@@ -588,3 +588,14 @@ a.wl:hover{color:var(--c1)}
  .part{padding:0}.pcd .thi{transform:scale(.35)!important}.pcd .thi.dom{transform:scale(.305)!important}.part .prn{font-size:72pt}.part h2{font-size:26pt}.pcards{gap:8px}.pcd{break-inside:avoid}.pcd .psh{font-size:9pt}.pcd .pt2{font-size:11pt}.pcd .pgo{display:none}
  .must,.rq,.cost,.nocl .card,.ftab2,.jobs tr{break-inside:avoid}.rq,.cost,.ftab2,.jobs{font-size:9pt}
 }
+
+/* 12/2026: khung phát không co giãn, máy quay phóng theo thao tác (điện thoại), toàn màn hình */
+.pfit.cam{transition:transform .75s cubic-bezier(.4,0,.2,1);will-change:transform}
+.pview{margin:0 auto}
+.pin{animation:pin .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes pin{from{opacity:0;transform:translateY(6px)}}
+.pb.full{margin-left:auto;display:inline-grid;place-items:center}.pb.full svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2}
+.pctl .phint{margin-left:10px}
+.pcap{transition:none}
+@media(max-width:600px){.pb{width:40px;height:36px;font-size:17px}.pdots i{width:11px;height:11px}.pdots{gap:7px}.ptabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:-4px}.ptabs::-webkit-scrollbar{display:none}.ptabs button{flex:none}}
+@media (prefers-reduced-motion: reduce){.pfit.cam,.cur{transition:none}.pin{animation:none}}

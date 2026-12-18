@@ -4,11 +4,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Hướng dẫn cài đặt · Theo dõi thầu · AFB</title>
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AFB · Application for Business">
+<meta property="og:title" content="Hướng dẫn cài đặt hệ thống theo dõi thầu · AFB">
+<meta property="og:description" content="12 bước cài đặt hệ thống tự tìm gói thầu, tải hồ sơ, tổng hợp kết quả trúng thầu và gửi email mỗi sáng.">
+<meta property="og:image" content="https://application4bussiness.github.io/How-to-build-app/assets/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://application4bussiness.github.io/How-to-build-app/tender/">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="description" content="Hướng dẫn từng bước xây hệ thống theo dõi gói thầu: tự lấy tin, tải hồ sơ, tổng hợp kết quả trúng thầu, email mỗi sáng và ứng dụng phân tích.">
 <meta name="theme-color" content="#07080B">
 <link rel="stylesheet" href="../assets/css/fonts.css">
 <link rel="stylesheet" href="../assets/css/base.css">
-<link rel="stylesheet" href="tender.css?v=5">
+<link rel="stylesheet" href="tender.css?v=7">
 </head>
 <body class="tender">
 <script src="../assets/js/icons.js?v=1"></script>
@@ -63,7 +74,7 @@
 <tr><td><b>Bot tải hồ sơ</b><br><small>GitHub Actions</small></td><td>5 phút một lần</td><td>Hỏi máy chủ gói nào chờ tải, mở trang gói, tải thông báo mời thầu, biên bản, xuất Excel hàng hóa và nhà thầu.</td></tr>
 <tr><td><b>Gộp và làm sạch</b><br><small>Apps Script</small></td><td>15 phút một lần</td><td>Gộp các tệp hàng hóa mới vào bảng tổng, thống nhất tên hãng, đơn vị, số lượng, xếp nhóm sản phẩm theo bảng từ khoá.</td></tr>
 <tr><td><b>Email buổi sáng</b><br><small>GitHub Actions</small></td><td>7:20, thứ Hai – thứ Bảy</td><td>Lọc dữ liệu mới 24 giờ theo tỉnh, nhóm hàng của từng người nhận, dựng email và gửi.</td></tr>
-<tr><td><b>Tiện ích Chrome</b><br><small>Máy văn phòng</small></td><td>Mỗi phút, khi máy bật</td><td>Nhận việc từ máy chủ, nhờ VNeGP Agent tải tệp đính kèm mà bot không tải được.</td></tr></table>
+<tr><td><b>Tiện ích Chrome</b><br><small>Máy văn phòng</small></td><td>Mỗi phút, khi máy bật</td><td>Nhận việc từ máy chủ, nhờ VNeGP Agent tải hồ sơ mời thầu và quyết định phê duyệt, hai loại tệp bot không tải được.</td></tr></table>
 <div class="note"><b>Giờ chạy không cố định.</b> Muốn đổi, nhắn Claude Code: "Đổi bot tìm gói sang 5:30, 11:00 và 15:00; email buổi sáng chuyển sang 7:00." Claude sửa tệp lịch và gửi đề xuất thay đổi; bạn đồng ý là áp dụng từ lượt sau. Cần chạy ngay thì bấm Run workflow ở thẻ Actions.</div>
 <div class="done"><span class="xk">Bạn biết mỗi việc chạy ở đâu và xem nhật ký ở đâu.</span><button class="mk" data-s="s3">Đã xong bước này</button></div></article>
 </section>
@@ -75,7 +86,7 @@
 <div class="mx" id="mx">
   <div class="sw">
     <label><input type="checkbox" data-o="bdt"><div><b>Bản tin Báo Đấu thầu</b><span>Tin thầu toàn quốc mỗi chiều · trả phí theo báo giá</span></div></label>
-    <label><input type="checkbox" data-o="agent" checked><div><b>Máy văn phòng + VNeGP Agent</b><span>Tải hồ sơ mời thầu Chương V, quyết định phê duyệt · chỉ Windows</span></div></label>
+    <label><input type="checkbox" data-o="agent" checked><div><b>Máy văn phòng + VNeGP Agent</b><span>Tải hồ sơ mời thầu, quyết định phê duyệt · chỉ Windows</span></div></label>
     <label><input type="checkbox" data-o="api" checked><div><b>Claude API</b><span>Xác nhận dòng hàng, đọc hồ sơ scan · trả theo lượng dùng</span></div></label>
     <label><input type="checkbox" data-o="mail" checked><div><b>Email báo cáo</b><span>Gmail hệ thống và mật khẩu ứng dụng · 0 đ</span></div></label>
     <div class="num">Số gói tải mỗi ngày <input type="number" id="npk" value="35" min="1" max="2000"></div>
@@ -105,17 +116,17 @@
 <tr><td>9</td><td><b>Chạy thử</b><br>Thử 2 gói rồi bật lịch tự động</td><td>Hồ sơ nằm đúng thư mục</td></tr></table>
 <h4>Các khoá bí mật</h4>
 <table class="tb"><tr><th>Tên khoá</th><th>Mức</th><th>Dùng để</th></tr>
-<tr><td class="code">CLASPRC_JSON</td><td><span class="lvl">BẮT BUỘC</span></td><td>Cho GitHub đưa mã lên Apps Script</td></tr>
-<tr><td class="code">WT_URL</td><td><span class="lvl">BẮT BUỘC</span></td><td>Địa chỉ máy chủ để bot gửi dữ liệu về</td></tr>
-<tr><td class="code">WT_BOT_KEY</td><td><span class="lvl">BẮT BUỘC</span></td><td>Máy chủ chỉ nhận lệnh có khoá đúng (tự đặt, ít nhất 24 ký tự)</td></tr>
-<tr><td class="code">NOTIFY_SMTP_PASS</td><td><span class="lvl">BẮT BUỘC</span></td><td>Gửi email báo cáo</td></tr>
-<tr><td class="code">ANTHROPIC_API_KEY</td><td><span class="lvl o">TUỲ CHỌN</span></td><td>Claude đọc, xác nhận dòng hàng; nên đặt trần chi phí</td></tr></table>
+<tr><td class="code">CLASPRC_JSON</td><td><span class="lvl">Bắt buộc</span></td><td>Cho GitHub đưa mã lên Apps Script</td></tr>
+<tr><td class="code">WT_URL</td><td><span class="lvl">Bắt buộc</span></td><td>Địa chỉ máy chủ để bot gửi dữ liệu về</td></tr>
+<tr><td class="code">WT_BOT_KEY</td><td><span class="lvl">Bắt buộc</span></td><td>Máy chủ chỉ nhận lệnh có khoá đúng (tự đặt, ít nhất 24 ký tự)</td></tr>
+<tr><td class="code">NOTIFY_SMTP_PASS</td><td><span class="lvl">Bắt buộc</span></td><td>Gửi email báo cáo</td></tr>
+<tr><td class="code">ANTHROPIC_API_KEY</td><td><span class="lvl o">Tuỳ chọn</span></td><td>Claude đọc, xác nhận dòng hàng; nên đặt trần chi phí</td></tr></table>
 <div class="pf" data-p="setup"><span class="ph">Các bước cài đặt</span></div>
 <div class="done"><span class="xk">Chạy thử 2 gói, hồ sơ nằm đúng thư mục trên Drive.</span><button class="mk" data-s="s5">Đã xong bước này</button></div></article>
 
 <article class="st" id="s6"><div class="no">Bước 6</div><h3>Thống nhất nguyên tắc dữ liệu</h3>
 <p>Dữ liệu đi qua 5 tầng. Mười nguyên tắc dưới đây giữ cho số liệu không trùng, không sai, không mất. Tải tệp CLAUDE.md và đặt vào kho máy chủ để Claude luôn làm theo.</p>
-<div class="tiers"><div><small>TẦNG 1</small><b>Tin thầu</b>Mỗi gói một dòng</div><div><small>TẦNG 2</small><b>Hồ sơ gốc</b>Tệp trên Drive, giữ nguyên</div><div><small>TẦNG 3</small><b>Bảng tổng</b>Mỗi mặt hàng một dòng</div><div><small>TẦNG 4</small><b>Kho phân tích</b>Đã làm sạch, đã xếp nhóm</div><div><small>TẦNG 5</small><b>Gói dữ liệu</b>Nén cho ứng dụng</div></div>
+<div class="tiers"><div><small>Tầng 1</small><b>Tin thầu</b>Mỗi gói một dòng</div><div><small>Tầng 2</small><b>Hồ sơ gốc</b>Tệp trên Drive, giữ nguyên</div><div><small>Tầng 3</small><b>Bảng tổng</b>Mỗi mặt hàng một dòng</div><div><small>Tầng 4</small><b>Kho phân tích</b>Đã làm sạch, đã xếp nhóm</div><div><small>Tầng 5</small><b>Gói dữ liệu</b>Nén cho ứng dụng</div></div>
 <div class="rules" id="rules"></div>
 <div class="allp"><button class="btn sm" id="dlRules" style="border-color:var(--l-line)"><svg><use href="#ic-dl"/></svg>Tải CLAUDE.md mẫu</button></div>
 <div class="done"><span class="xk">Tệp CLAUDE.md đã nằm trong kho máy chủ.</span><button class="mk" data-s="s6">Đã xong bước này</button></div></article>
@@ -140,9 +151,9 @@
 <tr><td>Thông tin kế hoạch, thông báo mời thầu</td><td class="y">✓</td><td class="y">✓</td></tr>
 <tr><td>Biên bản mở thầu, bảng nhà thầu tham dự</td><td class="y">✓</td><td class="y">✓</td></tr>
 <tr><td>Danh sách hàng hóa, nhà thầu trúng (Excel)</td><td class="y">✓</td><td class="y">✓</td></tr>
-<tr><td>Chương V hồ sơ mời thầu (yêu cầu kỹ thuật)</td><td class="n">không tải được</td><td class="y">✓</td></tr>
+<tr><td>Hồ sơ mời thầu (gồm Chương V, yêu cầu kỹ thuật)</td><td class="n">không tải được</td><td class="y">✓</td></tr>
 <tr><td>Quyết định phê duyệt, báo cáo đánh giá</td><td class="n">không tải được</td><td class="y">✓</td></tr></table>
-<p>Khi máy văn phòng tắt, các tệp đính kèm được ghi tên vào hàng chờ, máy bật lại thì tiện ích tải tiếp, không mất.</p>
+<p>Khi máy văn phòng tắt, hồ sơ mời thầu và quyết định phê duyệt được ghi tên vào hàng chờ, máy bật lại thì tiện ích tải tiếp, không mất.</p>
 <div class="pf" data-p="ext"><span class="ph">Tiện ích Chrome lấy tệp</span></div>
 <h4>1.3 Gộp danh sách hàng hóa và làm sạch</h4>
 <div class="shots"><figure><img src="media/b18.webp" alt="" loading="lazy"><figcaption>Danh sách hàng hóa trúng thầu của một gói</figcaption></figure><figure><img src="media/b19.webp" alt="" loading="lazy"><figcaption>Bảng tổng gộp mọi gói, có thêm tỉnh, chủ đầu tư, số gói</figcaption></figure></div>
@@ -182,6 +193,6 @@
 <footer class="foot"><div class="wrap"><a class="brand" href="../"><svg class="lgo"><use href="#lg"/></svg><span><b>AFB</b><small>Application for Business</small></span></a><span>Hướng dẫn cài đặt · Theo dõi thầu</span><div class="soc"><span>Theo dõi AFB</span><a data-soc="yt" aria-label="YouTube"><svg class="ic"><use href="#b-youtube"/></svg></a><a data-soc="fb" aria-label="Facebook"><svg class="ic"><use href="#b-facebook"/></svg></a><a data-soc="tt" aria-label="TikTok"><svg class="ic"><use href="#b-tiktok"/></svg></a></div></div></footer>
 <div class="toast" id="toast"></div>
 <script src="prompts.js" defer></script>
-<script src="tender.js?v=3" defer></script>
+<script src="tender.js?v=4" defer></script>
 </body>
 </html>

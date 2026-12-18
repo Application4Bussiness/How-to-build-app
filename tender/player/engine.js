@@ -274,10 +274,10 @@ const FLOWS = (function () {
       c: 'Bảng <b>nhà thầu tham dự</b> gồm mã định danh, tên công ty, giá dự thầu và giá sau giảm giá. Bot cũng xuất bảng này ra tệp Excel.' },
     { s: DRIVE('Tự động tải thông tin thầu ▸ Kết quả trúng thầu ▸ IB2600504027 - Bệnh viện đa khoa Đồng Nai', [['pdf', 'IB2600504027 - Thông báo mời thầu.pdf'], ['sh', 'IB2600504027 - Danh sách hàng hóa', 'Excel → Google Trang tính'], ['sh', 'IB2600504027 - Nhà thầu tham dự', 'Excel → Google Trang tính'], ['ag', 'Chương V - Yêu cầu kỹ thuật.pdf', 'chờ máy văn phòng (VNeGP Agent)']], 0) + clock('06:12', 'Lưu vào Google Drive'),
       a: [['s', 'f0'], ['s', 'f1'], ['s', 'f2'], ['s', 'f3'], ['h', 'f3']],
-      c: 'Các tệp được gửi về máy chủ Apps Script và lưu vào <b>Google Drive</b>, mỗi gói một thư mục; tệp Excel được chuyển sang Google Trang tính để đọc. Riêng tệp đính kèm cần VNeGP Agent được ghi lại để máy văn phòng tải sau.' },
+      c: 'Các tệp được gửi về máy chủ Apps Script và lưu vào <b>Google Drive</b>, mỗi gói một thư mục; tệp Excel được chuyển sang Google Trang tính để đọc. Riêng hồ sơ mời thầu và quyết định phê duyệt được ghi lại để máy văn phòng tải sau.' },
     { s: W('Máy văn phòng · Chrome', '<div class="office"><img class="pop" alt="" src="media/e06.webp"><div class="ofx"><div class="ofl" data-k="l1"><b>Tiện ích Chrome</b> hỏi máy chủ: “có tệp nào cần tải?”</div><div class="ofl hid" data-k="l2">Mở muasamcong trong <b>cửa sổ thu nhỏ</b></div><div class="ofl hid" data-k="l3">Gọi <b>VNeGP Agent</b> trên chính máy này để tải tệp đính kèm</div><div class="ofl hid" data-k="l4">Gửi tệp về đúng thư mục gói trên Drive ✓</div></div></div>') + clock('08:30', 'Máy văn phòng bật'),
       a: [['h', 'l1'], ['s', 'l2'], ['w', 500], ['s', 'l3'], ['w', 500], ['s', 'l4']],
-      c: '<b>Tiện ích Chrome</b> nhận việc từ máy chủ và nhờ <b>VNeGP Agent</b> tải những tệp đính kèm mà bot trên mạng không tải được, ví dụ Chương V – yêu cầu kỹ thuật.' },
+      c: '<b>Tiện ích Chrome</b> nhận việc từ máy chủ và nhờ <b>VNeGP Agent</b> tải hồ sơ mời thầu (gồm Chương V, yêu cầu kỹ thuật) và quyết định phê duyệt, những tệp bot trên mạng không tải được.' },
     { s: W('docs.google.com/spreadsheets/…', IMG('media/e07.webp')) + clock('Mỗi 15 phút', 'Gộp và làm sạch'),
       a: [],
       c: 'Mỗi 15 phút, mọi danh sách hàng hóa được <b>gộp vào một bảng tổng</b> (thêm tỉnh, chủ đầu tư, số gói), rồi <b>làm sạch</b> bằng cách thống nhất tên hãng, đổi đơn vị, xếp nhóm sản phẩm.' },
@@ -435,7 +435,7 @@ const AUTO = (function () {
   /* màn mở đầu có con bot */
   const BOT = (title, sub, chips) => '<div class="botw"><svg class="botfig"><use href="#bot-fig"/></svg><div class="bott"><div class="botk">TỰ ĐỘNG</div><div class="botn">' + title + '</div><div class="bots">' + sub + '</div>' +
     '<div class="botc">' + (chips || []).map((c, i) => '<span class="bchip hid ' + c[0] + '" data-k="c' + i + '">' + icon(c[0] === 'o' ? 'i-pc' : 'i-cloud', c[0] === 'o' ? '#b25d00' : '#0f7a5a') + c[1] + '</span>').join('') + '</div></div></div>';
-  const CH = [['c', 'Tìm gói, tải hồ sơ, gửi email: tự động trên GitHub'], ['c', 'Ghi bảng tính, lưu Drive, gộp dữ liệu: tự động trên Google'], ['o', 'Tải tệp đính kèm: khi máy văn phòng bật, mở Chrome']];
+  const CH = [['c', 'Bot tự tải thông báo mời thầu, biên bản mở thầu, kết quả trúng thầu'], ['c', 'Google tự ghi bảng tính, lưu Drive, gộp dữ liệu'], ['o', 'Máy văn phòng tải hồ sơ mời thầu, quyết định phê duyệt']];
 
   /* sơ đồ dữ liệu chạy */
   const N = {
@@ -449,11 +449,11 @@ const AUTO = (function () {
     ph: [800, 445, 'i-phone', 'Nhân viên', 'điện thoại, máy tính']
   };
   const L = {
-    L1: ['ms', 'ga', 'tin thầu, tệp', 0, -14],
+    L1: ['ms', 'ga', 'thông báo, biên bản, kết quả', 0, -14],
     L2: ['ga', 'as', 'gửi dữ liệu về', -40, -6],
     L3: ['as', 'sd', 'ghi bảng, lưu tệp', 0, -14],
-    L4: ['ms', 'pc', 'tệp đính kèm', 0, -14],
-    L5: ['pc', 'as', 'gửi tệp về', 42, 4],
+    L4: ['ms', 'pc', 'hồ sơ mời thầu, quyết định', 0, -14],
+    L5: ['pc', 'as', 'gửi về máy chủ', 42, 4],
     L6: ['sd', 'gm', 'bot email đọc dữ liệu', -78, 0],
     L7: ['gm', 'ph', 'email 7:20', 0, 26, [470, 540]],
     L8: ['sd', 'tr', 'gói dữ liệu, 2 giờ/lần', -40, 18],
@@ -482,7 +482,7 @@ const AUTO = (function () {
   const WHY = '<div class="why3"><div class="wt">Vì sao hệ thống tự chạy được</div>' +
     '<div class="wc hid" data-k="w0">' + icon('l-githubactions') + '<b>Lịch hẹn giờ trên GitHub</b><span>Lịch chạy bot được lưu trong kho mã. Đến giờ, GitHub tự cấp một máy chủ, chạy bot, xong tự tắt.</span></div>' +
     '<div class="wc hid" data-k="w1">' + icon('l-googleappsscript') + '<b>Trình kích hoạt của Google</b><span>Apps Script có hẹn giờ riêng (ví dụ gộp dữ liệu 15 phút một lần), chạy ngay trên máy chủ Google bằng tài khoản hệ thống.</span></div>' +
-    '<div class="wc o hid" data-k="w2">' + icon('i-pc', '#b25d00') + '<b>Chỉ tệp đính kèm cần máy văn phòng</b><span>VNeGP Agent phải cài trên máy Windows, nên phần tệp đính kèm chỉ chạy khi máy đó bật và mở Chrome. Máy tắt thì việc này chờ lần bật sau.</span></div></div>';
+    '<div class="wc o hid" data-k="w2">' + icon('i-pc', '#b25d00') + '<b>Hồ sơ mời thầu và quyết định phê duyệt cần máy văn phòng</b><span>Đây là tệp chủ đầu tư đính kèm; muasamcong chỉ cho tải loại tệp này qua VNeGP Agent cài trên máy Windows. Máy tắt thì việc này chờ lần bật sau.</span></div></div>';
 
   /* máy văn phòng được bật */
   const BOOT = '<div class="pcw"><div class="mon"><div class="moff" data-k="off"><span class="pw">⏻</span></div>' +
@@ -494,11 +494,11 @@ const AUTO = (function () {
   const F = FLOWS.INTRO[0].steps; // các khung cũ theo thứ tự
   const intro = [
     { s: BOT('Hệ thống chạy tự động', 'Từ 6 giờ sáng, các bot tự chạy theo lịch đã hẹn.', CH), a: [['s', 'c0'], ['s', 'c1'], ['s', 'c2']], d: 3200,
-      c: 'Các bước dưới đây đều do <b>bot</b> tự thực hiện. Phần lớn chạy <b>tự động</b> trên máy chủ của GitHub và Google; riêng tệp đính kèm chỉ tải được khi máy văn phòng bật.' },
+      c: 'Các bước dưới đây đều do <b>bot</b> tự thực hiện. Phần lớn chạy <b>tự động</b> trên máy chủ của GitHub và Google; riêng hồ sơ mời thầu và quyết định phê duyệt chỉ tải được khi máy văn phòng bật.' },
     { s: ROUTE(null, null, 'Dữ liệu chạy từ đâu về đâu'), a: [], d: 5200,
-      c: 'Dữ liệu đi từ <b>muasamcong</b> qua <b>bot</b> về <b>máy chủ Google</b>, được ghi vào <b>bảng tính, Drive</b>, rồi đến <b>ứng dụng</b> và <b>email</b>. Mọi phần trong khung xanh chạy tự động, liên tục; chỉ khung cam cần máy văn phòng bật.' },
+      c: 'Dữ liệu đi từ <b>muasamcong</b> về <b>Google</b>, rồi tới <b>ứng dụng</b> và <b>email</b>. Bot trong khung xanh tự tải <b>thông báo mời thầu, biên bản mở thầu, danh sách nhà thầu, kết quả trúng thầu</b>. Máy văn phòng trong khung cam tải <b>hồ sơ mời thầu và quyết định phê duyệt</b>, vì đây là tệp chủ đầu tư đính kèm, muasamcong chỉ cho tải qua VNeGP Agent.' },
     { s: WHY, a: [['s', 'w0'], ['w', 400], ['s', 'w1'], ['w', 400], ['s', 'w2']], d: 4200,
-      c: 'Hệ thống tự chạy được nhờ <b>lịch hẹn giờ</b>: đến giờ, GitHub và Google tự bật máy chủ của họ để chạy bot. Máy văn phòng chỉ cần cho phần tệp đính kèm.' },
+      c: 'Hệ thống tự chạy được nhờ <b>lịch hẹn giờ</b>: đến giờ, GitHub và Google tự bật máy chủ của họ để chạy bot. Máy văn phòng chỉ cần để tải hồ sơ mời thầu và quyết định phê duyệt.' },
     Object.assign({}, F[0], { w: 'gh' }),
     Object.assign({}, F[1], { w: 'gh', bot: 1 }),
     Object.assign({}, F[2], { w: 'gh', bot: 1 }),
@@ -524,9 +524,9 @@ const AUTO = (function () {
     { s: ROUTE(['L1', 'L2', 'L3'], ['ms', 'ga', 'as', 'sd'], 'Tìm gói và tải hồ sơ'), w: 'gh', a: [], d: 5200,
       c: 'Lúc 6:00 và 12:30, bot trên <b>máy chủ GitHub</b> vào muasamcong tìm gói mới; cứ 5 phút một lần, bot tải hồ sơ của các gói này. Dữ liệu được gửi về <b>máy chủ Google</b> để ghi vào bảng tính và lưu vào Drive.' },
     { s: W('Máy văn phòng', BOOT), w: 'pc', a: [['c', 'pb'], ['x', 'off'], ['s', 'desk'], ['w', 400], ['c', 'tchr'], ['s', 'chr'], ['s', 'ex'], ['s', 'pop']], d: 2400,
-      c: 'Riêng phần <b>tệp đính kèm</b> cần máy văn phòng <b>bật</b> và <b>mở Chrome</b>. Tiện ích tự khởi động cùng Chrome.' },
-    { s: ROUTE(['L4', 'L5'], ['ms', 'pc', 'as'], 'Tải tệp đính kèm'), w: 'pc', a: [], d: 5200,
-      c: 'Tiện ích nhận việc từ máy chủ, mở gói trên muasamcong, nhờ <b>VNeGP Agent</b> tải Chương V, quyết định phê duyệt, rồi gửi về máy chủ Google. <b>Máy tắt</b> thì việc này chờ lần bật sau; mọi việc khác vẫn chạy.' },
+      c: 'Riêng <b>hồ sơ mời thầu và quyết định phê duyệt</b> cần máy văn phòng <b>bật</b> và <b>mở Chrome</b>. Tiện ích tự khởi động cùng Chrome.' },
+    { s: ROUTE(['L4', 'L5'], ['ms', 'pc', 'as'], 'Tải hồ sơ mời thầu, quyết định'), w: 'pc', a: [], d: 5200,
+      c: 'Tiện ích nhận việc từ máy chủ, mở gói trên muasamcong, nhờ <b>VNeGP Agent</b> tải hồ sơ mời thầu, quyết định phê duyệt, rồi gửi về máy chủ Google. <b>Máy tắt</b> thì việc này chờ lần bật sau; mọi việc khác vẫn chạy.' },
     { s: ROUTE(['L3'], ['as', 'sd'], 'Gộp và làm sạch'), w: 'gg', a: [], d: 4200,
       c: '15 phút một lần, <b>máy chủ Google</b> tự gộp các danh sách hàng hóa và làm sạch dữ liệu trong bảng tính.' }
   ] }];
@@ -661,11 +661,12 @@ const SCOPE = (function () {
     b.innerHTML = tabs +
       (this.kind === 'dom' ? '<div class="pfit" hidden></div>' : '<div class="pview"><div class="pfit"></div></div>') +
       '<div class="pcap"><span class="pno"></span><span class="ptx"></span></div>' +
-      '<div class="pctl"><button class="pb prev" aria-label="Bước trước">‹</button><button class="pb play" aria-label="Tạm dừng">❚❚</button><button class="pb next" aria-label="Bước sau">›</button><div class="pdots"></div></div>';
+      '<div class="pctl"><button class="pb prev" aria-label="Bước trước">‹</button><button class="pb play" aria-label="Tạm dừng">❚❚</button><button class="pb next" aria-label="Bước sau">›</button><div class="pdots"></div><button class="pb full" aria-label="Xem toàn màn hình" title="Xem toàn màn hình"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div>';
     this.view = b.querySelector('.pview'); this.fit = b.querySelector('.pfit');
     b.querySelectorAll('.ptabs button').forEach(t => t.onclick = () => self.pick(+t.dataset.i));
     b.querySelector('.prev').onclick = () => { self.stop(); self.go(self.i - 1); };
     b.querySelector('.next').onclick = () => { self.stop(); self.go(self.i + 1); };
+    b.querySelector('.full').onclick = () => self.fullscreen();
     b.querySelector('.play').onclick = () => { self.playing ? self.stop() : (self.playing = true, self.setPlayBtn(), self.go(self.i)); };
     new IntersectionObserver(es => es.forEach(e => {
       self.visible = e.isIntersecting;
@@ -673,7 +674,8 @@ const SCOPE = (function () {
       else if (self.visible && self.playing) self.go(self.i);
       else self.token++;
     }), { threshold: .35 }).observe(b);
-    addEventListener('resize', () => this.scale());
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => this.capFit());
+    let rt = 0; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { this.scale(); this.capFit(); this.scale(); if (this.lastCam) this.cam(this.lastCam); }, 120); });
   };
   Player.prototype.setPlayBtn = function () {
     const p = this.box.querySelector('.play'); p.textContent = this.playing ? '❚❚' : '▶'; p.setAttribute('aria-label', this.playing ? 'Tạm dừng' : 'Phát');
@@ -686,11 +688,53 @@ const SCOPE = (function () {
     this.box.querySelector('.pdots').innerHTML = st.map((_, k) => '<i data-i="' + k + '"></i>').join('');
     this.box.querySelectorAll('.pdots i').forEach(d => d.onclick = () => { this.stop(); this.go(+d.dataset.i); });
     if (this.kind === 'shot') this.fit.innerHTML = '<div class="sv"><div class="sz"><img alt="" src="' + this.sets[si].img + '"><div class="sb"></div></div></div>';
+    this.capFit();
     this.go(0);
   };
+  /* chú thích: giữ chiều cao bằng câu dài nhất của bộ ⇒ khung không co giãn giữa các bước (hết giật trang) */
+  Player.prototype.capFit = function () {
+    const cap = this.box.querySelector('.pcap'), tx = cap.querySelector('.ptx'); if (!cap.clientWidth) return;
+    if (this.box.classList.contains('fside')) { cap.style.minHeight = '0px'; return; }
+    const keep = tx.innerHTML; let mx = 0; cap.style.minHeight = '0px';
+    this.sets[this.si].steps.forEach(s => { tx.innerHTML = s.c; mx = Math.max(mx, cap.offsetHeight); });
+    tx.innerHTML = keep; cap.style.minHeight = mx + 'px';
+  };
+  /* màn mô phỏng 960×540 thu nhỏ vừa khung; điện thoại: máy quay phóng to theo thao tác */
   Player.prototype.scale = function () {
     if (this.kind !== 'ui' || !this.view) return;
-    const w = this.view.clientWidth; this.fit.style.transform = 'scale(' + (w / 960) + ')'; this.view.style.height = (540 * w / 960) + 'px';
+    const w = this.view.parentNode.clientWidth;
+    let k = w / 960;
+    if (this.isFull) this.box.classList.add('fullm');
+    if (this.isFull) {
+      const side = innerWidth / innerHeight > 1.45; this.box.classList.toggle('fside', side);
+      const tb = this.box.querySelector('.ptabs'), th = tb ? tb.offsetHeight + 10 : 0;
+      if (side) k = Math.min((innerWidth - 28 - 250) / 960, (innerHeight - th - 28) / 540);
+      else { const chrome = this.box.offsetHeight - this.view.offsetHeight; k = Math.min(k, (innerHeight - chrome - 8) / 540); }
+    }
+    this.k = k; this.Z = this.isFull ? 1 : (w < 520 ? 2.2 : w < 760 ? 1.6 : 1);
+    this.view.style.width = this.isFull ? (960 * k) + 'px' : '';
+    if (this.isFull) { this.box.style.setProperty('--vw', (960 * k) + 'px'); const tb = this.box.querySelector('.ptabs'); this.box.style.setProperty('--vt', (tb ? tb.offsetTop + tb.offsetHeight + 10 : 12) + 'px'); }
+    this.view.style.height = (540 * k) + 'px';
+    if (!this.lastCam) this.fit.style.transform = 'scale(' + k + ')';
+  };
+  Player.prototype.camOut = function () { this.lastCam = null; this.fit.style.transform = 'scale(' + this.k + ')'; };
+  /* đưa điểm thao tác vào giữa khung, phóng to vừa phần tử */
+  Player.prototype.cam = function (r) {
+    if (!(this.Z > 1)) return;
+    this.lastCam = r;
+    const z = Math.max(1, Math.min(this.Z, 960 * .9 / Math.max(r.w, 1), 540 * .9 / Math.max(r.h, 1)));
+    const s = this.k * z, W = 960 * this.k, H = 540 * this.k;
+    const tx = Math.min(0, Math.max(W - 960 * s, W / 2 - r.x * s)), ty = Math.min(0, Math.max(H - 540 * s, H / 2 - r.y * s));
+    this.fit.style.transform = 'translate(' + tx + 'px,' + ty + 'px) scale(' + s + ')';
+  };
+  Player.prototype.where = function (stage, el) {
+    const sr = stage.getBoundingClientRect(), r = el.getBoundingClientRect(), k = sr.width / 960;
+    return { x: (r.left - sr.left + r.width / 2) / k, y: (r.top - sr.top + r.height / 2) / k, w: r.width / k, h: r.height / k,
+      cx: (r.left - sr.left + Math.min(r.width / 2, 60)) / k };
+  };
+  Player.prototype.fullscreen = function () {
+    if (window.parent !== window && this.fullKey) { parent.postMessage({ a4bFull: this.fullKey, set: this.si, step: this.i }, '*'); return; }
+    const el = this.box; (el.requestFullscreen || el.webkitRequestFullscreen || function () { }).call(el);
   };
   Player.prototype.go = async function (i) {
     const set = this.sets[this.si], st = set.steps, n = st.length;
@@ -711,26 +755,26 @@ const SCOPE = (function () {
   /* ---------- màn hình mô phỏng ---------- */
   Player.prototype.runUI = async function (s, tk) {
     this.fit.innerHTML = '<div class="stage">' + stageHTML(s) + (s.bot ? '<div class="cur bot"><svg><use href="#bot-fig"/></svg></div>' : '<div class="cur"><svg viewBox="0 0 24 24"><path d="M5 3l14 9-6 1.5L10 20z"/></svg></div>') + '</div>';
-    this.scale();
+    this.fit.classList.add('cam'); this.scale(); this.camOut();
     const stage = this.fit.firstChild, cur = stage.querySelector('.cur');
     const live = this.playing && this.visible;
+    const mv = (x, y) => { cur.style.transform = 'translate(' + x + 'px,' + y + 'px)'; };
     if (!live) { finalize(stage, s.a); cur.style.display = 'none'; return; }
-    cur.style.left = '880px'; cur.style.top = '470px';
-    await sleep(500);
+    cur.style.transition = 'none'; mv(880, 470); cur.offsetWidth; cur.style.transition = '';
+    await sleep(this.Z > 1 ? 750 : 500);
     for (const a of (s.a || [])) {
       if (tk !== this.token) return;
       if (a[0] === 'w') { await sleep(a[1]); continue; }
       const el = stage.querySelector('[data-k="' + a[1] + '"]'); if (!el) continue;
-      if (a[0] === 's') { el.classList.remove('hid'); await sleep(450); continue; }
+      if (a[0] === 's') { el.classList.remove('hid'); el.classList.add('pin'); this.cam(this.where(stage, el)); await sleep(this.Z > 1 ? 700 : 450); continue; }
       if (a[0] === 'x') { el.classList.add('hid'); continue; }
-      if (a[0] === 'h') { el.classList.add('hl'); await sleep(900); continue; }
-      if (a[0] === 'g') { el.classList.add('grow'); await sleep(420); continue; }
-      if (a[0] === 'n') { const to = +el.dataset.n, t0 = performance.now(), dur = RM ? 1 : 1600;
+      if (a[0] === 'h') { this.cam(this.where(stage, el)); el.classList.add('hl'); await sleep(900); continue; }
+      if (a[0] === 'g') { this.cam(this.where(stage, el)); el.classList.add('grow'); await sleep(420); continue; }
+      if (a[0] === 'n') { this.cam(this.where(stage, el)); const to = +el.dataset.n, t0 = performance.now(), dur = RM ? 1 : 1600;
         const f = t => { const p = Math.min(1, (t - t0) / dur); el.textContent = fmt(to * (1 - Math.pow(1 - p, 3))); if (p < 1 && tk === this.token) requestAnimationFrame(f); else el.textContent = fmt(to); };
         requestAnimationFrame(f); await sleep(160); continue; }
-      const sr = stage.getBoundingClientRect(), r = el.getBoundingClientRect(), k = sr.width / 960;
-      const x = (r.left - sr.left + Math.min(r.width / 2, 60)) / k, y = (r.top - sr.top + r.height / 2) / k;
-      cur.style.left = x + 'px'; cur.style.top = y + 'px';
+      const pos = this.where(stage, el), x = pos.cx, y = pos.y;
+      this.cam(pos); mv(x, y);
       await sleep(750);
       if (tk !== this.token) return;
       if (a[0] === 'c') {
@@ -863,7 +907,7 @@ const SCOPE = (function () {
     ['Tìm gói mới của các bệnh viện đang theo dõi', o => ['y', 'Có'], '0', '#l1-list'],
     ['Tin thầu mọi chủ đầu tư trên cả nước', o => o.bdt ? ['y', 'Có'] : ['n', 'Không'], '1', '#l1-list'],
     ['Tải tự động thông báo mời thầu, biên bản mở thầu, Excel hàng hóa và nhà thầu', o => ['y', 'Có'], '0', '#l1-dl'],
-    ['Tải Chương V hồ sơ mời thầu, quyết định phê duyệt, báo cáo đánh giá', o => o.agent ? ['y', 'Có, khi máy bật'] : ['n', 'Không'], '2', '#l1-dl'],
+    ['Tải hồ sơ mời thầu, quyết định phê duyệt, báo cáo đánh giá', o => o.agent ? ['y', 'Có, khi máy bật'] : ['n', 'Không'], '2', '#l1-dl'],
     ['Bảng tổng, thị trường, thị phần, giá trúng thầu', o => o.bdt ? ['y', 'Cả nước'] : ['h', 'Bệnh viện theo dõi'], '0 + 1', '#l1-merge'],
     ['Xác nhận dòng hàng trong hồ sơ trước khi báo', o => o.api ? ['y', 'Có'] : ['h', 'Theo từ khoá, “chưa xác minh”'], '3', '#khong-claude'],
     ['Danh mục hàng hóa đầy đủ của gói mời thầu (số lượng, đơn giá kế hoạch)', o => o.api && o.agent ? ['y', 'Có'] : o.api ? ['h', 'Chỉ từ tệp tải tự động'] : ['n', 'Không'], '2 + 3', '#chi-phi-claude'],
