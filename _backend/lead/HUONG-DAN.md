@@ -32,10 +32,11 @@ Máy chủ này lưu thông tin khách vào Google Sheet, gửi email có đư�
 ## Cập nhật 19/12/2026: email hướng dẫn kèm tệp HTML
 Email mở hướng dẫn giờ kèm tệp `AFB-Huong-dan-cai-dat-Theo-doi-thau.html` (khoảng 4 MB, mở bằng Chrome hoặc Edge, xem được cả khi không có mạng).
 Máy chủ tự lấy tệp từ trang AFB (`tender/afb-huong-dan-theo-doi-thau.html`) nên luôn là bản mới nhất; lấy không được thì vẫn gửi email thường.
-Làm 1 lần, SAU KHI tệp đã lên trang AFB (nhánh `main`):
-1. Apps Script ▸ xoá hết `Mã.gs`, dán toàn bộ `_backend/lead/Code.gs` mới ▸ Lưu.
-2. Quay lại Google Sheet, tải lại trang ▸ menu **AFB ▸ Gửi thử email hướng dẫn (kèm tệp HTML) cho tôi**.
-   Google hỏi thêm quyền **kết nối tới dịch vụ bên ngoài** (để lấy tệp từ trang AFB) ▸ chọn tài khoản ▸ Nâng cao ▸ Đi tới dự án ▸ Cho phép.
-   Chạy lại mục này một lần nữa ⇒ hộp báo "Đã gửi thử …, kèm tệp … (4.0 MB)" và hộp thư có email thử kèm tệp.
-3. Apps Script ▸ **Triển khai ▸ Quản lý triển khai ▸ sửa (bút chì) ▸ Phiên bản: Phiên bản mới ▸ Triển khai** (URL giữ nguyên).
+Tệp đã có trên trang AFB (19/12/2026). Người chủ Google Sheet làm 1 lần, khoảng 2 phút, tất cả trong trình sửa Apps Script:
+1. Google Sheet `AFB · Khách đăng ký` ▸ **Tiện ích mở rộng ▸ Apps Script**.
+2. Mở https://raw.githubusercontent.com/Application4Bussiness/How-to-build-app/main/_backend/lead/Code.gs ▸ Ctrl+A, Ctrl+C ▸ quay lại `Mã.gs`, Ctrl+A, Ctrl+V ▸ Lưu.
+3. Ô chọn hàm trên thanh công cụ chọn **afbTestGuide** ▸ **Chạy**. Google hỏi thêm quyền **kết nối tới dịch vụ bên ngoài** (để lấy tệp từ trang AFB)
+   ▸ chọn tài khoản ▸ Nâng cao ▸ Đi tới dự án ▸ Cho phép. Nhật ký thực thi hiện "Đã gửi thử …, kèm tệp … (4.0 MB)", hộp thư có email thử kèm tệp.
+4. **Triển khai ▸ Quản lý triển khai ▸ sửa (bút chì) ▸ Phiên bản: Phiên bản mới ▸ Triển khai** (URL giữ nguyên).
+Chưa làm 4 bước này thì máy chủ vẫn gửi email chỉ có đường link; trang tự nhận ra (máy chủ mới trả `f`) và báo đúng loại email.
 Sửa hướng dẫn trên trang (`tender/`) ⇒ chạy `node _src/offline/build.cjs` để dựng lại tệp, đẩy lên `main`; máy chủ không cần sửa.

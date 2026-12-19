@@ -158,8 +158,10 @@ function guideFile_(page) {
   } catch (x) { b = null; }
   FILES_[page] = b; return b;
 }
+/* chạy được từ menu AFB hoặc ngay trong trình sửa Apps Script (chọn hàm afbTestGuide ▸ Chạy) */
 function afbTestGuide() {
-  const me = Session.getEffectiveUser().getEmail(), ui = SpreadsheetApp.getUi();
+  const me = Session.getEffectiveUser().getEmail();
+  let ui; try { ui = SpreadsheetApp.getUi(); } catch (x) { ui = { alert: t => console.log(t) }; }
   const r = new Array(AFB.TABS.K.length).fill(''); r[C.E] = me; r[C.TOK] = 'thu'; r[C.SUB] = 'Không';
   const m = mailGuide_(r, 'theo-doi-thau');
   const o = { to: me, subject: '[Thử] ' + m.subject, htmlBody: m.html, body: m.text, name: AFB.NAME };
