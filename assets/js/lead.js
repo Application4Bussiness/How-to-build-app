@@ -9,7 +9,7 @@
      email khách giữ trên máy (afb_lead_q) và tự gửi khi có máy chủ; khối "Nhận tin" ẩn. */
 (function () {
   'use strict';
-  const API = '';
+  const API = 'https://script.google.com/macros/s/AKfycbwVVq_Swap-fN-2wT_Ej72agKZN1TdYV2Zv12MEQXTuueuGOayozezS7WpnTWUiMTn_/exec';
   const KL = 'afb_lead', KO = 'afb_open', KQ = 'afb_lead_q';
   const GATE = '.pr button.cp, .pr button.dm, .pr button.ex, #allPrompts, #dlRules';
   const LOCKED = '#p2, #p3, #p4';
