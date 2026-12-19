@@ -39,9 +39,9 @@ Cập nhật: 18/12/2026. Tài khoản / phiên sau đọc file này để làm 
 - Trang chủ `index.html`: hero 3D (`assets/js/scene3d.js`), 4 bài toán, 3 loại công cụ, 6 chuyên đề
   (01 Đấu thầu & thị trường đã mở; 02–06 "sắp có"), nền tảng (Claude Code · Apps Script · GitHub · Sheets), cách xây 5 bước,
   thẻ skill Idea to App 20.000 đ (hộp mua là BẢN MINH HOẠ, chưa thu tiền thật).
-- Phim intro (`assets/js/film.js` + `assets/audio/intro.mp3`, 62 giây, làm lại 19/12/2026): giọng ElevenLabs tiếng Việt Son (eleven_v4, CÙNG giọng bản cũ),
+- Phim intro (`assets/js/film.js` + `assets/audio/intro.mp3`, 52,7 giây, làm lại 19/12/2026, đọc nhanh 1,1 lần): giọng ElevenLabs tiếng Việt Son (eleven_v4, CÙNG giọng bản cũ),
   mạch: mọi quyết định dựa trên thông tin ⇒ quyết định nhanh, chính xác ⇒ 6 bài toán dữ liệu (thu thập, lưu trữ, tổng hợp, trích xuất, phân tích, trực quan hoá)
-  ⇒ quy trình nội bộ · khách hàng · thị trường và đối thủ ⇒ AFB "Xây bằng Claude Code, và đều đã được vận dụng trong thực tế." Cảnh dùng ảnh app thật (đã làm mờ / dữ liệu giả).
+  ⇒ quy trình nội bộ · khách hàng · thị trường và đối thủ ⇒ AFB "Xây bằng Claude Code, và đều đã được vận dụng trong thực tế." Sáu bài toán = 6 hoạt ảnh CSS chạy (`ANI` trong film.js, `.an1`–`.an6` trong film.css; thu thập = trang muasamcong ⇒ dữ liệu đổ về bảng). Cảnh ba vùng / ứng dụng dùng ảnh app đã làm mờ, có lia + phóng chậm. Đoạn 8 không phụ đề (chữ đã hiện trên cảnh).
   Không dùng chữ "kho", "thầu", "trí tuệ nhân tạo". Phụ đề karaoke, bỏ qua / tắt tiếng / CC.
 - Trang `tender/`: 12 bước trong 4 phần, mục lục dính, tiến độ lưu trên máy, thẻ prompt (sao chép · tải .md · xem đủ),
   tải trọn bộ prompt, luật + tải CLAUDE.md, ma trận cấu hình, khung xem cẩm nang (`tender/player.html?p=…`).
@@ -79,9 +79,10 @@ Bản hiện tại (intro4):
 ```
 cd _src/intro4
 python3 splice.py c.mp3 c_words.json        # a.mp3 (giọng chính) + c.mp3 (thay câu 8) ⇒ voice4.wav, words4.json
-python3 retime4.py                          # chèn khoảng lặng ⇒ timing4.json
-GAIN=.18 python3 score6.py voice4.wav ../../assets/audio/intro.mp3 1.2 timing4.json
-python3 gen_film.py && python3 scenes.py    # ghi CUTS / L và các cảnh vào assets/js/film.js
+python3 speed.py 1.1                        # đọc nhanh 1,1 lần ⇒ voice4f.wav, words4f.json (file .wav không lưu vào kho)
+python3 retime4.py voice4f.wav words4f.json script4.txt timing4.json   # chèn khoảng lặng
+GAIN=.18 python3 score6.py voice4f.wav ../../assets/audio/intro.mp3 1.2 timing4.json
+python3 gen_film.py                         # ghi CUTS / L vào assets/js/film.js (các cảnh: sửa thẳng film.js)
 ```
 - Giọng: voice Son `q4pr8jxuSwaoNFLRwZqm`, model eleven_v4 (eleven_multilingual_v2 đọc sai chữ). Mốc chữ lấy bằng chép lời scribe_v1.
 Bản cũ (52,8 giây):
