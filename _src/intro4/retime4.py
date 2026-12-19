@@ -10,9 +10,10 @@ SR = 44100
 x = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', src, '-ac', '1', '-ar', str(SR), '-f', 's16le', '-'], capture_output=True).stdout, np.int16) / 32768
 W = json.load(open(wf)); paras = [p.strip() for p in open(sf, encoding='utf8').read().split('\n\n') if p.strip()]
 #      0    1    2    3    4    5    6    7    8    9    10
-GAP = [.65, .7, .6, .6, .85, .55, .9, .6, .55, .65, .9]
-IN = {1: .3, 4: .32, 8: .35, 10: .35, 11: .4}
-COMMA = .15
+# 19/12/2026 (2): người dùng thấy dề dà ⇒ giảm khoảng nghỉ, giọng đã nhanh 1,1 lần (speed.py)
+GAP = [.4, .4, .35, .35, .5, .3, .5, .35, .3, .4, .55]
+IN = {1: .15, 4: .16, 8: .2, 10: .2, 11: .25}
+COMMA = .06
 rms = lambda c: 20 * np.log10(np.sqrt((x[int((c - .015) * SR):int((c + .015) * SR)] ** 2).mean()) + 1e-9)
 P, k = [], 0
 for t in paras:

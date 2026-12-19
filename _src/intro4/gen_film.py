@@ -6,7 +6,7 @@ TM = json.load(open(os.path.join(H, 'timing4.json')))
 F = os.path.join(H, '..', '..', 'assets', 'js', 'film.js')
 s = open(F, encoding='utf8').read()
 # ẩn phụ đề khi chữ đã hiện trên cảnh
-NS = [1, 1, 1, 1, 1, 1, 0, 1, 0, 0, 1, 1]
+NS = [1, 1, 1, 1, 1, 1, 0, 1, 1, 0, 1, 1]  # đoạn 8: chữ đã hiện trên cảnh (tiêu đề + 2 nhãn) ⇒ không phụ đề
 SUBT = {7: 'AFB · Kho ứng dụng cho doanh nghiệp.', 11: 'AFB · Ứng dụng thật, cho công việc thật.'}
 L = []
 for i, p in enumerate(TM['paras']):
