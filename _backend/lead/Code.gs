@@ -2,7 +2,8 @@
    Gắn vào một Google Sheet (Tiện ích mở rộng ▸ Apps Script). Cách cài: _backend/lead/HUONG-DAN.md
 
    Luồng:
-   1. Trang web gửi email khách (POST) ⇒ ghi tab "Khách" ⇒ gửi email có đường link mở hướng dẫn (…?mo=<mã>).
+   1. Trang web gửi email khách (POST) ⇒ ghi tab "Khách" ⇒ gửi email có đường link mở hướng dẫn (…?mo=<mã>)
+      kèm tệp HTML toàn bộ hướng dẫn (lấy từ trang AFB, tệp dựng bằng _src/offline/build.cjs; lấy lỗi thì gửi không kèm tệp).
    2. Khách bấm link ⇒ trang web hỏi máy chủ (GET a=mo) ⇒ đúng mã thì trang mở toàn bộ hướng dẫn.
    3. Hết lượt Gmail trong ngày ⇒ email ghi "Chờ gửi" ⇒ lịch chạy mỗi giờ tự gửi khi có lượt mới.
    4. Bản tin cập nhật: viết 1 dòng ở tab "Bản tin" ⇒ menu AFB ▸ Gửi bản tin ⇒ gửi người đồng ý nhận tin,
@@ -15,7 +16,8 @@ const AFB = {
   INTRO: 'https://application4bussiness.github.io/How-to-build-app/?intro=1',
   LOGO: 'https://application4bussiness.github.io/How-to-build-app/assets/img/apple-touch-icon.png',
   PAGES: {
-    'theo-doi-thau': { ten: 'Theo dõi thầu', url: 'https://application4bussiness.github.io/How-to-build-app/tender/' }
+    'theo-doi-thau': { ten: 'Theo dõi thầu', url: 'https://application4bussiness.github.io/How-to-build-app/tender/',
+      file: 'tender/afb-huong-dan-theo-doi-thau.html', fileName: 'AFB-Huong-dan-cai-dat-Theo-doi-thau.html' }
   },
   KEEP_NEW: 30,   // lượt luôn chừa cho khách mới khi gửi bản tin
   KEEP_OWNER: 2,  // lượt chừa cho email báo người vận hành
@@ -35,6 +37,7 @@ function onOpen() {
     .addSeparator()
     .addItem('Gửi thử bản tin (dòng đang chọn) cho tôi', 'afbTestUpdate')
     .addItem('Gửi bản tin (dòng đang chọn) cho mọi người', 'afbQueueUpdate')
+    .addItem('Gửi thử email hướng dẫn (kèm tệp HTML) cho tôi', 'afbTestGuide')
     .addSeparator()
     .addItem('Gửi bù email đang chờ ngay', 'afbTick')
     .addItem('Xem lượt email còn lại hôm nay', 'afbQuota')
@@ -134,8 +137,34 @@ function sendOne_(r, type) {
   let m;
   if (type.indexOf('huong-dan:') === 0) m = mailGuide_(r, type.slice(10));
   else m = mailSub_(r);
-  MailApp.sendEmail({ to: r[C.E], subject: m.subject, htmlBody: m.html, body: m.text, name: AFB.NAME });
-  log_(r[C.E], type, 'Đã gửi');
+  const o = { to: r[C.E], subject: m.subject, htmlBody: m.html, body: m.text, name: AFB.NAME };
+  if (m.files && m.files.length) o.attachments = m.files;
+  MailApp.sendEmail(o);
+  log_(r[C.E], type, m.files && m.files.length ? 'Đã gửi, kèm tệp HTML' : 'Đã gửi');
+}
+
+/* tệp HTML toàn bộ hướng dẫn: lấy từ trang AFB (luôn là bản mới nhất), mỗi lượt chạy lấy 1 lần */
+const FILES_ = {};
+function guideFile_(page) {
+  const pg = AFB.PAGES[page]; if (!pg || !pg.file) return null;
+  if (page in FILES_) return FILES_[page];
+  let b = null;
+  try {
+    const res = UrlFetchApp.fetch(AFB.SITE + pg.file + '?t=' + Date.now(), { muteHttpExceptions: true, followRedirects: true });
+    const n = res.getResponseCode() === 200 ? res.getBlob().getBytes().length : 0;
+    if (n > 100000 && n < 20 * 1048576) b = res.getBlob().setName(pg.fileName).setContentType('text/html');
+  } catch (x) { b = null; }
+  FILES_[page] = b; return b;
+}
+function afbTestGuide() {
+  const me = Session.getEffectiveUser().getEmail(), ui = SpreadsheetApp.getUi();
+  const r = new Array(AFB.TABS.K.length).fill(''); r[C.E] = me; r[C.TOK] = 'thu'; r[C.SUB] = 'Không';
+  const m = mailGuide_(r, 'theo-doi-thau');
+  const o = { to: me, subject: '[Thử] ' + m.subject, htmlBody: m.html, body: m.text, name: AFB.NAME };
+  if (m.files.length) o.attachments = m.files;
+  MailApp.sendEmail(o);
+  ui.alert(m.files.length ? 'Đã gửi thử tới ' + me + ', kèm tệp ' + m.files[0].getName() + ' (' + (m.files[0].getBytes().length / 1048576).toFixed(1) + ' MB).'
+    : 'Đã gửi thử tới ' + me + ' nhưng KHÔNG lấy được tệp hướng dẫn từ trang AFB. Kiểm tra tệp ' + AFB.PAGES['theo-doi-thau'].file + ' đã có trên trang chưa.');
 }
 function pending_() { return rows_().map((r, k) => ({ i: k + 2, r: r })).filter(x => /^Chờ gửi/.test(String(x.r[C.ST]))); }
 
@@ -242,11 +271,15 @@ const SIGN = '<p style="margin:0 0 14px">Nếu cần hỗ trợ, anh/chị chỉ
 const ABOUT = '<p style="margin:0 0 14px">AFB chia sẻ các ứng dụng cho doanh nghiệp, xây bằng Claude Code. Người sáng lập vừa xây các ứng dụng này, vừa dùng chúng mỗi ngày trong chính công việc của mình. Vì vậy, mọi ứng dụng trên AFB đều đã được dùng thật trước khi chia sẻ, bảo đảm tính thực tế và khả năng ứng dụng cao.</p>';
 
 function mailGuide_(r, page) {
-  const pg = AFB.PAGES[page] || { ten: 'ứng dụng', url: AFB.SITE }, link = pg.url + '?mo=' + r[C.TOK];
+  const pg = AFB.PAGES[page] || { ten: 'ứng dụng', url: AFB.SITE }, link = pg.url + '?mo=' + r[C.TOK], f = guideFile_(page);
+  const att = 'Toàn bộ hướng dẫn nằm trong tệp HTML đính kèm email này. Anh/chị tải tệp về máy tính, vui lòng mở bằng trình duyệt Chrome hoặc Edge để xem hướng dẫn, kể cả khi không có mạng.';
   const html = shell_('<p style="margin:0 0 14px">' + dear_(r) + '</p><p style="margin:0 0 14px">Cảm ơn anh/chị đã quan tâm tới AFB.</p>' + ABOUT +
-    '<p style="margin:0 0 18px">Anh/chị bấm nút dưới đây để mở toàn bộ hướng dẫn cài đặt <b>' + esc_(pg.ten) + '</b>, gồm các bước có hoạt ảnh, ảnh thật và prompt soạn sẵn. Đường link dùng được trên mọi máy, anh/chị nên giữ email này để mở lại khi cần.</p>' +
+    (f ? '<p style="margin:0 0 14px">' + att + '</p>' : '') +
+    '<p style="margin:0 0 18px">' + (f ? 'Anh/chị cũng có thể bấm nút dưới đây để mở hướng dẫn cài đặt <b>' + esc_(pg.ten) + '</b> trên trang AFB. ' : 'Anh/chị bấm nút dưới đây để mở toàn bộ hướng dẫn cài đặt <b>' + esc_(pg.ten) + '</b>, gồm các bước có hoạt ảnh, ảnh thật và prompt soạn sẵn. ') +
+    'Đường link dùng được trên mọi máy, anh/chị nên giữ email này để mở lại khi cần.</p>' +
     btn_(link, 'Mở hướng dẫn cài đặt', true) + '<div style="height:12px"></div>' + SIGN, r[C.SUB] === 'Có' ? unsubUrl_(r[C.UNS]) : '');
-  return { subject: 'AFB · Hướng dẫn cài đặt ' + pg.ten, html, text: 'Mở hướng dẫn cài đặt ' + pg.ten + ': ' + link };
+  return { subject: 'AFB · Hướng dẫn cài đặt ' + pg.ten, html, files: f ? [f] : [],
+    text: (f ? att + '\n\n' : '') + 'Mở hướng dẫn cài đặt ' + pg.ten + ': ' + link };
 }
 function mailSub_(r) {
   const html = shell_('<p style="margin:0 0 14px">' + dear_(r) + '</p><p style="margin:0 0 14px">Cảm ơn anh/chị đã đăng ký nhận tin từ AFB.</p>' + ABOUT +

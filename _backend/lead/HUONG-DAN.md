@@ -1,6 +1,6 @@
 # Cài máy chủ email cho AFB (khoảng 10 phút, làm 1 lần)
 
-Máy chủ này lưu thông tin khách vào Google Sheet, gửi email có đường link mở hướng dẫn, gửi bản tin cập nhật.
+Máy chủ này lưu thông tin khách vào Google Sheet, gửi email có đường link mở hướng dẫn kèm tệp HTML toàn bộ hướng dẫn, gửi bản tin cập nhật.
 
 ## Lưu ý trước khi làm
 - Email gửi đi hiện tên **AFB · Application for Business**, nhưng địa chỉ người gửi vẫn là tài khoản Google bạn dùng để cài.
@@ -28,3 +28,14 @@ Máy chủ này lưu thông tin khách vào Google Sheet, gửi email có đư�
 - Không cần làm gì. Có email khách đang chờ hoặc lượt sắp hết ⇒ hệ thống gửi bạn 1 email tóm tắt buổi sáng.
 - Khách bấm **Huỷ nhận tin** ⇒ cột Nhận tin tự đổi thành Không.
 - Sửa mã ⇒ dán lại Code.gs ▸ **Triển khai ▸ Quản lý triển khai ▸ sửa ▸ Phiên bản mới** (URL giữ nguyên).
+
+## Cập nhật 19/12/2026: email hướng dẫn kèm tệp HTML
+Email mở hướng dẫn giờ kèm tệp `AFB-Huong-dan-cai-dat-Theo-doi-thau.html` (khoảng 4 MB, mở bằng Chrome hoặc Edge, xem được cả khi không có mạng).
+Máy chủ tự lấy tệp từ trang AFB (`tender/afb-huong-dan-theo-doi-thau.html`) nên luôn là bản mới nhất; lấy không được thì vẫn gửi email thường.
+Làm 1 lần, SAU KHI tệp đã lên trang AFB (nhánh `main`):
+1. Apps Script ▸ xoá hết `Mã.gs`, dán toàn bộ `_backend/lead/Code.gs` mới ▸ Lưu.
+2. Quay lại Google Sheet, tải lại trang ▸ menu **AFB ▸ Gửi thử email hướng dẫn (kèm tệp HTML) cho tôi**.
+   Google hỏi thêm quyền **kết nối tới dịch vụ bên ngoài** (để lấy tệp từ trang AFB) ▸ chọn tài khoản ▸ Nâng cao ▸ Đi tới dự án ▸ Cho phép.
+   Chạy lại mục này một lần nữa ⇒ hộp báo "Đã gửi thử …, kèm tệp … (4.0 MB)" và hộp thư có email thử kèm tệp.
+3. Apps Script ▸ **Triển khai ▸ Quản lý triển khai ▸ sửa (bút chì) ▸ Phiên bản: Phiên bản mới ▸ Triển khai** (URL giữ nguyên).
+Sửa hướng dẫn trên trang (`tender/`) ⇒ chạy `node _src/offline/build.cjs` để dựng lại tệp, đẩy lên `main`; máy chủ không cần sửa.

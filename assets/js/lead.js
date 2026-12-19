@@ -1,6 +1,7 @@
 /* AFB · mở hướng dẫn chi tiết bằng email, đăng ký nhận tin ứng dụng mới
    Luồng (18/12/2026, người dùng chốt): phần Tổng quan xem tự do ⇒ tới hướng dẫn chi tiết (phần II–IV) bấm là hiện ô điền email
-   ⇒ điền xong mở ngay trên máy này + cuộn xuống bước 1 ⇒ máy chủ gửi kèm email có đường link (…?mo=<mã>) để mở lại trên máy khác.
+   ⇒ điền xong mở ngay trên máy này + cuộn xuống bước 1 ⇒ máy chủ gửi email kèm tệp HTML toàn bộ hướng dẫn (19/12/2026, mở bằng Chrome / Edge)
+     và đường link (…?mo=<mã>) để mở lại trên máy khác.
    Hết lượt Gmail trong ngày ⇒ email vào hàng chờ, sang ngày tự gửi. Khách không phải chờ email.
    - LEAD.open(sau, kieu): mở hộp; kieu 'sub' = đăng ký nhận tin. LEAD.ok(): máy này đã mở. html.lead-ok khi đã mở.
    - [data-lead] mở hộp hướng dẫn, [data-lead="sub"] hộp nhận tin. GATE = nút chỉ chạy khi đã mở.
@@ -21,7 +22,7 @@
   const mark = () => { document.documentElement.classList.toggle('lead-ok', opened()); paintGate(); };
 
   const TX = {
-    guide: { h: 'Xem hướng dẫn cài đặt chi tiết', s: 'Điền email để mở 9 bước cài đặt ngay trên trang này. AFB gửi kèm đường link vào email để bạn mở lại trên máy khác.', b: 'Mở hướng dẫn', m: false },
+    guide: { h: 'Xem hướng dẫn cài đặt chi tiết', s: 'Điền email để mở 9 bước cài đặt ngay trên trang này. AFB gửi kèm tệp HTML toàn bộ hướng dẫn vào email để bạn xem lại trên máy khác.', b: 'Mở hướng dẫn', m: false },
     sub: { h: 'Nhận tin ứng dụng mới', s: 'Mỗi khi AFB mở thêm ứng dụng hoặc có bản cập nhật, bạn nhận một email ngắn kèm đường link xem intro.', b: 'Đăng ký nhận tin', m: true }
   };
   let box, after = null, kind = 'guide';
@@ -78,7 +79,10 @@
       /* mở ngay, cuộn xuống; email gửi ở nền */
       unlock(d.rid); if (!after) after = goStep; close();
       const r = API ? await call(d) : null; if (!r) jput(KQ, d);
-      toast(r && r.mail === 'sent' ? 'Đã mở hướng dẫn chi tiết. Email kèm đường link đã gửi tới ' + d.e + '.' : 'Đã mở hướng dẫn chi tiết. Email kèm đường link sẽ tới ' + d.e + ' trong vòng 24 giờ.');
+      /* gửi được ⇒ báo đã gửi tệp; hết lượt email / lỗi ⇒ báo ngắn, hệ thống gửi sau (người dùng chốt câu 19/12/2026) */
+      toast(r && r.mail === 'sent' ? 'Đã mở hướng dẫn chi tiết. Tệp HTML hướng dẫn đã gửi tới ' + d.e + ', anh/chị vui lòng mở bằng trình duyệt Chrome hoặc Edge để xem.'
+        : r && r.err ? 'Đã mở hướng dẫn chi tiết. ' + r.err
+        : 'Email đang lỗi nên chưa gửi được ngay. Hệ thống sẽ gửi tệp HTML hướng dẫn cho anh/chị, vui lòng mở bằng trình duyệt Chrome hoặc Edge để xem hướng dẫn này.', 9000);
       return;
     }
     const btn = $('button[type=submit]', f), lb = $('.lbt', f); btn.disabled = true; lb.textContent = 'Đang gửi…';
@@ -113,7 +117,7 @@
     if (ok) { unlock(k); toast('Đã mở hướng dẫn chi tiết trên máy này.'); setTimeout(goStep, 400); }
     else toast('Đường link chưa mở được. Bạn điền email ở phần hướng dẫn chi tiết để mở.');
   }
-  function toast(m) { let t = $('#toast'); if (!t) { t = document.createElement('div'); t.id = 'toast'; t.className = 'toast'; t.setAttribute('role', 'status'); document.body.appendChild(t); } t.textContent = m; t.classList.add('on'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('on'), 5200); }
+  function toast(m, ms) { let t = $('#toast'); if (!t) { t = document.createElement('div'); t.id = 'toast'; t.className = 'toast'; t.setAttribute('role', 'status'); document.body.appendChild(t); } t.textContent = m; t.classList.add('on'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('on'), ms || 5200); }
 
   /* thẻ mở khoá đặt trước phần II */
   function paintGate() {
@@ -121,7 +125,7 @@
     let g = $('#lgate'); if (opened()) { if (g) g.remove(); return; }
     if (!g) { g = document.createElement('div'); g.id = 'lgate'; g.className = 'lgate'; p2.before(g); }
     g.innerHTML = '<div class="lgi"><svg><use href="#i-lock-keyhole"/></svg></div>' +
-      '<h3>Hướng dẫn cài đặt chi tiết</h3><p>9 bước cài đặt kèm ảnh thật, hoạt ảnh và prompt soạn sẵn. Điền email để mở và xem ngay.</p>' +
+      '<h3>Hướng dẫn cài đặt chi tiết</h3><p>9 bước cài đặt kèm ảnh thật, hoạt ảnh và prompt soạn sẵn. Điền email để mở ngay và nhận tệp hướng dẫn đầy đủ qua email.</p>' +
       '<div class="lga"><button class="btn p" data-lead><svg class="ic"><use href="#i-arrow-right"/></svg>Xem hướng dẫn chi tiết</button></div>';
   }
 
