@@ -81,7 +81,7 @@ function doPost(e) {
   let row;
   try { row = upsert_(em, d, page); } finally { lock.releaseLock(); }
   const st = trySend_(row, kind === 'sub' ? 'xac-nhan' : 'huong-dan:' + page);
-  return out_({ ok: true, mail: st });
+  return out_({ ok: true, mail: st, f: FILE_SENT_ ? 1 : 0 });             // f = email vừa gửi có kèm tệp HTML
 }
 
 function doGet(e) {
@@ -133,6 +133,7 @@ function trySend_(row, type) {
   try { sendOne_(row.r, type); sh.getRange(row.i, C.ST + 1).setValue('Đã gửi'); sh.getRange(row.i, C.LAST + 1).setValue(new Date()); return 'sent'; }
   catch (x) { log_(row.r[C.E], type, 'Lỗi: ' + x.message); return 'queued'; }
 }
+let FILE_SENT_ = false;
 function sendOne_(r, type) {
   let m;
   if (type.indexOf('huong-dan:') === 0) m = mailGuide_(r, type.slice(10));
@@ -140,6 +141,7 @@ function sendOne_(r, type) {
   const o = { to: r[C.E], subject: m.subject, htmlBody: m.html, body: m.text, name: AFB.NAME };
   if (m.files && m.files.length) o.attachments = m.files;
   MailApp.sendEmail(o);
+  FILE_SENT_ = !!o.attachments;
   log_(r[C.E], type, m.files && m.files.length ? 'Đã gửi, kèm tệp HTML' : 'Đã gửi');
 }
 

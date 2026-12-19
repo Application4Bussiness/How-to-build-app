@@ -80,8 +80,12 @@
       unlock(d.rid); if (!after) after = goStep; close();
       const r = API ? await call(d) : null; if (!r) jput(KQ, d);
       /* gửi được ⇒ báo đã gửi tệp; hết lượt email / lỗi ⇒ báo ngắn, hệ thống gửi sau (người dùng chốt câu 19/12/2026) */
-      toast(r && r.mail === 'sent' ? 'Đã mở hướng dẫn chi tiết. Tệp HTML hướng dẫn đã gửi tới ' + d.e + ', anh/chị vui lòng mở bằng trình duyệt Chrome hoặc Edge để xem.'
+      /* r.f = máy chủ vừa gửi kèm tệp; máy chủ bản cũ (không có f) chỉ gửi đường link */
+      const old = r && r.mail && !('f' in r);
+      toast(r && r.mail === 'sent' && r.f ? 'Đã mở hướng dẫn chi tiết. Tệp HTML hướng dẫn đã gửi tới ' + d.e + ', anh/chị vui lòng mở bằng trình duyệt Chrome hoặc Edge để xem.'
+        : r && r.mail === 'sent' ? 'Đã mở hướng dẫn chi tiết. Email kèm đường link đã gửi tới ' + d.e + '.'
         : r && r.err ? 'Đã mở hướng dẫn chi tiết. ' + r.err
+        : old ? 'Đã mở hướng dẫn chi tiết. Email kèm đường link sẽ tới ' + d.e + ' trong vòng 24 giờ.'
         : 'Email đang lỗi nên chưa gửi được ngay. Hệ thống sẽ gửi tệp HTML hướng dẫn cho anh/chị, vui lòng mở bằng trình duyệt Chrome hoặc Edge để xem hướng dẫn này.', 9000);
       return;
     }
