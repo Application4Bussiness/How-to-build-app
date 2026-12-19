@@ -39,8 +39,10 @@ Cập nhật: 18/12/2026. Tài khoản / phiên sau đọc file này để làm 
 - Trang chủ `index.html`: hero 3D (`assets/js/scene3d.js`), 4 bài toán, 3 loại công cụ, 6 chuyên đề
   (01 Đấu thầu & thị trường đã mở; 02–06 "sắp có"), nền tảng (Claude Code · Apps Script · GitHub · Sheets), cách xây 5 bước,
   thẻ skill Idea to App 20.000 đ (hộp mua là BẢN MINH HOẠ, chưa thu tiền thật).
-- Phim intro (`assets/js/film.js` + `assets/audio/intro.mp3`, 52,8 giây): giọng ElevenLabs tiếng Việt (Son, đọc "AFB" = "A Ép Bê"),
-  cảnh đồng bộ theo mốc từng chữ, phụ đề karaoke (chỉ đoạn 7–8), bỏ qua / tắt tiếng / CC. Không nhắc kế toán, không kết bằng câu về thầu.
+- Phim intro (`assets/js/film.js` + `assets/audio/intro.mp3`, 62 giây, làm lại 19/12/2026): giọng ElevenLabs tiếng Việt Son (eleven_v4, CÙNG giọng bản cũ),
+  mạch: mọi quyết định dựa trên thông tin ⇒ quyết định nhanh, chính xác ⇒ 6 bài toán dữ liệu (thu thập, lưu trữ, tổng hợp, trích xuất, phân tích, trực quan hoá)
+  ⇒ quy trình nội bộ · khách hàng · thị trường và đối thủ ⇒ AFB "Xây bằng Claude Code, và đều đã được vận dụng trong thực tế." Cảnh dùng ảnh app thật (đã làm mờ / dữ liệu giả).
+  Không dùng chữ "kho", "thầu", "trí tuệ nhân tạo". Phụ đề karaoke, bỏ qua / tắt tiếng / CC.
 - Trang `tender/`: 12 bước trong 4 phần, mục lục dính, tiến độ lưu trên máy, thẻ prompt (sao chép · tải .md · xem đủ),
   tải trọn bộ prompt, luật + tải CLAUDE.md, ma trận cấu hình, khung xem cẩm nang (`tender/player.html?p=…`).
 
@@ -73,6 +75,16 @@ _src/test/                 máy chủ thử (có Range) + kịch bản Playwrigh
 ```
 
 ## 4. Dựng lại âm thanh intro
+Bản hiện tại (intro4):
+```
+cd _src/intro4
+python3 splice.py c.mp3 c_words.json        # a.mp3 (giọng chính) + c.mp3 (thay câu 8) ⇒ voice4.wav, words4.json
+python3 retime4.py                          # chèn khoảng lặng ⇒ timing4.json
+GAIN=.18 python3 score6.py voice4.wav ../../assets/audio/intro.mp3 1.2 timing4.json
+python3 gen_film.py && python3 scenes.py    # ghi CUTS / L và các cảnh vào assets/js/film.js
+```
+- Giọng: voice Son `q4pr8jxuSwaoNFLRwZqm`, model eleven_v4 (eleven_multilingual_v2 đọc sai chữ). Mốc chữ lấy bằng chép lời scribe_v1.
+Bản cũ (52,8 giây):
 ```
 cd _src/intro
 python3 retime.py voice2.mp3 words2.json script2.txt timing2.json      # tìm chỗ chèn khoảng lặng

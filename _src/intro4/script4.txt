@@ -1,0 +1,23 @@
+Mọi quyết định của doanh nghiệp... đều dựa trên thông tin.
+
+Bán cho ai. Bán sản phẩm nào. Giá bao nhiêu. Đối thủ đang làm gì.
+
+Vậy làm sao để quyết định nhanh hơn... và chính xác hơn?
+
+Câu trả lời nằm ở cách xử lý dữ liệu.
+
+Thu thập. Lưu trữ. Tổng hợp. Trích xuất. Phân tích. Trực quan hoá.
+
+Sáu bài toán dữ liệu... mà doanh nghiệp nào cũng phải giải.
+
+Từ quy trình nội bộ, thông tin khách hàng... đến thị trường và đối thủ cạnh tranh.
+
+A Ép Bê. Kho ứng dụng cho doanh nghiệp.
+
+Mỗi ứng dụng giải một phần bài toán ấy. Xây bằng Claude Code, và đều đã được vận dụng trong thực tế.
+
+Kèm hướng dẫn cài đặt từng bước... để bạn dựng cho chính doanh nghiệp mình.
+
+Thông tin được xử lý đúng. Quyết định nhanh... và chính xác.
+
+A Ép Bê. Ứng dụng thật, cho công việc thật.
