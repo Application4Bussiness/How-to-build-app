@@ -193,3 +193,7 @@ table.tb.cards td:first-child{font-weight:700;font-size:15px}
 .th .ver{margin-top:18px}
 @media (max-width:600px){.th .hl{grid-template-columns:1fr;gap:8px}.th .hl li{padding:12px 14px}}
 .th h1{font-size:clamp(30px,3.2vw,42px)}.th h1 em{display:block}
+.th .hl li.big{grid-column:1/-1;background:#EEF4FF;border-color:#CFDDF8}
+.th .hl li.big b{font-size:17px}
+.th .hl{gap:10px;margin-top:22px}.th .hl li{padding:12px 16px}
+@media (max-width:600px){.th .hl{grid-template-columns:1fr 1fr;gap:8px}.th .hl li{flex-direction:column;gap:6px;padding:12px}.th .hl li.big{flex-direction:row;gap:10px}.th .hl b{font-size:15px}.th .hl span{font-size:13px}}
