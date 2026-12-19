@@ -163,3 +163,23 @@ img{height:auto}
 .pfo .pfx{position:fixed;top:10px;right:10px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.92);color:#111;font-size:26px;line-height:1;cursor:pointer;z-index:2;box-shadow:0 2px 10px rgba(0,0,0,.3)}
 .pfo.rot .pfx{top:auto;bottom:10px}
 html.pfo-on,html.pfo-on body{overflow:hidden}
+
+/* 12/2026: phiên bản, mục Khi gặp lỗi, tiêu đề bảng không in hoa */
+table.tb th{text-transform:none;letter-spacing:0;font-size:13px}
+.th .ver{margin:10px 0 0;font-size:13.5px;color:var(--l-sub)}
+.ts{margin:22px 0 0;padding:26px 28px;border:1px solid var(--l-line);border-radius:18px;background:#fff}
+.ts h3{margin:0 0 8px;font-size:22px}
+.ts p{margin:0 0 6px;color:var(--l-sub)}
+.toc a.ref i{border-style:dashed}
+@media (max-width:600px){.ts{padding:22px 18px}table.tb{font-size:13.5px}}
+@media (max-width:600px){
+table.tb.cards,table.tb.cards tbody{display:block;overflow:visible}
+table.tb.cards tr:first-child{display:none}
+table.tb.cards tr{display:block;border:1px solid var(--l-line);border-radius:12px;padding:6px 14px;margin:0 0 10px;background:#fff}
+table.tb.cards td{display:block;border:0;padding:7px 0}
+table.tb.cards td+td{border-top:1px dashed var(--l-line)}
+table.tb.cards td[data-l]::before{content:attr(data-l);display:block;font-size:12px;font-weight:700;color:var(--l-sub);margin-bottom:2px}
+table.tb.cards td:first-child::before{display:none}
+table.tb.cards td:first-child{font-weight:700;font-size:15px}
+}
+.tender .brand small{text-transform:none;letter-spacing:0;font-size:12px}

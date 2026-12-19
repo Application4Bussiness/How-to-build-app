@@ -12,7 +12,7 @@ Cập nhật: 18/12/2026. Tài khoản / phiên sau đọc file này để làm 
 ## 0b. Đợt 18/12/2026 (chiều) — trang bán giải pháp, nền sáng (người dùng chọn phương án A)
 - Trang chủ `index.html` + `assets/css/store.css` + `assets/js/store.js`: mở bằng hoạt ảnh logo (vòng sáng, quả cầu, chữ AFB có ánh vàng lướt qua, khẩu hiệu từng chữ) rồi mới hiện nút nhỏ **Xem intro** và các nút; không tiếng. Lần sau trong cùng phiên hiện ngay (`sessionStorage afb_open`).
   Phim intro (film.js) CHỈ chạy khi bấm Xem intro (bấm là có tiếng). Đã bỏ: 3D hero, khối "lớp kiến trúc", "5 chặng", ghi chú người chia sẻ / người xây / ẩn danh, chữ "miễn phí" ở mọi nơi.
-- 4 nhóm giải pháp: Sales · Marketing · Back office · Thị trường & đối thủ. Giải pháp có trang riêng ở `giai-phap/<tên>/` (mẫu: `giai-phap/theo-doi-thau/`). Giải pháp không thu tiền thì KHÔNG ghi "miễn phí", chỉ ghi giá ở sản phẩm trả phí.
+- 5 nhóm giải pháp (xem dòng Trang chủ). Giải pháp có trang riêng ở `giai-phap/<tên>/` (mẫu: `giai-phap/theo-doi-thau/`). Giải pháp không thu tiền thì KHÔNG ghi "miễn phí", chỉ ghi giá ở sản phẩm trả phí.
 - `tender/` = Hướng dẫn cài đặt của giải pháp Theo dõi thầu, đã chuyển nền sáng (khối cuối `tender.css`).
 - Âm thanh intro: `_src/intro/cutwords.py` (bỏ chữ "miễn phí" khỏi giọng ⇒ voice3.flac, words3.json, script3.txt) ⇒ `retime.py … timing3.json` ⇒ `GAIN=.18 python3 score5.py voice3.flac ../../assets/audio/intro.mp3 1.2 timing3.json`
   (score5 = score4 bỏ riser + boom.mp3 — chính là tiếng "xoẹt"; thêm làm mềm âm gió x / s của giọng). Đổi timing ⇒ chép CUTS + mốc L sang film.js.
@@ -20,14 +20,14 @@ Cập nhật: 18/12/2026. Tài khoản / phiên sau đọc file này để làm 
 - Mục Skill Idea to App TẠM ẨN khỏi trang chủ (người dùng yêu cầu 18/12/2026, chỉ hiện ứng dụng). Mã hộp mua vẫn ở store.js (chạy khi có #dlg / #buy); khôi phục từ lịch sử git (commit trước "ẩn mục Skill").
 - Ảnh có width/height thì CSS phải có `height:auto` (thiếu ⇒ ảnh bị bóp dẹt khi thu nhỏ). Số liệu viết thành câu xuôi ("Bot tự quét lúc 6 giờ sáng"), không kiểu số to + nhãn nhỏ.
 - Khẩu hiệu (người dùng chốt 18/12/2026): "Ứng dụng thật, cho công việc thật." Câu cũ "Đúng thông tin. Đúng người. Đúng lúc." chỉ còn trong phim intro (giọng đọc) và mục "Gửi đúng người" của trang Theo dõi thầu.
-- Trang chủ: 7 nhóm (Thị trường & đối thủ · Bán hàng · Marketing · Khách hàng · Đào tạo · Vận hành & kho · Quản lý & báo cáo), 20 ứng dụng; ứng dụng chưa mở = thẻ khoá "Sắp mở" + ảnh giao diện thật ĐÃ LÀM MỜ SẴN trong tệp (`assets/img/apps/*.webp`, không để ảnh rõ trong kho công khai — ảnh gốc là ảnh dữ liệu giả của các kho app MMH nhưng có tên người, logo).
+- Trang chủ (19/12/2026, người dùng duyệt): 5 nhóm xếp từ nội bộ ra bên ngoài: Quy trình và vận hành (có lọc bộ phận Sales · Marketing · Back office, nhãn trên thẻ `data-d`) · Quản lý thông tin · Mạng xã hội · Nghiên cứu thị trường (Theo dõi thầu ở đây) · Giá bán và sản phẩm; 24 thẻ. Không dùng chữ "kho" (dùng "Quy trình xử lý đơn hàng"). Thẻ dựng bằng `_src/cats.py` nếu cần dựng lại. Màu giữ một điểm nhấn xanh AFB.
 - Trang Theo dõi thầu: khối "Hệ thống làm gì cho bạn" 5 phần (tải dữ liệu · làm sạch lưu trữ · phân tích Tender Result · đối thủ · gửi đúng người), mỗi phần 2–4 ảnh thật, bấm ảnh nhỏ để đổi.
 - Biểu tượng: `assets/js/icons.js` (Lucide + Simple Icons), dùng `<svg class="ic"><use href="#i-…"/></svg>`. Mạng xã hội ở chân trang: điền đường dẫn vào SOCIAL trong store.js.
 - Luồng email (18/12/2026): `assets/js/lead.js` + `assets/css/lead.css` (trang hướng dẫn, trang giải pháp, trang chủ). Hướng dẫn khoá phần II–IV + nút sao chép / tải prompt;
-  khách nhập email ⇒ máy chủ gửi email có link `…/tender/?mo=<mã>` ⇒ bấm link ⇒ máy chủ kiểm mã ⇒ trang mở (nhớ trên máy, `localStorage afb_open`). Không gửi PDF (xem trên web để có hoạt ảnh).
+  phần I = Tổng quan (tính năng chính, hiệu quả, cách vận hành, không đánh số bước), hướng dẫn chi tiết 9 bước (phần II–IV) khoá; bấm vào (thẻ khoá, mục lục, menu) ⇒ hộp điền email ⇒ điền xong MỞ NGAY + cuộn tới đúng mục (người dùng chốt 18/12/2026); máy chủ gửi kèm email có link `…/tender/?mo=<mã>` để mở lại trên máy khác. Nhớ trên máy: `localStorage afb_open`. Không gửi PDF (xem trên web để có hoạt ảnh).
   Hết lượt Gmail ⇒ email "Chờ gửi", lịch mỗi giờ tự gửi bù. Khối "Nhận tin khi có ứng dụng mới" (`data-lead="sub"`). Link `?intro=1` ở trang chủ mở thẳng phim intro.
   Máy chủ: `_backend/lead/Code.gs` (gắn Google Sheet của người dùng, cài theo `_backend/lead/HUONG-DAN.md`); bản tin cập nhật gửi từ tab "Bản tin" (chừa 30 lượt / ngày cho khách mới).
-  `API` trong lead.js còn TRỐNG ⇒ trang chưa khoá. Người dùng gửi URL web app ⇒ điền API, tăng `lead.js?v=`.
+  `API` trong lead.js còn TRỐNG ⇒ trang vẫn khoá và mở được, email khách chỉ giữ trên máy khách (`afb_lead_q`, tự gửi khi có máy chủ); khối Nhận tin ẩn. Người dùng gửi URL web app ⇒ điền API, tăng `lead.js?v=`.
   Thử máy chủ: harness Node giả lập Sheet (scratchpad). Thử trang: route lead.js thay API bằng địa chỉ giả.
 - Còn dở: video giới thiệu sản phẩm Theo dõi thầu (kịch bản đã duyệt hướng: thu thập ⇒ lưu trữ ⇒ phân tích ⇒ gửi đúng người, ảnh app thật); thu tiền thật VietQR; ảnh thật cho 3 giải pháp "Sắp ra mắt".
 
@@ -39,8 +39,10 @@ Cập nhật: 18/12/2026. Tài khoản / phiên sau đọc file này để làm 
 - Trang chủ `index.html`: hero 3D (`assets/js/scene3d.js`), 4 bài toán, 3 loại công cụ, 6 chuyên đề
   (01 Đấu thầu & thị trường đã mở; 02–06 "sắp có"), nền tảng (Claude Code · Apps Script · GitHub · Sheets), cách xây 5 bước,
   thẻ skill Idea to App 20.000 đ (hộp mua là BẢN MINH HOẠ, chưa thu tiền thật).
-- Phim intro (`assets/js/film.js` + `assets/audio/intro.mp3`, 52,8 giây): giọng ElevenLabs tiếng Việt (Son, đọc "AFB" = "A Ép Bê"),
-  cảnh đồng bộ theo mốc từng chữ, phụ đề karaoke (chỉ đoạn 7–8), bỏ qua / tắt tiếng / CC. Không nhắc kế toán, không kết bằng câu về thầu.
+- Phim intro (`assets/js/film.js` + `assets/audio/intro.mp3`, 52,7 giây, làm lại 19/12/2026, đọc nhanh 1,1 lần): giọng ElevenLabs tiếng Việt Son (eleven_v4, CÙNG giọng bản cũ),
+  mạch: mọi quyết định dựa trên thông tin ⇒ quyết định nhanh, chính xác ⇒ 6 bài toán dữ liệu (thu thập, lưu trữ, tổng hợp, trích xuất, phân tích, trực quan hoá)
+  ⇒ quy trình nội bộ · khách hàng · thị trường và đối thủ ⇒ AFB "Xây bằng Claude Code, và đều đã được vận dụng trong thực tế." Sáu bài toán = 6 hoạt ảnh CSS chạy (`ANI` trong film.js, `.an1`–`.an6` trong film.css; thu thập = trang muasamcong ⇒ dữ liệu đổ về bảng). Cảnh ba vùng / ứng dụng dùng ảnh app đã làm mờ, có lia + phóng chậm. Đoạn 8 không phụ đề (chữ đã hiện trên cảnh).
+  Không dùng chữ "kho", "thầu", "trí tuệ nhân tạo". Phụ đề karaoke, bỏ qua / tắt tiếng / CC.
 - Trang `tender/`: 12 bước trong 4 phần, mục lục dính, tiến độ lưu trên máy, thẻ prompt (sao chép · tải .md · xem đủ),
   tải trọn bộ prompt, luật + tải CLAUDE.md, ma trận cấu hình, khung xem cẩm nang (`tender/player.html?p=…`).
 
@@ -73,6 +75,17 @@ _src/test/                 máy chủ thử (có Range) + kịch bản Playwrigh
 ```
 
 ## 4. Dựng lại âm thanh intro
+Bản hiện tại (intro4):
+```
+cd _src/intro4
+python3 splice.py c.mp3 c_words.json        # a.mp3 (giọng chính) + c.mp3 (thay câu 8) ⇒ voice4.wav, words4.json
+python3 speed.py 1.1                        # đọc nhanh 1,1 lần ⇒ voice4f.wav, words4f.json (file .wav không lưu vào kho)
+python3 retime4.py voice4f.wav words4f.json script4.txt timing4.json   # chèn khoảng lặng
+GAIN=.18 python3 score6.py voice4f.wav ../../assets/audio/intro.mp3 1.2 timing4.json
+python3 gen_film.py                         # ghi CUTS / L vào assets/js/film.js (các cảnh: sửa thẳng film.js)
+```
+- Giọng: voice Son `q4pr8jxuSwaoNFLRwZqm`, model eleven_v4 (eleven_multilingual_v2 đọc sai chữ). Mốc chữ lấy bằng chép lời scribe_v1.
+Bản cũ (52,8 giây):
 ```
 cd _src/intro
 python3 retime.py voice2.mp3 words2.json script2.txt timing2.json      # tìm chỗ chèn khoảng lặng

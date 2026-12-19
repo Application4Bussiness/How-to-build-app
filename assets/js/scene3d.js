@@ -30,7 +30,7 @@
       { n: 'Apps Script', s: 'Máy chủ xử lý', v: ll(-34, -22) },
       { n: 'Google Sheets', s: 'Kho dữ liệu', v: ll(14, 96) }
     ];
-    const LINKS = [[0, 1], [1, 2], [2, 3], [3, 1], [0, 2]];
+    const LINKS = opt.links || [[0, 1], [1, 2], [2, 3], [3, 1], [0, 2]];
     const HT = opt.ht || HUBS.map((_, i) => .9 + i * .3);
     const pts = [];
     for (let i = 0; i < N; i++) {
