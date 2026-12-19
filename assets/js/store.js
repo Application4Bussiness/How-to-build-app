@@ -31,10 +31,22 @@
   }
 
   /* lọc giải pháp theo bộ phận */
+  /* nhóm Quy trình và vận hành có thêm hàng lọc theo bộ phận (Sales · Marketing · Back office) */
+  let gf = '*', df = '';
+  const apply = () => $$('#grid .card').forEach(k => {
+    const okG = gf === '*' || k.dataset.g === gf;
+    const okD = !df || gf !== 'qt' || (k.dataset.d || '').indexOf(df) >= 0;
+    k.hidden = !(okG && okD);
+  });
+  const sub = $('#subchips');
   $$('#chips .chip').forEach(c => c.onclick = () => {
     $$('#chips .chip').forEach(x => x.classList.toggle('on', x === c));
-    const f = c.dataset.f;
-    $$('#grid .card').forEach(k => k.hidden = !(f === '*' || k.dataset.g === f));
+    gf = c.dataset.f; if (sub) sub.hidden = gf !== 'qt';
+    apply();
+  });
+  $$('#subchips .sch').forEach(c => c.onclick = () => {
+    $$('#subchips .sch').forEach(x => x.classList.toggle('on', x === c));
+    df = c.dataset.d; apply();
   });
 
   /* các bước hệ thống (trang giải pháp): tự chuyển, bấm để chọn */

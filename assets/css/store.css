@@ -282,3 +282,13 @@ a.card:hover{box-shadow:var(--sh);transform:translateY(-2px)}
 .subs .sbt{flex:1}.subs h2{margin:0 0 4px;font-size:21px}.subs p{margin:0;color:var(--ink2);font-size:15.5px}
 @media(max-width:700px){.subs .w{flex-direction:column;align-items:flex-start;padding:22px 20px;margin:0 16px;max-width:none}.subs .btn{width:100%;justify-content:center}}
 .subs[hidden]{display:none}
+
+/* lọc theo bộ phận + nhãn bộ phận trên thẻ */
+.subchips{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:-10px 0 22px}
+.subchips[hidden]{display:none}
+.subchips>span{font-size:14px;color:var(--ink3);margin-right:2px}
+.sch{min-height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:#fff;font:500 14px BVP,sans-serif;color:var(--ink2);cursor:pointer}
+.sch.on{border-color:var(--acc);color:var(--acc);background:#EEF3FD}
+.card .dps{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.card .dps span{font-size:12.5px;font-weight:600;color:var(--acc);background:#EEF3FD;border-radius:999px;padding:2px 9px}
+@media(max-width:700px){.subchips{flex-wrap:nowrap;overflow-x:auto;margin-left:-18px;margin-right:-18px;padding:0 18px;scrollbar-width:none}.subchips>*{flex:none}}

@@ -19,7 +19,7 @@
 <meta name="theme-color" content="#FFFFFF">
 <link rel="preload" href="assets/fonts/QdVMSTAyLFyeg_IDWvOJmVES_HSMIG86Rb0bcw.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/fonts.css">
-<link rel="stylesheet" href="assets/css/store.css?v=11">
+<link rel="stylesheet" href="assets/css/store.css?v=12">
 <link rel="stylesheet" href="assets/css/lead.css?v=1">
 <link rel="stylesheet" href="assets/css/film.css?v=3">
 </head>
@@ -89,89 +89,106 @@
     <h2 class="h2">Giải pháp</h2>
     <p class="note">Ứng dụng đang mở có hướng dẫn cài đặt từng bước. Các ứng dụng khác lần lượt mở.</p>
     <div class="chips" id="chips">
-      <button class="chip on" data-f="*"><svg class="ic"><use href="#i-layout-grid"/></svg>Tất cả</button><button class="chip" data-f="mi"><svg class="ic"><use href="#i-radar"/></svg>Thị trường &amp; đối thủ</button><button class="chip" data-f="sales"><svg class="ic"><use href="#i-briefcase-business"/></svg>Bán hàng</button><button class="chip" data-f="mkt"><svg class="ic"><use href="#i-megaphone"/></svg>Marketing</button><button class="chip" data-f="kh"><svg class="ic"><use href="#i-user-round"/></svg>Khách hàng</button><button class="chip" data-f="dt"><svg class="ic"><use href="#i-book-open"/></svg>Đào tạo</button><button class="chip" data-f="vh"><svg class="ic"><use href="#i-package"/></svg>Vận hành &amp; kho</button><button class="chip" data-f="ql"><svg class="ic"><use href="#i-chart-column"/></svg>Quản lý &amp; báo cáo</button>
+      <button class="chip on" data-f="*"><svg class="ic"><use href="#i-layout-grid"/></svg>Tất cả</button><button class="chip" data-f="qt"><svg class="ic"><use href="#i-route"/></svg>Quy trình và vận hành</button><button class="chip" data-f="tt"><svg class="ic"><use href="#i-database"/></svg>Quản lý thông tin</button><button class="chip" data-f="mxh"><svg class="ic"><use href="#i-megaphone"/></svg>Mạng xã hội</button><button class="chip" data-f="nc"><svg class="ic"><use href="#i-radar"/></svg>Nghiên cứu thị trường</button><button class="chip" data-f="gia"><svg class="ic"><use href="#i-chart-column"/></svg>Giá bán và sản phẩm</button>
     </div>
+    <div class="subchips" id="subchips" hidden><span>Bộ phận</span><button class="sch on" data-d="">Tất cả</button><button class="sch" data-d="Sales">Sales</button><button class="sch" data-d="Marketing">Marketing</button><button class="sch" data-d="Back office">Back office</button></div>
     <div class="grid" id="grid">
-      <a class="card" data-g="mi" href="giai-phap/theo-doi-thau/">
+      <a class="card" data-g="nc" href="giai-phap/theo-doi-thau/">
         <div class="im"><img src="tender/media/b01.webp" alt="Ứng dụng phân tích kết quả trúng thầu" loading="lazy"><span class="opn">Đã mở</span></div>
-        <div class="bd"><span class="seg"><svg class="ic"><use href="#i-radar"/></svg>Thị trường &amp; đối thủ</span><h3>Theo dõi thầu</h3><p>Gói thầu mới, kết quả trúng thầu và nhà thầu đối thủ ở địa bàn của bạn, gửi về email mỗi sáng.</p>
+        <div class="bd"><span class="seg"><svg class="ic"><use href="#i-radar"/></svg>Nghiên cứu thị trường</span><h3>Theo dõi thầu</h3><p>Gói thầu mới, kết quả trúng thầu và nhà thầu đối thủ ở địa bàn của bạn, gửi về email mỗi sáng.</p>
           <div class="ft"><span class="go">Xem giải pháp<svg class="ic"><use href="#i-arrow-right"/></svg></span></div></div>
       </a>
-      <div class="card lk" data-g="mi">
-        <div class="im"><img src="assets/img/apps/khach-muc-tieu.webp" alt="" loading="lazy"><span class="lock"><svg class="ic"><use href="#i-lock-keyhole"/></svg>Sắp mở</span></div>
-        <div class="bd"><span class="seg"><svg class="ic"><use href="#i-radar"/></svg>Thị trường &amp; đối thủ</span><h3>Bản đồ khách hàng mục tiêu</h3><p>Mọi bệnh viện, phòng khám trong địa bàn trên một bản đồ, kèm hãng đang cung cấp và lần gặp gần nhất.</p></div>
-      </div>
-      <div class="card lk" data-g="mi">
-        <div class="im"><img src="assets/img/apps/nghe-ngong.webp" alt="" loading="lazy"><span class="lock"><svg class="ic"><use href="#i-lock-keyhole"/></svg>Sắp mở</span></div>
-        <div class="bd"><span class="seg"><svg class="ic"><use href="#i-radar"/></svg>Thị trường &amp; đối thủ</span><h3>Nghe ngóng mạng xã hội</h3><p>Bài đăng của khách hàng, đối thủ, hội nghề nghiệp theo chủ đề bạn quan tâm, gom về một chỗ.</p></div>
-      </div>
-      <div class="card lk" data-g="sales">
-        <div class="im"><img src="assets/img/apps/dia-ban.webp" alt="" loading="lazy"><span class="lock"><svg class="ic"><use href="#i-lock-keyhole"/></svg>Sắp mở</span></div>
-        <div class="bd"><span class="seg"><svg class="ic"><use href="#i-briefcase-business"/></svg>Bán hàng</span><h3>Quản lý đi địa bàn</h3><p>Kế hoạch gặp khách, ảnh tại điểm, kết quả từng lượt. Quản lý xem ngay trên điện thoại.</p></div>
-      </div>
-      <div class="card lk" data-g="sales">
-        <div class="im"><img src="assets/img/apps/ban-do-lam-viec.webp" alt="" loading="lazy"><span class="lock"><svg class="ic"><use href="#i-lock-keyhole"/></svg>Sắp mở</span></div>
-        <div class="bd"><span class="seg"><svg class="ic"><use href="#i-briefcase-business"/></svg>Bán hàng</span><h3>Bản đồ làm việc</h3><p>Lịch làm việc của cả nhóm trên bản đồ: ai đang ở đâu, gặp ai, tuần tới đi đâu.</p></div>
-      </div>
-      <div class="card lk" data-g="sales">
-        <div class="im"><img src="assets/img/apps/don-hang.webp" alt="" loading="lazy"><span class="lock"><svg class="ic"><use href="#i-lock-keyhole"/></svg>Sắp mở</span></div>
-        <div class="bd"><span class="seg"><svg class="ic"><use href="#i-briefcase-business"/></svg>Bán hàng</span><h3>Đơn hàng và duyệt đơn</h3><p>Nhân viên nhập đơn kèm chứng từ, quản lý duyệt trên điện thoại, doanh số tự cộng theo tháng.</p></div>
-      </div>
-      <div class="card lk" data-g="mkt">
-        <div class="im"><img src="assets/img/apps/fanpage.webp" alt="" loading="lazy"><span class="lock"><svg class="ic"><use href="#i-lock-keyhole"/></svg>Sắp mở</span></div>
-        <div class="bd"><span class="seg"><svg class="ic"><use href="#i-megaphone"/></svg>Marketing</span><h3>Hiệu quả fanpage và quảng cáo</h3><p>Lượt xem, tương tác, chi phí quảng cáo và bài hiệu quả nhất của từng trang, cập nhật mỗi giờ.</p></div>
-      </div>
-      <div class="card lk" data-g="mkt">
-        <div class="im"><img src="assets/img/apps/lich-bai-dang.webp" alt="" loading="lazy"><span class="lock"><svg class="ic"><use href="#i-lock-keyhole"/></svg>Sắp mở</span></div>
-        <div class="bd"><span class="seg"><svg class="ic"><use href="#i-megaphone"/></svg>Marketing</span><h3>Lịch bài đăng</h3><p>Mọi bài đã đăng theo ngày, đánh dấu bài thu hút nhất để lên kế hoạch nội dung.</p></div>
-      </div>
-      <div class="card lk" data-g="mkt">
-        <div class="im"><img src="assets/img/apps/su-kien.webp" alt="" loading="lazy"><span class="lock"><svg class="ic"><use href="#i-lock-keyhole"/></svg>Sắp mở</span></div>
-        <div class="bd"><span class="seg"><svg class="ic"><use href="#i-megaphone"/></svg>Marketing</span><h3>Quản lý sự kiện</h3><p>Việc chuẩn bị theo mốc thời gian, người phụ trách, nhắc khi trễ, số người đăng ký theo ngày.</p></div>
-      </div>
-      <div class="card lk" data-g="kh">
-        <div class="im"><img src="assets/img/apps/khao-sat.webp" alt="" loading="lazy"><span class="lock"><svg class="ic"><use href="#i-lock-keyhole"/></svg>Sắp mở</span></div>
-        <div class="bd"><span class="seg"><svg class="ic"><use href="#i-user-round"/></svg>Khách hàng</span><h3>Khảo sát bằng mã QR</h3><p>Khách quét mã, trả lời trên điện thoại, kết quả vào bảng tính và thống kê ngay.</p></div>
-      </div>
-      <div class="card lk" data-g="kh">
-        <div class="im"><img src="assets/img/apps/cham-soc.webp" alt="" loading="lazy"><span class="lock"><svg class="ic"><use href="#i-lock-keyhole"/></svg>Sắp mở</span></div>
-        <div class="bd"><span class="seg"><svg class="ic"><use href="#i-user-round"/></svg>Khách hàng</span><h3>Hồ sơ và chăm sóc khách hàng</h3><p>Tin nhắn của khách gộp thành hồ sơ, chấm mức quan tâm, ghi lại từng lần chăm sóc.</p></div>
-      </div>
-      <div class="card lk" data-g="kh">
-        <div class="im"><img src="assets/img/apps/khieu-nai.webp" alt="" loading="lazy"><span class="lock"><svg class="ic"><use href="#i-lock-keyhole"/></svg>Sắp mở</span></div>
-        <div class="bd"><span class="seg"><svg class="ic"><use href="#i-user-round"/></svg>Khách hàng</span><h3>Tiếp nhận khiếu nại</h3><p>Từ tiếp nhận, phân loại, điều tra đến phản hồi khách. Mỗi bước có người duyệt và hạn xử lý.</p></div>
-      </div>
-      <div class="card lk" data-g="dt">
-        <div class="im"><img src="assets/img/apps/hoc-truc-tuyen.webp" alt="" loading="lazy"><span class="lock"><svg class="ic"><use href="#i-lock-keyhole"/></svg>Sắp mở</span></div>
-        <div class="bd"><span class="seg"><svg class="ic"><use href="#i-book-open"/></svg>Đào tạo</span><h3>Học trực tuyến và chứng chỉ</h3><p>Khoá học bằng video và tài liệu, bài kiểm tra, cấp chứng chỉ khi học xong.</p></div>
-      </div>
-      <div class="card lk" data-g="dt">
-        <div class="im"><img src="assets/img/apps/podcast.webp" alt="" loading="lazy"><span class="lock"><svg class="ic"><use href="#i-lock-keyhole"/></svg>Sắp mở</span></div>
-        <div class="bd"><span class="seg"><svg class="ic"><use href="#i-book-open"/></svg>Đào tạo</span><h3>Podcast học tiếng Anh</h3><p>Mỗi ngày một số podcast ngắn về ngành, kèm từ vựng và bài kiểm tra nghe.</p></div>
-      </div>
-      <div class="card lk" data-g="dt">
-        <div class="im"><img src="assets/img/apps/tai-lieu.webp" alt="" loading="lazy"><span class="lock"><svg class="ic"><use href="#i-lock-keyhole"/></svg>Sắp mở</span></div>
-        <div class="bd"><span class="seg"><svg class="ic"><use href="#i-book-open"/></svg>Đào tạo</span><h3>Thư viện tài liệu sản phẩm</h3><p>Catalogue, hướng dẫn sử dụng, hình ảnh của từng sản phẩm ở một chỗ, tìm trong vài giây.</p></div>
-      </div>
-      <div class="card lk" data-g="vh">
-        <div class="im"><img src="assets/img/apps/tai-san.webp" alt="" loading="lazy"><span class="lock"><svg class="ic"><use href="#i-lock-keyhole"/></svg>Sắp mở</span></div>
-        <div class="bd"><span class="seg"><svg class="ic"><use href="#i-package"/></svg>Vận hành &amp; kho</span><h3>Đề xuất và phê duyệt</h3><p>Đề xuất mang tài sản, chi phí, công tác. Người duyệt nhận email, bấm duyệt ngay trên điện thoại.</p></div>
-      </div>
-      <div class="card lk" data-g="vh">
-        <div class="im"><div class="il"><svg class="ic"><use href="#i-package"/></svg></div><span class="lock"><svg class="ic"><use href="#i-lock-keyhole"/></svg>Sắp mở</span></div>
-        <div class="bd"><span class="seg"><svg class="ic"><use href="#i-package"/></svg>Vận hành &amp; kho</span><h3>Kho và xuất hàng</h3><p>Từ đơn đặt hàng đến đóng gói, giao hàng. Mỗi bước có người làm, giờ dự kiến và nhắc khi chậm.</p></div>
-      </div>
-      <div class="card lk" data-g="ql">
+      <div class="card lk" data-g="qt" data-d="Sales Marketing Back office">
         <div class="im"><img src="assets/img/apps/cong-viec.webp" alt="" loading="lazy"><span class="lock"><svg class="ic"><use href="#i-lock-keyhole"/></svg>Sắp mở</span></div>
-        <div class="bd"><span class="seg"><svg class="ic"><use href="#i-chart-column"/></svg>Quản lý &amp; báo cáo</span><h3>Công việc và tiến độ</h3><p>Việc của từng người theo tuần, biểu đồ tiến độ, cảnh báo việc trễ hạn mỗi sáng.</p></div>
+        <div class="bd"><span class="seg"><svg class="ic"><use href="#i-route"/></svg>Quy trình và vận hành</span><h3>Báo cáo nội bộ</h3><p>Việc của từng người theo tuần, tiến độ, báo cáo tuần và tháng, cảnh báo việc trễ hạn mỗi sáng.</p><span class="dps"><span>Mọi bộ phận</span></span></div>
       </div>
-      <div class="card lk" data-g="ql">
-        <div class="im"><img src="assets/img/apps/kpi.webp" alt="" loading="lazy"><span class="lock"><svg class="ic"><use href="#i-lock-keyhole"/></svg>Sắp mở</span></div>
-        <div class="bd"><span class="seg"><svg class="ic"><use href="#i-chart-column"/></svg>Quản lý &amp; báo cáo</span><h3>KPI và báo cáo tháng</h3><p>Chỉ số của từng người tự cập nhật từ các ứng dụng khác, báo cáo theo mẫu chỉ cần bấm gửi.</p></div>
+      <div class="card lk" data-g="qt" data-d="Sales">
+        <div class="im"><img src="assets/img/apps/dia-ban.webp" alt="" loading="lazy"><span class="lock"><svg class="ic"><use href="#i-lock-keyhole"/></svg>Sắp mở</span></div>
+        <div class="bd"><span class="seg"><svg class="ic"><use href="#i-route"/></svg>Quy trình và vận hành</span><h3>Quản lý khách hàng và đi địa bàn</h3><p>Kế hoạch gặp khách, ảnh tại điểm, kết quả từng lượt. Quản lý xem ngay trên điện thoại.</p><span class="dps"><span>Sales</span></span></div>
       </div>
-      <div class="card lk" data-g="ql">
+      <div class="card lk" data-g="qt" data-d="Sales">
+        <div class="im"><img src="assets/img/apps/ban-do-lam-viec.webp" alt="" loading="lazy"><span class="lock"><svg class="ic"><use href="#i-lock-keyhole"/></svg>Sắp mở</span></div>
+        <div class="bd"><span class="seg"><svg class="ic"><use href="#i-route"/></svg>Quy trình và vận hành</span><h3>Bản đồ làm việc</h3><p>Lịch làm việc của cả nhóm trên bản đồ: ai đang ở đâu, gặp ai, tuần tới đi đâu.</p><span class="dps"><span>Sales</span></span></div>
+      </div>
+      <div class="card lk" data-g="qt" data-d="Sales Back office">
+        <div class="im"><img src="assets/img/apps/don-hang.webp" alt="" loading="lazy"><span class="lock"><svg class="ic"><use href="#i-lock-keyhole"/></svg>Sắp mở</span></div>
+        <div class="bd"><span class="seg"><svg class="ic"><use href="#i-route"/></svg>Quy trình và vận hành</span><h3>Đơn hàng và duyệt đơn</h3><p>Nhân viên nhập đơn kèm chứng từ, quản lý duyệt trên điện thoại, doanh số tự cộng theo tháng.</p><span class="dps"><span>Sales</span><span>Back office</span></span></div>
+      </div>
+      <div class="card lk" data-g="qt" data-d="Back office">
+        <div class="im"><div class="il"><svg class="ic"><use href="#i-list-checks"/></svg></div><span class="lock"><svg class="ic"><use href="#i-lock-keyhole"/></svg>Sắp mở</span></div>
+        <div class="bd"><span class="seg"><svg class="ic"><use href="#i-route"/></svg>Quy trình và vận hành</span><h3>Quy trình xử lý đơn hàng</h3><p>Từ khi nhận đơn đến đóng gói, giao hàng. Mỗi bước có người làm, giờ dự kiến và nhắc khi chậm.</p><span class="dps"><span>Back office</span></span></div>
+      </div>
+      <div class="card lk" data-g="qt" data-d="Sales Marketing Back office">
+        <div class="im"><img src="assets/img/apps/hoc-truc-tuyen.webp" alt="" loading="lazy"><span class="lock"><svg class="ic"><use href="#i-lock-keyhole"/></svg>Sắp mở</span></div>
+        <div class="bd"><span class="seg"><svg class="ic"><use href="#i-route"/></svg>Quy trình và vận hành</span><h3>Đào tạo nội bộ</h3><p>Khoá học bằng video và tài liệu, bài kiểm tra, cấp chứng chỉ khi học xong.</p><span class="dps"><span>Mọi bộ phận</span></span></div>
+      </div>
+      <div class="card lk" data-g="qt" data-d="Sales Marketing Back office">
+        <div class="im"><img src="assets/img/apps/podcast.webp" alt="" loading="lazy"><span class="lock"><svg class="ic"><use href="#i-lock-keyhole"/></svg>Sắp mở</span></div>
+        <div class="bd"><span class="seg"><svg class="ic"><use href="#i-route"/></svg>Quy trình và vận hành</span><h3>Podcast học tiếng Anh</h3><p>Mỗi ngày một số podcast ngắn về ngành, kèm từ vựng và bài kiểm tra nghe.</p><span class="dps"><span>Mọi bộ phận</span></span></div>
+      </div>
+      <div class="card lk" data-g="qt" data-d="Back office">
+        <div class="im"><img src="assets/img/apps/tai-san.webp" alt="" loading="lazy"><span class="lock"><svg class="ic"><use href="#i-lock-keyhole"/></svg>Sắp mở</span></div>
+        <div class="bd"><span class="seg"><svg class="ic"><use href="#i-route"/></svg>Quy trình và vận hành</span><h3>Đề xuất và phê duyệt</h3><p>Đề xuất tài sản, chi phí, công tác. Người duyệt nhận email, bấm duyệt ngay trên điện thoại.</p><span class="dps"><span>Back office</span></span></div>
+      </div>
+      <div class="card lk" data-g="qt" data-d="Marketing Back office">
+        <div class="im"><img src="assets/img/apps/khieu-nai.webp" alt="" loading="lazy"><span class="lock"><svg class="ic"><use href="#i-lock-keyhole"/></svg>Sắp mở</span></div>
+        <div class="bd"><span class="seg"><svg class="ic"><use href="#i-route"/></svg>Quy trình và vận hành</span><h3>Tiếp nhận khiếu nại</h3><p>Từ tiếp nhận, phân loại, điều tra đến phản hồi khách. Mỗi bước có người duyệt và hạn xử lý.</p><span class="dps"><span>Marketing</span><span>Back office</span></span></div>
+      </div>
+      <div class="card lk" data-g="qt" data-d="Marketing">
+        <div class="im"><img src="assets/img/apps/su-kien.webp" alt="" loading="lazy"><span class="lock"><svg class="ic"><use href="#i-lock-keyhole"/></svg>Sắp mở</span></div>
+        <div class="bd"><span class="seg"><svg class="ic"><use href="#i-route"/></svg>Quy trình và vận hành</span><h3>Quản lý sự kiện</h3><p>Việc chuẩn bị theo mốc thời gian, người phụ trách, nhắc khi trễ, số người đăng ký theo ngày.</p><span class="dps"><span>Marketing</span></span></div>
+      </div>
+      <div class="card lk" data-g="qt" data-d="Sales Marketing Back office">
         <div class="im"><img src="assets/img/apps/lich-chung.webp" alt="" loading="lazy"><span class="lock"><svg class="ic"><use href="#i-lock-keyhole"/></svg>Sắp mở</span></div>
-        <div class="bd"><span class="seg"><svg class="ic"><use href="#i-chart-column"/></svg>Quản lý &amp; báo cáo</span><h3>Lịch làm việc chung</h3><p>Lịch công việc, sự kiện, công tác, đào tạo của cả công ty trên một lịch.</p></div>
+        <div class="bd"><span class="seg"><svg class="ic"><use href="#i-route"/></svg>Quy trình và vận hành</span><h3>Lịch làm việc chung</h3><p>Lịch công việc, sự kiện, công tác, đào tạo của cả công ty trên một lịch.</p><span class="dps"><span>Mọi bộ phận</span></span></div>
+      </div>
+      <div class="card lk" data-g="tt">
+        <div class="im"><div class="il"><svg class="ic"><use href="#i-chart-column"/></svg></div><span class="lock"><svg class="ic"><use href="#i-lock-keyhole"/></svg>Sắp mở</span></div>
+        <div class="bd"><span class="seg"><svg class="ic"><use href="#i-database"/></svg>Quản lý thông tin</span><h3>Theo dõi doanh số bán hàng</h3><p>Doanh số theo nhà phân phối, sản phẩm và tháng, so với kế hoạch và dự báo.</p></div>
+      </div>
+      <div class="card lk" data-g="tt">
+        <div class="im"><img src="assets/img/apps/tai-lieu.webp" alt="" loading="lazy"><span class="lock"><svg class="ic"><use href="#i-lock-keyhole"/></svg>Sắp mở</span></div>
+        <div class="bd"><span class="seg"><svg class="ic"><use href="#i-database"/></svg>Quản lý thông tin</span><h3>Quản lý thông tin sản phẩm</h3><p>Catalogue, hướng dẫn sử dụng, hình ảnh, thông số của từng sản phẩm ở một chỗ, tìm trong vài giây.</p></div>
+      </div>
+      <div class="card lk" data-g="tt">
+        <div class="im"><img src="assets/img/apps/kpi.webp" alt="" loading="lazy"><span class="lock"><svg class="ic"><use href="#i-lock-keyhole"/></svg>Sắp mở</span></div>
+        <div class="bd"><span class="seg"><svg class="ic"><use href="#i-database"/></svg>Quản lý thông tin</span><h3>KPI và báo cáo tháng</h3><p>Chỉ số của từng người tự cập nhật từ các ứng dụng khác, báo cáo theo mẫu chỉ cần bấm gửi.</p></div>
+      </div>
+      <div class="card lk" data-g="mxh">
+        <div class="im"><img src="assets/img/apps/fanpage.webp" alt="" loading="lazy"><span class="lock"><svg class="ic"><use href="#i-lock-keyhole"/></svg>Sắp mở</span></div>
+        <div class="bd"><span class="seg"><svg class="ic"><use href="#i-megaphone"/></svg>Mạng xã hội</span><h3>Hiệu quả fanpage và quảng cáo</h3><p>Lượt xem, tương tác, chi phí quảng cáo và bài hiệu quả nhất của từng trang, cập nhật mỗi giờ.</p></div>
+      </div>
+      <div class="card lk" data-g="mxh">
+        <div class="im"><img src="assets/img/apps/lich-bai-dang.webp" alt="" loading="lazy"><span class="lock"><svg class="ic"><use href="#i-lock-keyhole"/></svg>Sắp mở</span></div>
+        <div class="bd"><span class="seg"><svg class="ic"><use href="#i-megaphone"/></svg>Mạng xã hội</span><h3>Lịch bài đăng</h3><p>Mọi bài đã đăng theo ngày, đánh dấu bài thu hút nhất để lên kế hoạch nội dung.</p></div>
+      </div>
+      <div class="card lk" data-g="mxh">
+        <div class="im"><img src="assets/img/apps/cham-soc.webp" alt="" loading="lazy"><span class="lock"><svg class="ic"><use href="#i-lock-keyhole"/></svg>Sắp mở</span></div>
+        <div class="bd"><span class="seg"><svg class="ic"><use href="#i-megaphone"/></svg>Mạng xã hội</span><h3>Hồ sơ và chăm sóc khách hàng</h3><p>Tin nhắn của khách gộp thành hồ sơ, chấm mức quan tâm, ghi lại từng lần chăm sóc.</p></div>
+      </div>
+      <div class="card lk" data-g="nc">
+        <div class="im"><img src="assets/img/apps/khach-muc-tieu.webp" alt="" loading="lazy"><span class="lock"><svg class="ic"><use href="#i-lock-keyhole"/></svg>Sắp mở</span></div>
+        <div class="bd"><span class="seg"><svg class="ic"><use href="#i-radar"/></svg>Nghiên cứu thị trường</span><h3>Thông tin khách hàng trên bản đồ</h3><p>Mọi bệnh viện, phòng khám trong địa bàn, kèm tin mới, dịch vụ và nhân sự đọc từ website của họ.</p></div>
+      </div>
+      <div class="card lk" data-g="nc">
+        <div class="im"><div class="il"><svg class="ic"><use href="#i-swords"/></svg></div><span class="lock"><svg class="ic"><use href="#i-lock-keyhole"/></svg>Sắp mở</span></div>
+        <div class="bd"><span class="seg"><svg class="ic"><use href="#i-radar"/></svg>Nghiên cứu thị trường</span><h3>Nghiên cứu đối thủ cạnh tranh</h3><p>Hãng, nhà phân phối, sản phẩm và thị phần của đối thủ, cập nhật từ dữ liệu công khai.</p></div>
+      </div>
+      <div class="card lk" data-g="nc">
+        <div class="im"><img src="assets/img/apps/nghe-ngong.webp" alt="" loading="lazy"><span class="lock"><svg class="ic"><use href="#i-lock-keyhole"/></svg>Sắp mở</span></div>
+        <div class="bd"><span class="seg"><svg class="ic"><use href="#i-radar"/></svg>Nghiên cứu thị trường</span><h3>Nghe ngóng mạng xã hội</h3><p>Bài đăng của khách hàng, đối thủ, hội nghề nghiệp theo chủ đề bạn quan tâm, gom về một chỗ.</p></div>
+      </div>
+      <div class="card lk" data-g="nc">
+        <div class="im"><img src="assets/img/apps/khao-sat.webp" alt="" loading="lazy"><span class="lock"><svg class="ic"><use href="#i-lock-keyhole"/></svg>Sắp mở</span></div>
+        <div class="bd"><span class="seg"><svg class="ic"><use href="#i-radar"/></svg>Nghiên cứu thị trường</span><h3>Khảo sát bằng mã QR</h3><p>Khách quét mã, trả lời trên điện thoại, kết quả vào bảng tính và thống kê ngay.</p></div>
+      </div>
+      <div class="card lk" data-g="gia">
+        <div class="im"><div class="il"><svg class="ic"><use href="#i-globe"/></svg></div><span class="lock"><svg class="ic"><use href="#i-lock-keyhole"/></svg>Sắp mở</span></div>
+        <div class="bd"><span class="seg"><svg class="ic"><use href="#i-chart-column"/></svg>Giá bán và sản phẩm</span><h3>Giá bán trên thị trường</h3><p>Giá bán lẻ trên các trang thương mại điện tử, theo hãng và nhóm sản phẩm, cập nhật định kỳ.</p></div>
+      </div>
+      <div class="card lk" data-g="gia">
+        <div class="im"><div class="il"><svg class="ic"><use href="#i-sliders-horizontal"/></svg></div><span class="lock"><svg class="ic"><use href="#i-lock-keyhole"/></svg>Sắp mở</span></div>
+        <div class="bd"><span class="seg"><svg class="ic"><use href="#i-chart-column"/></svg>Giá bán và sản phẩm</span><h3>So sánh thông số sản phẩm</h3><p>Thông số, xuất xứ, chứng nhận của từng hãng đặt cạnh nhau theo cùng bộ tiêu chí.</p></div>
       </div>
     </div>
   </div>
@@ -186,7 +203,7 @@
 
 <script src="assets/js/scene3d.js" defer></script>
 <script src="assets/js/film.js?v=3" defer></script>
-<script src="assets/js/store.js?v=6" defer></script>
+<script src="assets/js/store.js?v=7" defer></script>
 <script src="assets/js/lead.js?v=3" defer></script>
 </body>
 </html>
