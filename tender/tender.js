@@ -8,6 +8,17 @@
   const esc = s => s.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[c]);
   const copy = async t => { try { await navigator.clipboard.writeText(t); return true; } catch (e) { const x = document.createElement('textarea'); x.value = t; document.body.appendChild(x); x.select(); const ok = document.execCommand('copy'); x.remove(); return ok; } };
 
+  /* kênh mạng xã hội ở chân trang: giữ giống SOCIAL trong assets/js/store.js. Chưa có kênh nào ⇒ khối vẫn ẩn. */
+  const SOCIAL = { yt: '', fb: '', tt: '' };
+  $$('.soc').forEach(box => {
+    let n = 0;
+    box.querySelectorAll('[data-soc]').forEach(a => {
+      const u = SOCIAL[a.dataset.soc];
+      if (u) { a.href = u; a.target = '_blank'; a.rel = 'noopener'; n++; } else a.hidden = true;
+    });
+    box.hidden = !n;
+  });
+
   /* thẻ prompt */
   $$('.prs').forEach(box => {
     box.innerHTML = box.dataset.pr.split(',').map(id => P[id] ? '<div class="pr" data-id="' + id + '"><div class="ph2"><b>' + esc(P[id].t) + '<small>' + P[id].prompt.length.toLocaleString('vi-VN') + ' ký tự</small></b><div class="ac"><button class="cp">Sao chép</button><button class="dm">Tải .md</button><button class="ex">Xem đủ</button></div></div><pre>' + esc(P[id].prompt) + '</pre></div>' : '').join('');
@@ -97,8 +108,55 @@
   }
   $$('.mk').forEach(b => b.onclick = () => { done[b.dataset.s] = !done[b.dataset.s]; try { localStorage.setItem(KEY, JSON.stringify(done)); } catch (e) { } paint(); if (done[b.dataset.s]) toast('Đã lưu tiến độ trên máy này.'); });
   paint();
-  const sio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) $$('#toc a').forEach(a => a.classList.toggle('on', a.dataset.s === e.target.id)); }), { rootMargin: '-40% 0px -55% 0px' });
+  const tbS = $('#tocbS');
+  const sio = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    $$('#toc a').forEach(a => a.classList.toggle('on', a.dataset.s === e.target.id));
+    const no = e.target.querySelector('.no'); if (tbS) tbS.textContent = no && /^Bước/.test(no.textContent) ? no.textContent : '';
+  }), { rootMargin: '-40% 0px -55% 0px' });
   steps.forEach(s => sio.observe(s));
+
+  /* nhảy tới một mục cho đúng chỗ: khung hoạt ảnh phía trên tải dần và cao lên (120 ⇒ ~600 px) làm mục cần tới bị đẩy xuống,
+     nên sau khi cuộn, trong 4 giây hễ trang đổi chiều cao thì canh lại; người xem tự cuộn / chạm thì thôi. lead.js dùng chung (AFB_PIN). */
+  let unpin = null;
+  function pinTo(el) {
+    if (unpin) unpin();
+    const t0 = Date.now(), EV = ['wheel', 'touchstart', 'keydown'];
+    /* gần (≤ 2,5 màn hình) thì cuộn mượt, xa thì nhảy thẳng cho nhanh */
+    const far = Math.abs(el.getBoundingClientRect().top) > innerHeight * 2.5;
+    const go = () => el.scrollIntoView({ behavior: !far && Date.now() - t0 < 1200 ? 'smooth' : 'instant', block: 'start' });
+    const stop = () => { if (unpin) unpin(); };
+    const ro = new ResizeObserver(() => { if (Date.now() - t0 > 4000) stop(); else go(); });
+    const tm = setTimeout(stop, 4000);
+    unpin = () => { ro.disconnect(); clearTimeout(tm); EV.forEach(k => removeEventListener(k, stop)); unpin = null; };
+    EV.forEach(k => addEventListener(k, stop, { passive: true }));
+    go(); ro.observe(document.body);
+  }
+  window.AFB_PIN = pinTo;
+  document.addEventListener('click', e => {
+    const a = e.target.closest && e.target.closest('a[href^="#"]'); if (!a || e.defaultPrevented) return;
+    const id = a.getAttribute('href').slice(1), el = id && document.getElementById(id); if (!el) return;
+    e.preventDefault(); history.replaceState(null, '', '#' + id); pinTo(el);
+  });
+
+  /* mục lục trên điện thoại (≤ 1000 px): nút "Mục lục" hiện khi đã cuộn qua đầu trang, bấm mở bảng trượt */
+  const tb = $('#tocb'), ts = $('#tocs'), H = document.documentElement;
+  if (tb && ts) {
+    const bg = document.createElement('div'); bg.className = 'tocbg'; document.body.appendChild(bg);
+    const tocOpen = on => {
+      H.classList.toggle('toc-on', on); tb.setAttribute('aria-expanded', on ? 'true' : 'false');
+      if (on) { const a = $('#toc a.on'); ts.scrollTop = a ? a.offsetTop - ts.clientHeight / 2 : 0; $('.tocx').focus(); }
+    };
+    tb.onclick = () => tocOpen(true);
+    bg.onclick = () => tocOpen(false);
+    $('.tocx').onclick = () => { tocOpen(false); tb.focus(); };
+    /* bấm một mục: đóng bảng trước (gắn ở window để chạy trước hộp điền email của lead.js) */
+    addEventListener('click', e => { if (H.classList.contains('toc-on') && e.target.closest && e.target.closest('#toc a')) tocOpen(false); }, true);
+    addEventListener('keydown', e => { if (e.key === 'Escape' && H.classList.contains('toc-on')) tocOpen(false); });
+    const hero = $('.th');
+    if (hero) new IntersectionObserver(es => H.classList.toggle('tocb-on', !es[0].isIntersecting)).observe(hero);
+    else H.classList.add('tocb-on');
+  }
 
   /* ảnh đầu trang thẳng dần khi cuộn */
   const scr = $('#scr');

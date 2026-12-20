@@ -1,6 +1,6 @@
 # AFB — sổ bàn giao (việc đang làm dở)
 
-Cập nhật: 18/12/2026. Tài khoản / phiên sau đọc file này để làm tiếp.
+Cập nhật: 20/12/2026. Tài khoản / phiên sau đọc file này để làm tiếp.
 
 ## 0. Trạng thái
 - Đã đẩy lên `main` và GitHub Pages đã chạy (18/12/2026): **https://application4bussiness.github.io/How-to-build-app/**
@@ -22,7 +22,7 @@ Cập nhật: 18/12/2026. Tài khoản / phiên sau đọc file này để làm 
 - Khẩu hiệu (người dùng chốt 18/12/2026): "Ứng dụng thật, cho công việc thật." Câu cũ "Đúng thông tin. Đúng người. Đúng lúc." chỉ còn trong phim intro (giọng đọc) và mục "Gửi đúng người" của trang Theo dõi thầu.
 - Trang chủ (19/12/2026, người dùng duyệt): 5 nhóm xếp từ nội bộ ra bên ngoài: Quy trình và vận hành (có lọc bộ phận Sales · Marketing · Back office, nhãn trên thẻ `data-d`) · Quản lý thông tin · Mạng xã hội · Nghiên cứu thị trường (Theo dõi thầu ở đây) · Giá bán và sản phẩm; 24 thẻ. Không dùng chữ "kho" (dùng "Quy trình xử lý đơn hàng"). Thẻ dựng bằng `_src/cats.py` nếu cần dựng lại. Màu giữ một điểm nhấn xanh AFB.
 - Trang Theo dõi thầu: khối "Hệ thống làm gì cho bạn" 5 phần (tải dữ liệu · làm sạch lưu trữ · phân tích Tender Result · đối thủ · gửi đúng người), mỗi phần 2–4 ảnh thật, bấm ảnh nhỏ để đổi.
-- Biểu tượng: `assets/js/icons.js` (Lucide + Simple Icons), dùng `<svg class="ic"><use href="#i-…"/></svg>`. Mạng xã hội ở chân trang: điền đường dẫn vào SOCIAL trong store.js.
+- Biểu tượng: `assets/js/icons.js` (Lucide + Simple Icons), dùng `<svg class="ic"><use href="#i-…"/></svg>`. Mạng xã hội ở chân trang: điền đường dẫn vào SOCIAL trong store.js VÀ tender/tender.js (khối `.soc` có `hidden` sẵn, chỉ hiện khi có ít nhất 1 link).
 - Luồng email (18/12/2026): `assets/js/lead.js` + `assets/css/lead.css` (trang hướng dẫn, trang giải pháp, trang chủ). Hướng dẫn khoá phần II–IV + nút sao chép / tải prompt;
   phần I = Tổng quan (tính năng chính, hiệu quả, cách vận hành, không đánh số bước), hướng dẫn chi tiết 9 bước (phần II–IV) khoá; bấm vào (thẻ khoá, mục lục, menu) ⇒ hộp điền email ⇒ điền xong MỞ NGAY + cuộn tới đúng mục (người dùng chốt 18/12/2026); máy chủ gửi kèm email có link `…/tender/?mo=<mã>` để mở lại trên máy khác. Nhớ trên máy: `localStorage afb_open`. Không gửi PDF.
   **Email kèm tệp HTML toàn bộ hướng dẫn (19/12/2026, người dùng yêu cầu)**: `tender/afb-huong-dan-theo-doi-thau.html` (~4 MB, tự chứa: CSS, font, ảnh, prompt, trình phát dạng iframe srcdoc; mở sẵn hết, không ô email) do `node _src/offline/build.cjs` dựng — sửa `tender/` ⇒ chạy lại. Máy chủ `guideFile_()` lấy tệp từ trang (UrlFetchApp, cần cấp quyền 1 lần, xem `_backend/lead/HUONG-DAN.md`), lỗi thì gửi email thường. Email + thông báo trên trang dặn mở bằng Chrome hoặc Edge. Hết lượt / lỗi email ⇒ trang báo: "Email đang lỗi nên chưa gửi được ngay. Hệ thống sẽ gửi tệp HTML hướng dẫn cho anh/chị, vui lòng mở bằng trình duyệt Chrome hoặc Edge để xem hướng dẫn này."
@@ -31,6 +31,24 @@ Cập nhật: 18/12/2026. Tài khoản / phiên sau đọc file này để làm 
   `API` trong lead.js còn TRỐNG ⇒ trang vẫn khoá và mở được, email khách chỉ giữ trên máy khách (`afb_lead_q`, tự gửi khi có máy chủ); khối Nhận tin ẩn. Người dùng gửi URL web app ⇒ điền API, tăng `lead.js?v=`.
   Thử máy chủ: harness Node giả lập Sheet (scratchpad). Thử trang: route lead.js thay API bằng địa chỉ giả.
 - Còn dở: video giới thiệu sản phẩm Theo dõi thầu (kịch bản đã duyệt hướng: thu thập ⇒ lưu trữ ⇒ phân tích ⇒ gửi đúng người, ảnh app thật); thu tiền thật VietQR; ảnh thật cho 3 giải pháp "Sắp ra mắt".
+
+## 0c. Đợt 20/12/2026: rà toàn bộ trang + sửa mục 1–3 (người dùng duyệt)
+- Đã sửa:
+  1. Máy chủ `_backend/lead/Code.gs`: giới hạn tổng `LIMIT` (20 email / giờ, 60 / ngày, 300 khách mới / ngày); vượt ⇒ "Chờ duyệt", người vận hành duyệt ở menu AFB.
+     Nhận tin phải bấm link xác nhận (`?a=xn&k=<mã huỷ>`, cột Nhận tin "Chờ xác nhận" ⇒ "Có"). `safe_()` chặn công thức (= + - @) khi ghi Sheet.
+     Trả thêm `c` (cần xác nhận), `s:'da-co'` (đã nhận tin); lead.js hiện đúng câu. **NGƯỜI CHỦ SHEET PHẢI dán lại Code.gs + Phiên bản mới** (HUONG-DAN.md mục 20/12/2026), chưa làm thì máy chủ cũ vẫn chạy.
+     Thử máy chủ: harness Node giả lập Sheet (22 bài: giới hạn, xác nhận, công thức, ô bẫy) — để ở scratchpad, không lưu kho.
+  2. `tender/` ≤ 1000 px: nút "Mục lục" dính góc dưới (hiện sau đầu trang) mở bảng trượt (`#tocs`, `#tocb`, html.toc-on).
+     Nhảy tới mục dùng `AFB_PIN` (tender.js, lead.js gọi chung): khung hoạt ảnh tải xong cao lên 120 ⇒ ~600 px làm lệch, nên 4 giây đầu tự canh lại; xa > 2,5 màn hình thì nhảy thẳng (`behavior:'instant'`, vì base.css có scroll-behavior:smooth).
+  3. Trang chủ có `h1` (khẩu hiệu `.slog`); ẩn biểu tượng mạng xã hội chưa có link; đồng bộ `?v=` (store.css 13, store.js 8, lead.js 8, tender.css 11, tender.js 7).
+- Còn lại từ bản rà (chưa làm, chờ người dùng chọn):
+  4. Phim intro màn hình dọc: nhãn chồng nhau, cắt mép phải; hoạt ảnh trong khung hướng dẫn cắt chữ mép phải (390 px) và "Tiết kiệm bao nhiêu" lệch ~12 px ở máy tính.
+  5. Trang chủ: 23/24 thẻ "Sắp mở" ⇒ làm nổi Theo dõi thầu, gom "Sắp mở" gọn; khối Nhận tin lệch lề so với lưới; khối CTA tối trang giải pháp tiêu đề xuống 3 dòng.
+  6. Truy cập: chữ xám #7A8391 tương phản 3,8:1 (cần 4,5:1); 16 nút ảnh nhỏ trang giải pháp không có tên; ô `#npk` không nhãn; mục lục đang đọc nền xám đậm trông như bị khoá.
+  7. Trang chính sách dữ liệu (NĐ 13/2023), robots.txt, sitemap.xml, 404.html; dòng "phiên bản 1.2 · 18/12/2026" ở trang hướng dẫn.
+  8. CI GitHub Actions chạy Playwright + kiểm HTML + axe.
+  9. Ẩn danh: lịch sử commit lộ tên + Gmail cá nhân; `_src/`, `_backend/` phục vụ công khai trên Pages; ảnh "Bảng tổng hàng hóa trúng thầu" có tên bệnh viện, hãng thật (dữ liệu công khai, cần người dùng xác nhận).
+  Khoá hướng dẫn chỉ là khoá giao diện (nội dung vẫn trong trang, tệp HTML tải về có link cố định) — chấp nhận được nếu chỉ để thu email.
 
 ## 1. Đã xong
 - Thương hiệu **AFB** (dòng mô tả "Application for Business"), định vị "Kho ứng dụng miễn phí cho doanh nghiệp":

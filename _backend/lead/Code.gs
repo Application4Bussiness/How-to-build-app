@@ -6,6 +6,10 @@
       kèm tệp HTML toàn bộ hướng dẫn (lấy từ trang AFB, tệp dựng bằng _src/offline/build.cjs; lấy lỗi thì gửi không kèm tệp).
    2. Khách bấm link ⇒ trang web hỏi máy chủ (GET a=mo) ⇒ đúng mã thì trang mở toàn bộ hướng dẫn.
    3. Hết lượt Gmail trong ngày ⇒ email ghi "Chờ gửi" ⇒ lịch chạy mỗi giờ tự gửi khi có lượt mới.
+   3b. Chặn lạm dụng (20/12/2026): mỗi email tối đa 4 lần / giờ; tổng email gửi cho khách mới tối đa LIMIT.HOUR / giờ và
+      LIMIT.DAY / ngày, vượt ⇒ ghi "Chờ duyệt" (không tự gửi, người vận hành duyệt ở menu AFB); quá LIMIT.ROWS dòng mới / ngày ⇒ từ chối.
+      Đăng ký nhận tin phải bấm link xác nhận trong email ("Chờ xác nhận" ⇒ "Có"). Họ tên, công ty ghi vào Sheet dưới dạng chữ
+      (giá trị bắt đầu bằng = + - @ được thêm dấu ' để Sheet không chạy công thức).
    4. Bản tin cập nhật: viết 1 dòng ở tab "Bản tin" ⇒ menu AFB ▸ Gửi bản tin ⇒ gửi người đồng ý nhận tin,
       mỗi ngày chỉ dùng phần lượt còn dư (luôn chừa lượt cho khách mới), còn lại tự gửi những ngày sau.
    Không dùng chữ "miễn phí" trong email. Không ghi tên thật của người vận hành. */
@@ -21,6 +25,8 @@ const AFB = {
   },
   KEEP_NEW: 30,   // lượt luôn chừa cho khách mới khi gửi bản tin
   KEEP_OWNER: 2,  // lượt chừa cho email báo người vận hành
+  /* giới hạn tổng cho email gửi từ trang web (chống người lạ dùng hết lượt Gmail); Gmail thường 100 lượt / ngày, Workspace 1.500 */
+  LIMIT: { HOUR: 20, DAY: 60, ROWS: 300 },
   TABS: {
     K: ['Thời gian đăng ký', 'Email', 'Họ tên', 'Công ty', 'Ứng dụng', 'Nhận tin', 'Trạng thái email', 'Mã mở', 'Đã mở lúc', 'Gửi lần cuối', 'Số lần đăng ký', 'Mã huỷ', 'Trang nguồn', 'Huỷ nhận tin lúc'],
     B: ['Mã', 'Tiêu đề', 'Nội dung', 'Link intro', 'Link ứng dụng', 'Ảnh (link)', 'Trạng thái', 'Đã gửi', 'Ghi chú'],
@@ -40,6 +46,7 @@ function onOpen() {
     .addItem('Gửi thử email hướng dẫn (kèm tệp HTML) cho tôi', 'afbTestGuide')
     .addSeparator()
     .addItem('Gửi bù email đang chờ ngay', 'afbTick')
+    .addItem('Duyệt và gửi email "Chờ duyệt" (vượt giới hạn)', 'afbApprove')
     .addItem('Xem lượt email còn lại hôm nay', 'afbQuota')
     .addToUi();
 }
@@ -55,33 +62,81 @@ function afbSetup() {
   });
   const b = ss.getSheetByName(AFB.NAMES.B);
   b.getRange('G2:G').setDataValidation(SpreadsheetApp.newDataValidation().requireValueInList(['Nháp', 'Sẵn sàng gửi', 'Đang gửi', 'Đã gửi'], true).build());
-  const k = ss.getSheetByName(AFB.NAMES.K); k.getRange('F2:F').setDataValidation(SpreadsheetApp.newDataValidation().requireValueInList(['Có', 'Không'], true).build());
+  const k = ss.getSheetByName(AFB.NAMES.K); k.getRange('F2:F').setDataValidation(SpreadsheetApp.newDataValidation().requireValueInList(['Có', 'Chờ xác nhận', 'Không'], true).build());
   const d = ss.getSheetByName('Sheet1') || ss.getSheetByName('Trang tính1'); if (d && d.getLastRow() === 0 && ss.getSheets().length > 1) ss.deleteSheet(d);
   // lịch chạy mỗi giờ: gửi bù + gửi bản tin + báo người vận hành
   ScriptApp.getProjectTriggers().filter(t => t.getHandlerFunction() === 'afbTick').forEach(t => ScriptApp.deleteTrigger(t));
   ScriptApp.newTrigger('afbTick').timeBased().everyHours(1).create();
-  const r = ui.prompt('Dán địa chỉ web app', 'Sau khi Triển khai ▸ Ứng dụng web, dán địa chỉ kết thúc bằng /exec vào đây (dùng cho link huỷ nhận tin).', ui.ButtonSet.OK_CANCEL);
+  const r = ui.prompt('Dán địa chỉ web app', 'Sau khi Triển khai ▸ Ứng dụng web, dán địa chỉ kết thúc bằng /exec vào đây (dùng cho link xác nhận và huỷ nhận tin).', ui.ButtonSet.OK_CANCEL);
   if (r.getSelectedButton() === ui.Button.OK && /\/exec$/.test(r.getResponseText().trim())) PropertiesService.getScriptProperties().setProperty('WEBAPP', r.getResponseText().trim());
   ui.alert('Đã cài đặt xong. Lượt email còn lại hôm nay: ' + MailApp.getRemainingDailyQuota());
 }
-function afbQuota() { SpreadsheetApp.getUi().alert('Lượt email còn lại hôm nay: ' + MailApp.getRemainingDailyQuota() + '\nEmail khách đang chờ gửi: ' + pending_().length); }
+function afbQuota() { SpreadsheetApp.getUi().alert('Lượt email còn lại hôm nay: ' + MailApp.getRemainingDailyQuota() + '\nEmail khách đang chờ gửi: ' + pending_().length + '\nEmail chờ duyệt (vượt giới hạn): ' + review_().length); }
+/* email bị giữ lại vì vượt giới hạn: người vận hành xem tab Khách, thấy thật thì duyệt ⇒ chuyển sang "Chờ gửi" và gửi ngay */
+function afbApprove() {
+  const ui = SpreadsheetApp.getUi(), list = review_();
+  if (!list.length) { ui.alert('Không có email nào chờ duyệt.'); return; }
+  if (ui.alert('Có ' + list.length + ' email đang chờ duyệt (vượt giới hạn gửi). Kiểm tra cột Email ở tab Khách trước.\nGửi tất cả?', ui.ButtonSet.YES_NO) !== ui.Button.YES) return;
+  const sh = sheet_('K');
+  list.forEach(x => sh.getRange(x.i, C.ST + 1).setValue(String(x.r[C.ST]).replace(/^Chờ duyệt/, 'Chờ gửi')));
+  afbTick();
+  ui.alert('Đã chuyển ' + list.length + ' email sang gửi. Còn chờ gửi (hết lượt hôm nay): ' + pending_().length + '.');
+}
 
 /* ---------------- web app ---------------- */
 function doPost(e) {
   let d = {}; try { d = JSON.parse(e.postData.contents); } catch (x) { return out_({ err: 'Dữ liệu chưa đúng.' }); }
   if (d.w) return out_({ ok: true, mail: 'sent' });                       // ô bẫy: máy tự điền ⇒ bỏ qua
   const em = String(d.e || '').trim().toLowerCase();
-  if (!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(em) || em.length > 120) return out_({ err: 'Email chưa đúng, bạn kiểm tra lại giúp.' });
+  if (!EMAIL_RE.test(em) || em.length > 120) return out_({ err: 'Email chưa đúng, bạn kiểm tra lại giúp.' });
   const cache = CacheService.getScriptCache(), ck = 'r' + Utilities.base64EncodeWebSafe(em).slice(0, 200);
   const n = +(cache.get(ck) || 0); if (n >= 4) return out_({ err: 'Bạn đã gửi nhiều lần. Vui lòng kiểm tra hộp thư hoặc thử lại sau 1 giờ.' });
   cache.put(ck, String(n + 1), 3600);
   const page = AFB.PAGES[d.p] ? d.p : '';
   const kind = d.k === 'sub' || !page ? 'sub' : 'guide';
+  if (kind === 'sub' && !+d.m) return out_({ err: 'Bạn đánh dấu ô nhận email để đăng ký nhận tin.' });
   const lock = LockService.getScriptLock(); lock.waitLock(20000);
-  let row;
-  try { row = upsert_(em, d, page); } finally { lock.releaseLock(); }
-  const st = trySend_(row, kind === 'sub' ? 'xac-nhan' : 'huong-dan:' + page);
-  return out_({ ok: true, mail: st, f: FILE_SENT_ ? 1 : 0 });             // f = email vừa gửi có kèm tệp HTML
+  let row, ok, before;
+  try {
+    const f = findBy_(C.E, em); before = f ? String(f.r[C.SUB]) : '';
+    if (!f && !budget_('rows')) return out_({ err: 'Hệ thống đang nhận quá nhiều đăng ký. Anh/chị vui lòng thử lại sau.' });
+    row = upsert_(em, d, page, f);
+    ok = kind === 'sub' && before === 'Có' ? true : budget_('mail');
+  } finally { lock.releaseLock(); }
+  /* đăng ký nhận tin cho email đã xác nhận từ trước: không gửi lại */
+  if (kind === 'sub' && before === 'Có') return out_({ ok: true, mail: 'sent', s: 'da-co', f: 0 });
+  const type = kind === 'sub' ? 'xac-nhan' : 'huong-dan:' + page;
+  const st = ok ? trySend_(row, type) : hold_(row, type);
+  /* f = email vừa gửi có kèm tệp HTML; c = cần bấm link xác nhận trong email để bắt đầu nhận tin */
+  return out_({ ok: true, mail: st, f: FILE_SENT_ ? 1 : 0, c: row.r[C.SUB] === 'Chờ xác nhận' ? 1 : 0 });
+}
+const EMAIL_RE = /^[a-z0-9][a-z0-9._%+-]*@[a-z0-9-]+(\.[a-z0-9-]+)*\.[a-z]{2,}$/i;
+
+/* giới hạn tổng theo giờ / ngày (gọi trong lock). k = 'mail' (email gửi cho khách) hoặc 'rows' (dòng khách mới) */
+function budget_(k) {
+  const pr = PropertiesService.getScriptProperties(), now = new Date();
+  const day = Utilities.formatDate(now, 'Asia/Ho_Chi_Minh', 'yyyy-MM-dd'), hour = Utilities.formatDate(now, 'Asia/Ho_Chi_Minh', 'HH');
+  let o = {}; try { o = JSON.parse(pr.getProperty('LIM') || '{}'); } catch (x) { o = {}; }
+  if (o.d !== day) o = { d: day, h: hour, mh: 0, md: 0, rows: 0 };
+  if (o.h !== hour) { o.h = hour; o.mh = 0; }
+  let ok;
+  if (k === 'rows') { ok = o.rows < AFB.LIMIT.ROWS; if (ok) o.rows++; }
+  else { ok = o.mh < AFB.LIMIT.HOUR && o.md < AFB.LIMIT.DAY; if (ok) { o.mh++; o.md++; } }
+  if (!ok && !o['w' + k]) o['w' + k] = String(now);                       // lần đầu chạm giới hạn trong ngày
+  pr.setProperty('LIM', JSON.stringify(o));
+  return ok;
+}
+/* vượt giới hạn: giữ lại, không tự gửi; người vận hành duyệt bằng menu AFB ▸ Duyệt và gửi */
+function hold_(row, type) {
+  sheet_('K').getRange(row.i, C.ST + 1).setValue('Chờ duyệt · ' + type);
+  log_(row.r[C.E], type, 'Giữ lại: vượt giới hạn gửi');
+  return 'queued';
+}
+/* chữ ghi vào Sheet: bỏ ký tự điều khiển; bắt đầu bằng = + - @ ⇒ thêm ' để Sheet hiểu là chữ, không chạy công thức */
+function safe_(v, n) {
+  let t = String(v == null ? '' : v).replace(/[\u0000-\u001F\u007F]/g, ' ').trim();
+  if (n) t = t.slice(0, n);
+  return /^[=+\-@]/.test(t) ? "'" + t : t;
 }
 
 function doGet(e) {
@@ -91,15 +146,23 @@ function doGet(e) {
     const sh = sheet_('K'); if (!sh.getRange(r.i, C.OPEN + 1).getValue()) sh.getRange(r.i, C.OPEN + 1).setValue(new Date());
     return out_({ ok: true });
   }
+  if (p.a === 'xn') {                                                      // bấm link xác nhận nhận tin trong email
+    const r = findBy_(C.UNS, p.k), sh = sheet_('K');
+    if (r && r.r[C.SUB] !== 'Có') { sh.getRange(r.i, C.SUB + 1).setValue('Có'); sh.getRange(r.i, C.UNSAT + 1).setValue(''); log_(r.r[C.E], 'xac-nhan', 'Đã xác nhận nhận tin'); }
+    return page_(r ? 'Đã xác nhận nhận tin' : 'Đường link không đúng', r ? 'Từ nay mỗi khi AFB mở thêm ứng dụng hoặc có bản cập nhật, anh/chị sẽ nhận một email ngắn. Mỗi email đều có link huỷ nhận tin.' : 'Anh/chị có thể đăng ký lại trên trang AFB.', r ? AFB.INTRO : AFB.SITE, r ? 'Xem intro AFB' : 'Về trang AFB');
+  }
   if (p.a === 'huy') {
     const r = findBy_(C.UNS, p.k), sh = sheet_('K');
     if (r) { sh.getRange(r.i, C.SUB + 1).setValue('Không'); sh.getRange(r.i, C.UNSAT + 1).setValue(new Date()); }
-    return HtmlService.createHtmlOutput('<div style="font-family:Arial,sans-serif;max-width:480px;margin:60px auto;padding:0 20px;color:#1B2430"><h2 style="color:#14213D">' + (r ? 'Đã huỷ nhận tin' : 'Đường link không đúng') + '</h2><p style="line-height:1.6">' + (r ? 'AFB sẽ không gửi bản tin cập nhật tới email này nữa. Cảm ơn anh/chị đã quan tâm.' : 'Anh/chị có thể trả lời email bất kỳ của AFB để huỷ nhận tin.') + '</p><p><a href="' + AFB.SITE + '" style="color:#1F5BD8">Về trang AFB</a></p></div>').setTitle('AFB');
+    return page_(r ? 'Đã huỷ nhận tin' : 'Đường link không đúng', r ? 'AFB sẽ không gửi bản tin cập nhật tới email này nữa. Cảm ơn anh/chị đã quan tâm.' : 'Anh/chị có thể trả lời email bất kỳ của AFB để huỷ nhận tin.', AFB.SITE, 'Về trang AFB');
   }
   return out_({ ok: true, app: 'AFB lead', quota: MailApp.getRemainingDailyQuota() });
 }
 
 /* ---------------- dữ liệu khách ---------------- */
+function page_(h, t, href, txt) {
+  return HtmlService.createHtmlOutput('<meta name="viewport" content="width=device-width,initial-scale=1"><div style="font-family:Arial,sans-serif;max-width:480px;margin:60px auto;padding:0 20px;color:#1B2430"><h2 style="color:#14213D">' + esc_(h) + '</h2><p style="line-height:1.6">' + esc_(t) + '</p><p><a href="' + href + '" style="color:#1F5BD8">' + esc_(txt) + '</a></p></div>').setTitle('AFB');
+}
 function sheet_(k) { return SpreadsheetApp.getActive().getSheetByName(AFB.NAMES[k]); }
 function rows_() { const sh = sheet_('K'), n = sh.getLastRow(); return n < 2 ? [] : sh.getRange(2, 1, n - 1, AFB.TABS.K.length).getValues(); }
 function findBy_(col, val) {
@@ -108,18 +171,22 @@ function findBy_(col, val) {
   return null;
 }
 function token_() { return Utilities.getUuid().replace(/-/g, '').slice(0, 24); }
-function upsert_(em, d, page) {
-  const sh = sheet_('K'), f = findBy_(C.E, em), now = new Date();
+/* f = dòng đã có của email này (findBy_), không có thì thêm dòng mới.
+   Đồng ý nhận tin ⇒ "Chờ xác nhận" cho tới khi chủ email bấm link trong email (đã "Có" thì giữ nguyên). */
+function upsert_(em, d, page, f) {
+  const sh = sheet_('K'), now = new Date();
   if (f) {
     const r = f.r; const apps = String(r[C.APP] || '').split(', ').filter(String);
     if (page && apps.indexOf(page) < 0) apps.push(page);
-    if (d.n) r[C.N] = String(d.n).slice(0, 80); if (d.c) r[C.CO] = String(d.c).slice(0, 120);
-    r[C.APP] = apps.join(', '); if (+d.m) { r[C.SUB] = 'Có'; r[C.UNSAT] = ''; }
+    if (d.n) r[C.N] = safe_(d.n, 80); if (d.c) r[C.CO] = safe_(d.c, 120);
+    r[C.APP] = apps.join(', '); if (+d.m && r[C.SUB] !== 'Có') r[C.SUB] = 'Chờ xác nhận';
     r[C.CNT] = (+r[C.CNT] || 1) + 1; if (!r[C.TOK]) r[C.TOK] = token_(); if (!r[C.UNS]) r[C.UNS] = token_();
-    sh.getRange(f.i, 1, 1, r.length).setValues([r]);
+    /* ghi lại cả dòng: chữ đọc từ Sheet đã mất dấu ' ⇒ làm sạch lại mọi ô chữ */
+    const w = r.map(v => typeof v === 'string' ? safe_(v) : v);
+    sh.getRange(f.i, 1, 1, w.length).setValues([w]);
     return { i: f.i, r: r };
   }
-  const r = [now, em, String(d.n || '').slice(0, 80), String(d.c || '').slice(0, 120), page, +d.m ? 'Có' : 'Không', 'Chờ gửi', token_(), '', '', 1, token_(), String(d.u || '').slice(0, 200), ''];
+  const r = [now, em, safe_(d.n, 80), safe_(d.c, 120), page, +d.m ? 'Chờ xác nhận' : 'Không', 'Chờ gửi', token_(), '', '', 1, token_(), safe_(d.u, 200), ''];
   sh.appendRow(r);
   return { i: sh.getLastRow(), r: r };
 }
@@ -170,6 +237,7 @@ function afbTestGuide() {
   ui.alert(m.files.length ? 'Đã gửi thử tới ' + me + ', kèm tệp ' + m.files[0].getName() + ' (' + (m.files[0].getBytes().length / 1048576).toFixed(1) + ' MB).'
     : 'Đã gửi thử tới ' + me + ' nhưng KHÔNG lấy được tệp hướng dẫn từ trang AFB. Kiểm tra tệp ' + AFB.PAGES['theo-doi-thau'].file + ' đã có trên trang chưa.');
 }
+function review_() { return rows_().map((r, k) => ({ i: k + 2, r: r })).filter(x => /^Chờ duyệt/.test(String(x.r[C.ST]))); }
 function pending_() { return rows_().map((r, k) => ({ i: k + 2, r: r })).filter(x => /^Chờ gửi/.test(String(x.r[C.ST]))); }
 
 /* chạy mỗi giờ: ① gửi bù email khách đang chờ ② gửi bản tin bằng lượt dư ③ báo người vận hành 1 lần / ngày */
@@ -243,19 +311,30 @@ function ownerDaily_() {
   const pr = PropertiesService.getScriptProperties(), day = Utilities.formatDate(new Date(), 'Asia/Ho_Chi_Minh', 'yyyy-MM-dd');
   const h = +Utilities.formatDate(new Date(), 'Asia/Ho_Chi_Minh', 'H');
   if (h < 8 || pr.getProperty('OWNER_DAY') === day) return;
-  const wait = pending_().length, q = MailApp.getRemainingDailyQuota();
-  if (!wait && q > 20) return;
+  const wait = pending_().length, hold = review_().length, q = MailApp.getRemainingDailyQuota();
+  if (!wait && !hold && q > 20) return;
   if (q < 1) return;
   pr.setProperty('OWNER_DAY', day);
   const me = Session.getEffectiveUser().getEmail();
-  MailApp.sendEmail({ to: me, subject: 'AFB · ' + wait + ' email khách đang chờ gửi', name: AFB.NAME,
-    htmlBody: shell_('<p style="margin:0 0 12px">Tình hình gửi email hôm nay:</p><p style="margin:0 0 6px">▪ Email khách đang chờ gửi: <b>' + wait + '</b></p><p style="margin:0 0 14px">▪ Lượt email còn lại: <b>' + q + '</b></p><p style="margin:0">Hệ thống tự gửi bù mỗi giờ khi có lượt mới. Không cần làm gì thêm.</p>', '') });
+  MailApp.sendEmail({ to: me, subject: 'AFB · ' + wait + ' email khách đang chờ gửi' + (hold ? ', ' + hold + ' email chờ duyệt' : ''), name: AFB.NAME,
+    htmlBody: shell_('<p style="margin:0 0 12px">Tình hình gửi email hôm nay:</p><p style="margin:0 0 6px">▪ Email khách đang chờ gửi: <b>' + wait + '</b></p>' +
+      (hold ? '<p style="margin:0 0 6px">▪ Email chờ duyệt (vượt giới hạn ' + AFB.LIMIT.HOUR + ' / giờ, ' + AFB.LIMIT.DAY + ' / ngày): <b>' + hold + '</b></p>' : '') +
+      '<p style="margin:0 0 14px">▪ Lượt email còn lại: <b>' + q + '</b></p><p style="margin:0">Hệ thống tự gửi bù mỗi giờ khi có lượt mới.' +
+      (hold ? ' Email chờ duyệt không tự gửi: anh/chị xem tab Khách, thấy đúng là khách thật thì bấm menu AFB ▸ Duyệt và gửi. Nhiều email lạ cùng lúc thường là có người phá, không cần duyệt.' : ' Không cần làm gì thêm.') + '</p>', '') });
 }
 
 /* ---------------- mẫu email ---------------- */
 function esc_(s) { return String(s || '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]); }
 function dear_(r) { return 'Kính gửi anh/chị' + (r[C.N] ? ' ' + esc_(r[C.N]) : '') + ','; }
-function unsubUrl_(k) { const w = PropertiesService.getScriptProperties().getProperty('WEBAPP'); return w ? w + '?a=huy&k=' + k : ''; }
+/* địa chỉ web app: lấy từ cài đặt; chưa dán thì lấy từ bản đang chạy (khi gọi từ trang web) */
+function webapp_() { let w = PropertiesService.getScriptProperties().getProperty('WEBAPP'); if (!w) try { w = ScriptApp.getService().getUrl(); } catch (x) { w = ''; } return w || ''; }
+function unsubUrl_(k) { const w = webapp_(); return w ? w + '?a=huy&k=' + k : ''; }
+function confirmUrl_(k) { const w = webapp_(); return w ? w + '?a=xn&k=' + k : ''; }
+/* khối xác nhận nhận tin (trong email hướng dẫn khi khách đánh dấu ô nhận tin) */
+function confirmBlock_(r) {
+  const u = r[C.SUB] === 'Chờ xác nhận' ? confirmUrl_(r[C.UNS]) : ''; if (!u) return '';
+  return '<p style="margin:0 0 12px">Anh/chị đã chọn nhận tin khi AFB có ứng dụng mới. Bấm nút dưới đây để xác nhận; không bấm thì AFB sẽ không gửi bản tin.</p>' + btn_(u, 'Xác nhận nhận tin', false) + '<div style="height:8px"></div>';
+}
 function btn_(href, txt, solid) {
   return '<table role="presentation" cellpadding="0" cellspacing="0" style="display:inline-table;margin:0 8px 10px 0"><tr><td style="background:' + (solid ? '#1F5BD8' : '#ffffff') + ';border:1px solid #1F5BD8;border-radius:10px">' +
     '<a href="' + href + '" style="display:inline-block;padding:12px 20px;color:' + (solid ? '#ffffff' : '#1F5BD8') + ';text-decoration:none;font-weight:bold;font-size:15px">' + txt + '</a></td></tr></table>';
@@ -281,11 +360,17 @@ function mailGuide_(r, page) {
     (f ? '<p style="margin:0 0 14px">' + att + '</p>' : '') +
     '<p style="margin:0 0 18px">' + (f ? 'Anh/chị cũng có thể bấm nút dưới đây để mở hướng dẫn cài đặt <b>' + esc_(pg.ten) + '</b> trên trang AFB. ' : 'Anh/chị bấm nút dưới đây để mở toàn bộ hướng dẫn cài đặt <b>' + esc_(pg.ten) + '</b>, gồm các bước có hoạt ảnh, ảnh thật và prompt soạn sẵn. ') +
     'Đường link dùng được trên mọi máy, anh/chị nên giữ email này để mở lại khi cần.</p>' +
-    btn_(link, 'Mở hướng dẫn cài đặt', true) + '<div style="height:12px"></div>' + SIGN, r[C.SUB] === 'Có' ? unsubUrl_(r[C.UNS]) : '');
+    btn_(link, 'Mở hướng dẫn cài đặt', true) + '<div style="height:12px"></div>' + confirmBlock_(r) + SIGN, r[C.SUB] === 'Có' ? unsubUrl_(r[C.UNS]) : '');
   return { subject: 'AFB · Hướng dẫn cài đặt ' + pg.ten, html, files: f ? [f] : [],
     text: (f ? att + '\n\n' : '') + 'Mở hướng dẫn cài đặt ' + pg.ten + ': ' + link };
 }
 function mailSub_(r) {
+  const cu = r[C.SUB] === 'Chờ xác nhận' ? confirmUrl_(r[C.UNS]) : '';
+  if (cu) {
+    const h = shell_('<p style="margin:0 0 14px">' + dear_(r) + '</p><p style="margin:0 0 14px">Email này vừa được dùng để đăng ký nhận tin trên trang AFB. Anh/chị bấm nút dưới đây để xác nhận.</p>' +
+      btn_(cu, 'Xác nhận nhận tin', true) + '<div style="height:12px"></div><p style="margin:0 0 14px;color:#6B7684;font-size:13.5px">Nếu không phải anh/chị đăng ký, chỉ cần bỏ qua email này. AFB sẽ không gửi thêm gì.</p>' + SIGN, '');
+    return { subject: 'AFB · Xác nhận đăng ký nhận tin', html: h, text: 'Xác nhận đăng ký nhận tin AFB: ' + cu + '\n\nNếu không phải anh/chị đăng ký, chỉ cần bỏ qua email này.' };
+  }
   const html = shell_('<p style="margin:0 0 14px">' + dear_(r) + '</p><p style="margin:0 0 14px">Cảm ơn anh/chị đã đăng ký nhận tin từ AFB.</p>' + ABOUT +
     '<p style="margin:0 0 18px">Mỗi khi AFB mở thêm ứng dụng hoặc có bản cập nhật, anh/chị sẽ nhận một email ngắn kèm đường link xem intro.</p>' +
     btn_(AFB.INTRO, 'Xem intro AFB', true) + '<div style="height:12px"></div>' + SIGN, unsubUrl_(r[C.UNS]));
