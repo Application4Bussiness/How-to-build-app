@@ -41,6 +41,9 @@ Cập nhật: 20/12/2026. Tài khoản / phiên sau đọc file này để làm 
   2. `tender/` ≤ 1000 px: nút "Mục lục" dính góc dưới (hiện sau đầu trang) mở bảng trượt (`#tocs`, `#tocb`, html.toc-on).
      Nhảy tới mục dùng `AFB_PIN` (tender.js, lead.js gọi chung): khung hoạt ảnh tải xong cao lên 120 ⇒ ~600 px làm lệch, nên 4 giây đầu tự canh lại; xa > 2,5 màn hình thì nhảy thẳng (`behavior:'instant'`, vì base.css có scroll-behavior:smooth).
   3. Trang chủ có `h1` (khẩu hiệu `.slog`); ẩn biểu tượng mạng xã hội chưa có link; đồng bộ `?v=` (store.css 13, store.js 8, lead.js 8, tender.css 11, tender.js 7).
+- **Máy chủ tự triển khai (21/12/2026)**: kho riêng tư `ManiMedicalHanoi/afb-backend` (GitHub Actions + Apps Script API, backend `lead`).
+  Gộp vào `main` của kho đó ⇒ tự triển khai, URL `/exec` giữ nguyên. Đang chờ người chủ Sheet thêm secret `CLASPRC_JSON` + gửi Script ID;
+  sau đó kéo mã đang chạy về rồi đưa bản 20/12/2026 lên (xem `TODO.md` của kho đó). Khi xong: gỡ `_backend/` khỏi kho công khai này.
 - Còn lại từ bản rà (chưa làm, chờ người dùng chọn):
   4. Phim intro màn hình dọc: nhãn chồng nhau, cắt mép phải; hoạt ảnh trong khung hướng dẫn cắt chữ mép phải (390 px) và "Tiết kiệm bao nhiêu" lệch ~12 px ở máy tính.
   5. Trang chủ: 23/24 thẻ "Sắp mở" ⇒ làm nổi Theo dõi thầu, gom "Sắp mở" gọn; khối Nhận tin lệch lề so với lưới; khối CTA tối trang giải pháp tiêu đề xuống 3 dòng.
