@@ -66,7 +66,9 @@
     if (!box) return; box.classList.remove('on'); document.documentElement.classList.remove('lm-on');
     const cb = after; after = null; if (cb) setTimeout(cb, 80);
   }
-  const goStep = () => { const t = $('#p2'); if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
+  /* cuộn tới mục: trang hướng dẫn có AFB_PIN (tender.js) canh lại khi khung hoạt ảnh phía trên tải xong và cao lên */
+  const goTo = el => window.AFB_PIN ? window.AFB_PIN(el) : el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  const goStep = () => { const t = $('#p2'); if (t) goTo(t); };
 
   async function submit(f) {
     const d = { e: f.e.value.trim().toLowerCase(), n: f.n.value.trim().slice(0, 80), c: f.c.value.trim().slice(0, 120), m: f.m.checked ? 1 : 0, k: kind, p: PAGE, u: location.href.split(/[?#]/)[0].slice(0, 200), w: f.w.value, rid: Date.now().toString(36) + Math.random().toString(36).slice(2, 6) };
@@ -82,8 +84,9 @@
       /* gửi được ⇒ báo đã gửi tệp; hết lượt email / lỗi ⇒ báo ngắn, hệ thống gửi sau (người dùng chốt câu 19/12/2026) */
       /* r.f = máy chủ vừa gửi kèm tệp; máy chủ bản cũ (không có f) chỉ gửi đường link */
       const old = r && r.mail && !('f' in r);
-      toast(r && r.mail === 'sent' && r.f ? 'Đã mở hướng dẫn chi tiết. Tệp HTML hướng dẫn đã gửi tới ' + d.e + ', anh/chị vui lòng mở bằng trình duyệt Chrome hoặc Edge để xem.'
-        : r && r.mail === 'sent' ? 'Đã mở hướng dẫn chi tiết. Email kèm đường link đã gửi tới ' + d.e + '.'
+      const xn = r && r.c ? ' Muốn nhận tin ứng dụng mới, anh/chị bấm Xác nhận nhận tin trong email.' : '';
+      toast(r && r.mail === 'sent' && r.f ? 'Đã mở hướng dẫn chi tiết. Tệp HTML hướng dẫn đã gửi tới ' + d.e + ', anh/chị vui lòng mở bằng trình duyệt Chrome hoặc Edge để xem.' + xn
+        : r && r.mail === 'sent' ? 'Đã mở hướng dẫn chi tiết. Email kèm đường link đã gửi tới ' + d.e + '.' + xn
         : r && r.err ? 'Đã mở hướng dẫn chi tiết. ' + r.err
         : old ? 'Đã mở hướng dẫn chi tiết. Email kèm đường link sẽ tới ' + d.e + ' trong vòng 24 giờ.'
         : 'Email đang lỗi nên chưa gửi được ngay. Hệ thống sẽ gửi tệp HTML hướng dẫn cho anh/chị, vui lòng mở bằng trình duyệt Chrome hoặc Edge để xem hướng dẫn này.', 9000);
@@ -95,8 +98,13 @@
     if (r && r.err) { err.textContent = r.err; err.hidden = false; return; }
     if (!r) jput(KQ, d);
     const el = $('.ldone', box);
-    el.innerHTML = '<div class="lic ok"><svg><use href="#i-check"/></svg></div><h3>Đã đăng ký nhận tin</h3><p class="ls"></p><button type="button" class="btn p lgo">Đóng</button>';
-    $('.ls', el).textContent = r && r.mail === 'sent' ? 'AFB vừa gửi email xác nhận tới ' + d.e + '.' : 'Email xác nhận sẽ tới ' + d.e + ' trong vòng 24 giờ.';
+    /* máy chủ từ 20/12/2026: r.c = cần bấm link xác nhận trong email; r.s = 'da-co' khi email đã nhận tin từ trước */
+    const ok = r && r.s === 'da-co', cf = r && r.c;
+    el.innerHTML = '<div class="lic ok"><svg><use href="#i-' + (cf ? 'mail' : 'check') + '"/></svg></div><h3>' + (ok ? 'Email này đã nhận tin' : cf ? 'Kiểm tra hộp thư để xác nhận' : 'Đã đăng ký nhận tin') + '</h3><p class="ls"></p><button type="button" class="btn p lgo">Đóng</button>';
+    $('.ls', el).textContent = ok ? d.e + ' đã đăng ký nhận tin AFB từ trước, không cần đăng ký lại.'
+      : cf && r.mail === 'sent' ? 'AFB vừa gửi email tới ' + d.e + '. Anh/chị bấm nút Xác nhận nhận tin trong email để bắt đầu nhận tin.'
+      : cf ? 'Email xác nhận sẽ tới ' + d.e + ' trong vòng 24 giờ. Anh/chị bấm nút Xác nhận nhận tin trong email để bắt đầu nhận tin.'
+      : r && r.mail === 'sent' ? 'AFB vừa gửi email xác nhận tới ' + d.e + '.' : 'Email xác nhận sẽ tới ' + d.e + ' trong vòng 24 giờ.';
     f.hidden = true; el.hidden = false; $('.lgo', el).onclick = close; $('.lgo', el).focus();
   }
   async function call(d) {
@@ -141,7 +149,7 @@
     const a = t.closest('a[href^="#"]');
     if (a && !opened() && a.getAttribute('href').length > 1) {
       const tg = document.getElementById(a.getAttribute('href').slice(1));
-      if (tg && tg.closest(LOCKED)) { e.preventDefault(); e.stopImmediatePropagation(); open(() => tg.scrollIntoView({ behavior: 'smooth', block: 'start' }), 'guide'); return; }
+      if (tg && tg.closest(LOCKED)) { e.preventDefault(); e.stopImmediatePropagation(); open(() => goTo(tg), 'guide'); return; }
     }
     const b = t.closest('[data-lead]');
     if (b) { e.preventDefault(); open(null, b.dataset.lead); }

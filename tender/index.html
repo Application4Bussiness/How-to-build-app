@@ -19,7 +19,7 @@
 <meta name="theme-color" content="#07080B">
 <link rel="stylesheet" href="../assets/css/fonts.css">
 <link rel="stylesheet" href="../assets/css/base.css">
-<link rel="stylesheet" href="tender.css?v=10">
+<link rel="stylesheet" href="tender.css?v=11">
 <link rel="stylesheet" href="../assets/css/lead.css?v=3">
 </head>
 <body class="tender" data-page="theo-doi-thau">
@@ -59,8 +59,10 @@
 <div class="wrap lay">
 <aside class="side">
   <div class="prog"><b id="pgT">0 / 9 bước</b><small>Tiến độ lưu trên máy này</small><div class="pbar"><i id="pgB"></i></div></div>
-  <ol class="toc" id="toc"></ol>
+  <div class="tocs" id="tocs" aria-label="Mục lục hướng dẫn"><div class="tocsh"><b>Mục lục</b><button type="button" class="tocx" aria-label="Đóng mục lục">×</button></div>
+  <ol class="toc" id="toc"></ol></div>
 </aside>
+<button type="button" class="tocb" id="tocb" aria-controls="tocs" aria-expanded="false"><svg class="ic"><use href="#i-list-checks"/></svg><span>Mục lục</span><small id="tocbS"></small></button>
 <main id="main">
 
 <section class="part" id="p1"><div class="pk">Phần I</div><h2>Tổng quan hệ thống</h2><p>Tính năng chính, hiệu quả so với làm thủ công và cách hệ thống vận hành mỗi ngày.</p>
@@ -209,10 +211,10 @@
 </section>
 </main></div>
 
-<footer class="foot"><div class="wrap"><a class="brand" href="../"><svg class="lgo"><use href="#lg"/></svg><span><b>AFB</b><small>Application for Business</small></span></a><span>Hướng dẫn cài đặt · Theo dõi thầu · phiên bản 1.2, cập nhật 18/12/2026</span><div class="soc"><span>Theo dõi AFB</span><a data-soc="yt" aria-label="YouTube"><svg class="ic"><use href="#b-youtube"/></svg></a><a data-soc="fb" aria-label="Facebook"><svg class="ic"><use href="#b-facebook"/></svg></a><a data-soc="tt" aria-label="TikTok"><svg class="ic"><use href="#b-tiktok"/></svg></a></div></div></footer>
+<footer class="foot"><div class="wrap"><a class="brand" href="../"><svg class="lgo"><use href="#lg"/></svg><span><b>AFB</b><small>Application for Business</small></span></a><span>Hướng dẫn cài đặt · Theo dõi thầu · phiên bản 1.2, cập nhật 18/12/2026</span><div class="soc" hidden><span>Theo dõi AFB</span><a data-soc="yt" aria-label="YouTube"><svg class="ic"><use href="#b-youtube"/></svg></a><a data-soc="fb" aria-label="Facebook"><svg class="ic"><use href="#b-facebook"/></svg></a><a data-soc="tt" aria-label="TikTok"><svg class="ic"><use href="#b-tiktok"/></svg></a></div></div></footer>
 <div class="toast" id="toast"></div>
 <script src="prompts.js?v=2" defer></script>
-<script src="tender.js?v=6" defer></script>
-<script src="../assets/js/lead.js?v=7" defer></script>
+<script src="tender.js?v=7" defer></script>
+<script src="../assets/js/lead.js?v=8" defer></script>
 </body>
 </html>

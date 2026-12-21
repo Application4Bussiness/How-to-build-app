@@ -27,6 +27,8 @@ Máy chủ này lưu thông tin khách vào Google Sheet, gửi email có đư�
 ## Hằng ngày
 - Không cần làm gì. Có email khách đang chờ hoặc lượt sắp hết ⇒ hệ thống gửi bạn 1 email tóm tắt buổi sáng.
 - Khách bấm **Huỷ nhận tin** ⇒ cột Nhận tin tự đổi thành Không.
+- Khách đăng ký nhận tin ⇒ cột Nhận tin ghi **Chờ xác nhận**; khách bấm link trong email mới đổi thành **Có**. Bản tin chỉ gửi người **Có**.
+- Email sáng có dòng "email chờ duyệt" ⇒ xem mục Chống lạm dụng bên dưới.
 - Sửa mã ⇒ dán lại Code.gs ▸ **Triển khai ▸ Quản lý triển khai ▸ sửa ▸ Phiên bản mới** (URL giữ nguyên).
 
 ## Cập nhật 19/12/2026: email hướng dẫn kèm tệp HTML
@@ -40,3 +42,19 @@ Tệp đã có trên trang AFB (19/12/2026). Người chủ Google Sheet làm 1 
 4. **Triển khai ▸ Quản lý triển khai ▸ sửa (bút chì) ▸ Phiên bản: Phiên bản mới ▸ Triển khai** (URL giữ nguyên).
 Chưa làm 4 bước này thì máy chủ vẫn gửi email chỉ có đường link; trang tự nhận ra (máy chủ mới trả `f`) và báo đúng loại email.
 Sửa hướng dẫn trên trang (`tender/`) ⇒ chạy `node _src/offline/build.cjs` để dựng lại tệp, đẩy lên `main`; máy chủ không cần sửa.
+
+## Cập nhật 20/12/2026: chống lạm dụng
+Trước đây ai cũng gửi được lệnh tới máy chủ với email bất kỳ, nên người lạ có thể dùng hết lượt Gmail trong ngày, đăng ký nhận tin hộ người khác, hoặc ghi công thức vào Sheet. Bản này thêm:
+- **Giới hạn tổng:** email gửi cho khách mới tối đa 20 / giờ và 60 / ngày (sửa ở `LIMIT` đầu tệp Code.gs; Workspace có 1.500 lượt / ngày thì tăng được).
+  Vượt giới hạn ⇒ khách vẫn được ghi vào tab Khách và vẫn xem được hướng dẫn trên trang, email ghi **Chờ duyệt** và không tự gửi.
+  Xem cột Email: đúng là khách thật thì bấm menu **AFB ▸ Duyệt và gửi email "Chờ duyệt"**. Nhiều email lạ cùng lúc thường là có người phá, cứ để đó.
+- Quá 300 khách mới / ngày ⇒ máy chủ từ chối, trang báo "thử lại sau".
+- **Xác nhận nhận tin:** khách đánh dấu ô nhận tin ⇒ email có nút **Xác nhận nhận tin**; chưa bấm thì không nhận bản tin. Người đã nhận tin từ trước không phải xác nhận lại.
+- **Chặn công thức:** họ tên, công ty bắt đầu bằng `=` `+` `-` `@` được ghi dạng chữ, Sheet không chạy.
+
+Người chủ Google Sheet làm 1 lần, khoảng 3 phút:
+1. Google Sheet `AFB · Khách đăng ký` ▸ **Tiện ích mở rộng ▸ Apps Script**.
+2. Mở https://raw.githubusercontent.com/Application4Bussiness/How-to-build-app/main/_backend/lead/Code.gs ▸ Ctrl+A, Ctrl+C ▸ quay lại `Mã.gs`, Ctrl+A, Ctrl+V ▸ Lưu.
+3. **Triển khai ▸ Quản lý triển khai ▸ sửa (bút chì) ▸ Phiên bản: Phiên bản mới ▸ Triển khai** (URL giữ nguyên).
+4. Quay lại Google Sheet, tải lại trang ▸ menu **AFB ▸ 1. Cài đặt lần đầu** ▸ dán lại URL web app ▸ OK (để ô Nhận tin có thêm lựa chọn "Chờ xác nhận"; dữ liệu cũ giữ nguyên).
+Chưa làm thì máy chủ cũ vẫn chạy như trước; trang tự nhận ra máy chủ mới (trả `c`) để báo khách bấm xác nhận.

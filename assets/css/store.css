@@ -48,7 +48,7 @@ a{color:inherit}
 @keyframes shine{from{background-position:100% 0}to{background-position:0 0}}
 .sub2{margin-top:10px;font-size:13px;letter-spacing:.32em;text-transform:uppercase;color:var(--ink3);opacity:0;animation:fade .8s 1.5s forwards}
 @keyframes fade{to{opacity:1}}
-.slog{margin-top:34px;font-size:40px;font-weight:700;letter-spacing:-.015em;line-height:1.2}
+.slog{margin:34px 0 0;font-size:40px;font-weight:700;letter-spacing:-.015em;line-height:1.2}
 .slog span{display:inline-block;opacity:0;transform:translateY(14px);animation:up .6s cubic-bezier(.2,.8,.2,1) forwards}
 .slog .g{color:var(--gold)}
 .slog .mb{display:none}
@@ -241,7 +241,6 @@ a.card:hover{box-shadow:var(--sh);transform:translateY(-2px)}
 .soc a .ic{width:18px;height:18px}
 .soc a:hover{color:var(--ink);border-color:#C9D0D9}
 .soc a[data-soc=yt]:hover{color:#FF0000}.soc a[data-soc=fb]:hover{color:#0866FF}.soc a[data-soc=tt]:hover{color:#000}
-.soc a.soon{cursor:default}
 @media (max-width:640px){.soc{margin-left:0;width:100%}}
 
 /* khối tính năng nhiều ảnh (trang giải pháp) */
@@ -292,3 +291,6 @@ a.card:hover{box-shadow:var(--sh);transform:translateY(-2px)}
 .card .dps{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
 .card .dps span{font-size:12.5px;font-weight:600;color:var(--acc);background:#EEF3FD;border-radius:999px;padding:2px 9px}
 @media(max-width:700px){.subchips{flex-wrap:nowrap;overflow-x:auto;margin-left:-18px;margin-right:-18px;padding:0 18px;scrollbar-width:none}.subchips>*{flex:none}}
+
+/* mạng xã hội: ẩn khi chưa có kênh nào (store.js bỏ hidden khi có link) */
+.soc[hidden],.soc a[hidden]{display:none}
