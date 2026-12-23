@@ -1,6 +1,6 @@
 # AFB — sổ bàn giao (việc đang làm dở)
 
-Cập nhật: 18/12/2026. Tài khoản / phiên sau đọc file này để làm tiếp.
+Cập nhật: 23/12/2026. Tài khoản / phiên sau đọc file này để làm tiếp.
 
 ## 0. Trạng thái
 - Đã đẩy lên `main` và GitHub Pages đã chạy (18/12/2026): **https://application4bussiness.github.io/How-to-build-app/**
@@ -31,6 +31,15 @@ Cập nhật: 18/12/2026. Tài khoản / phiên sau đọc file này để làm 
   `API` trong lead.js còn TRỐNG ⇒ trang vẫn khoá và mở được, email khách chỉ giữ trên máy khách (`afb_lead_q`, tự gửi khi có máy chủ); khối Nhận tin ẩn. Người dùng gửi URL web app ⇒ điền API, tăng `lead.js?v=`.
   Thử máy chủ: harness Node giả lập Sheet (scratchpad). Thử trang: route lead.js thay API bằng địa chỉ giả.
 - Còn dở: video giới thiệu sản phẩm Theo dõi thầu (kịch bản đã duyệt hướng: thu thập ⇒ lưu trữ ⇒ phân tích ⇒ gửi đúng người, ảnh app thật); thu tiền thật VietQR; ảnh thật cho 3 giải pháp "Sắp ra mắt".
+
+## 0c. Đợt 23/12/2026 — tiện ích Chrome AFB Tải hồ sơ thầu (bản công khai)
+- `_src/tien-ich/ext/` = tiện ích (MV3). Theo dõi bệnh viện công theo tên, rà hằng ngày, tải hồ sơ về máy / Google Drive (Apps Script của người dùng, `drive.js`). Bản này độc lập, không chứa gì của công ty: không logo, sản phẩm, máy chủ nội bộ.
+- Phát hành: `node _src/tien-ich/build.cjs` ⇒ `tien-ich/index.html` (hướng dẫn 1 tệp tự chứa) + `tai-ve/afb-tai-ho-so-thau.zip`. Ảnh Facebook: `node _src/tien-ich/anh-fb.cjs` ⇒ `tai-ve/afb-tai-ho-so-thau.png`. Sửa gì trong `ext/` cũng phải chạy lại build.
+- Hướng dẫn kiểu video thao tác: chữ + kịch bản cảnh ở `hd-loi.js`, màn hình ảo + trình phát ở `hd-man.js`, điều hướng `hd.js`. Bản chữ để sửa câu: `node _src/tien-ich/loi.cjs > _src/tien-ich/loi-huong-dan.md` (đánh số Bước phần.bước, thao tác 1, 2, 3 khớp `hd-loi.js`). Người dùng sẽ sửa câu bằng công cụ khác rồi gửi lại ⇒ chép vào `hd-loi.js`.
+- Người dùng chốt: không dùng hình người; dùng ảnh app thật và hoạt ảnh thao tác từ đầu đến cuối (phóng to, khoanh, bấm, chọn thư mục); câu chữ trang trọng, theo từng bước; ví dụ xuyên suốt là găng tay y tế; không hình ảnh, sản phẩm gợi tới hãng của công ty.
+- Ảnh app: `xvfb-run -a node _src/tien-ich/chup.cjs` rồi `python3 _src/tien-ich/nen.py` (dữ liệu minh hoạ). Cửa sổ Windows, Apps Script, Drive là hình vẽ lại.
+- Thử: `CANH=bv|lai|so|kq xvfb-run -a node _src/test/ext.cjs` (muasamcong giả lập; `EXT=` để thử bản giải nén từ zip; `REAL=1 BV="…"` để thử trang thật).
+- Chưa thử trên muasamcong thật (máy dựng không vào được trang đó). Danh mục `csyt.js` từ OpenStreetMap, có thể lẫn vài cơ sở tư.
 
 ## 1. Đã xong
 - Thương hiệu **AFB** (dòng mô tả "Application for Business"), định vị "Kho ứng dụng miễn phí cho doanh nghiệp":

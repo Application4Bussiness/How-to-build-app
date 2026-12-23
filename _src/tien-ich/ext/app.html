@@ -1,0 +1,70 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AFB Tải hồ sơ thầu</title>
+<link rel="icon" href="icon48.png"><link rel="stylesheet" href="font.css"><link rel="stylesheet" href="app.css"></head><body>
+<header><img src="icon128.png" alt=""><h1>AFB Tải hồ sơ thầu</h1>
+  <nav><button data-v="bv">Bệnh viện</button><button data-v="goi">Gói thầu</button><button data-v="mh">Mặt hàng</button><button data-v="cd">Cài đặt, Google Drive</button><a href="huong-dan.html" target="_blank">Hướng dẫn</a></nav></header>
+<div id="tt" role="status"><i id="ti"></i><span id="ts"></span><button id="ra" class="pri">Rà soát và tải ngay</button><button id="dung" hidden>Dừng</button></div>
+<main>
+<section id="v-bv" class="hai">
+  <div class="the">
+    <h2>Chọn bệnh viện cần theo dõi</h2>
+    <div class="loc"><select id="vung" aria-label="Vùng"></select><select id="tinh" aria-label="Tỉnh, thành phố"></select><select id="loai" aria-label="Loại cơ sở"><option value="">Mọi loại cơ sở</option><option value="0">Bệnh viện</option><option value="1">Trung tâm y tế</option><option value="2">Phòng khám khu vực</option></select></div>
+    <input id="tim" type="search" placeholder="Gõ tên bệnh viện, không cần dấu" aria-label="Tìm bệnh viện">
+    <div class="dem"><span id="dem"></span><button id="themhet"></button></div>
+    <ul id="kq" class="ds"></ul>
+    <div class="phu"><button id="timmsc">Tìm tên này trên muasamcong</button><span>dùng khi danh sách chưa có đơn vị bạn cần</span></div>
+    <ul id="kqmsc" class="ds" hidden></ul>
+  </div>
+  <div class="the">
+    <h2>Đang theo dõi <span id="sobv"></span></h2>
+    <p id="rong">Bệnh viện bạn chọn nằm ở đây và được giữ lại từ ngày này sang ngày khác. Hôm sau chọn thêm thì danh sách cộng dồn.</p>
+    <ul id="bv" class="ds cao"></ul>
+  </div>
+</section>
+<section id="v-goi" hidden>
+  <div class="the">
+    <div class="loc"><select id="g-t" aria-label="Bước"><option value="">Mọi bước</option><option value="kh">Kế hoạch</option><option value="tb">Đang mời thầu</option><option value="mo">Đã đóng, chờ kết quả</option><option value="kq">Có kết quả</option></select>
+      <select id="g-bv" aria-label="Bệnh viện"></select>
+      <select id="g-st" aria-label="Hồ sơ"><option value="">Mọi tình trạng</option><option value="moi">Chưa tải</option><option value="cho">Chờ tải</option><option value="xong">Đã tải đủ</option><option value="thieu">Còn thiếu</option><option value="loi">Lỗi</option></select>
+      <input id="g-q" type="search" placeholder="Tìm số gói, tên gói, nhà thầu" aria-label="Tìm gói"><label><input type="checkbox" id="g-hop">Khớp mặt hàng của tôi</label></div>
+    <div class="dem"><span id="g-dem"></span><button id="g-tai"></button></div>
+    <div class="bang"><table><thead><tr><th>Ngày đăng</th><th>Gói thầu</th><th>Bệnh viện</th><th>Bước</th><th class="so">Giá gói (đ)</th><th>Hồ sơ</th><th></th></tr></thead><tbody id="goi"></tbody></table></div>
+    <p id="g-rong">Chưa có gói nào. Chọn bệnh viện rồi bấm Rà soát và tải ngay.</p>
+  </div>
+  <div class="the"><h2>Đã có sẵn số gói</h2><p>Dán số thông báo mời thầu (IB…) hoặc số kế hoạch (PL…), nhiều số một lúc cũng được.</p>
+    <textarea id="so" aria-label="Số gói" placeholder="IB2600000001, PL2600000002"></textarea><div class="nut"><button id="themso" class="pri">Tải các gói này</button><span id="so-bao"></span></div></div>
+</section>
+<section id="v-mh" class="hai" hidden>
+  <div class="the"><h2>Mặt hàng của công ty bạn</h2><p>Bấm nhóm hàng để thêm từ khoá, rồi sửa lại cho đúng hàng bạn bán. Gói có tên chứa từ khoá sẽ được đánh dấu.</p>
+    <div id="nhom" class="chip"></div>
+    <textarea id="kw" class="lon" aria-label="Từ khoá mặt hàng" placeholder="Mỗi dòng một từ khoá"></textarea>
+    <label><input type="checkbox" id="khop">Chỉ tự tải gói có tên khớp mặt hàng</label><p class="nho">Nhiều bệnh viện đặt tên gói rất chung, ví dụ "Mua vật tư y tế năm 2026". Bật mục này có thể bỏ sót các gói đó.</p></div>
+  <div class="the"><h2>Kết quả trúng thầu theo mặt hàng</h2><p>Tải tệp Excel các mặt hàng đã trúng thầu trên cả nước theo từ khoá: giá trúng, hãng sản xuất, nhà thầu, bệnh viện.</p>
+    <ul id="kwds" class="ds chon"></ul>
+    <div class="loc"><label class="cot">Từ ngày<input type="date" id="tu"></label><label class="cot">Đến ngày<input type="date" id="den"></label></div>
+    <div class="nut"><button id="login">Đăng nhập muasamcong</button><button id="taikq" class="pri">Tải kết quả trúng thầu</button></div>
+    <p class="nho">Mục này của muasamcong chỉ mở cho tài khoản nhà thầu. Bạn tự đăng nhập trên trang muasamcong, tiện ích không đọc mật khẩu.</p></div>
+</section>
+<section id="v-cd" class="hai" hidden>
+  <div class="the"><h2>Rà soát hằng ngày</h2>
+    <label><input type="checkbox" id="auto">Tự rà mỗi ngày khi Chrome đang mở</label>
+    <div class="loc"><label class="cot">Bắt đầu từ<select id="gio"></select></label><label class="cot">Lần đầu lấy gói đăng trong<select id="lui"><option value="7">7 ngày gần đây</option><option value="30">30 ngày gần đây</option><option value="90">90 ngày gần đây</option><option value="180">6 tháng gần đây</option></select></label><label class="cot">Mỗi lượt tải tối đa<select id="max"><option value="20">20 gói</option><option value="40">40 gói</option><option value="100">100 gói</option></select></label></div>
+    <label><input type="checkbox" id="tuTai">Tự tải hồ sơ của gói mới</label>
+    <h3>Tài liệu cần tải</h3><div id="want" class="luoi"></div>
+    <label><input type="checkbox" id="show">Hiện cửa sổ khi đang tải</label>
+    <p id="agent" class="nho"></p>
+  </div>
+  <div class="the"><h2>Nơi lưu hồ sơ</h2>
+    <label><input type="radio" name="noi" value="may">Máy tính này, thư mục Tải xuống / Ho so thau</label>
+    <label><input type="radio" name="noi" value="ca2">Máy tính và Google Drive</label>
+    <label><input type="radio" name="noi" value="drive">Chỉ Google Drive</label>
+    <h3>Nối Google Drive của bạn</h3>
+    <ol><li>Bấm <button id="copy">Sao chép mã</button></li><li>Mở <a href="https://script.google.com/home/projects/create" target="_blank">script.google.com</a>, xoá mã có sẵn, dán mã vừa chép rồi lưu.</li><li>Bấm Triển khai, chọn Tùy chọn triển khai mới, loại Ứng dụng web, người có quyền truy cập là Bất kỳ ai.</li><li>Chép URL ứng dụng web và dán vào đây.</li></ol>
+    <input id="drive" type="url" placeholder="https://script.google.com/macros/s/…/exec" aria-label="URL ứng dụng web"><div class="nut"><button id="noidrive" class="pri">Kiểm tra và nối</button><span id="d-bao"></span></div>
+    <p class="nho">Mã chạy trong tài khoản Google của bạn. <a href="huong-dan.html#drive" target="_blank">Xem từng bước bằng hình</a></p>
+    <div class="nut"><button id="mo">Mở thư mục Tải xuống</button></div>
+  </div>
+  <details class="the"><summary>Nhật ký</summary><pre id="log"></pre></details>
+</section>
+</main>
+<footer>Danh mục cơ sở y tế: © <a href="https://www.openstreetmap.org/copyright" target="_blank">OpenStreetMap contributors</a>, ODbL. Tiện ích độc lập, không thuộc Hệ thống mạng đấu thầu quốc gia.</footer>
+<script src="csyt.js"></script><script src="mathang.js"></script><script src="drive.js"></script><script src="app.js"></script></body></html>

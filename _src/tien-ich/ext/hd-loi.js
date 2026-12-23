@@ -1,0 +1,142 @@
+/* LỜI HƯỚNG DẪN. Sửa chữ ở tệp này, chạy node _src/tien-ich/loi.cjs để xuất bản chữ.
+   P: phần; b: bước; tt: thao tác [câu chữ, cảnh, cảnh…]; ly: lưu ý.
+   Cảnh = [màn hình, chỗ thao tác, việc làm, chữ gõ / danh sách chọn]; việc: bam kep phai go dan chon khoanh; không có chỗ ⇒ nhìn toàn màn hình. */
+const LV = 'Bệnh viện Đa khoa khu vực Long Khánh', GOI = 'IB2600000001 - Mua găng tay y tế năm 2026';
+const BIA = { tren: 'AFB · Application for Business', ten: 'Tải hồ sơ thầu bệnh viện công', mota: 'Tài liệu hướng dẫn cài đặt và sử dụng tiện ích trên trình duyệt Chrome', nut: 'Xem hướng dẫn', nut2: 'Tải bộ cài đặt' };
+const P = [
+{ id: 'cong-dung', ten: 'Công dụng', mota: 'Tiện ích dành cho đơn vị kinh doanh thiết bị, vật tư y tế tham gia đấu thầu tại cơ sở y tế công lập', loai: 'the', the: [
+  ['bell', 'Theo dõi gói thầu mới', 'Tra cứu hằng ngày các bệnh viện đã chọn và liệt kê gói thầu mới đăng tải.'],
+  ['file-text', 'Chuẩn bị hồ sơ dự thầu', 'Tập hợp thông báo mời thầu, hồ sơ mời thầu và nội dung làm rõ vào một thư mục.'],
+  ['gavel', 'Theo dõi kết quả mở thầu', 'Tải biên bản mở thầu và danh sách nhà thầu tham dự khi được công bố.'],
+  ['trophy', 'Tra cứu hàng hóa trúng thầu', 'Tổng hợp tên hàng, hãng sản xuất, nhà thầu trúng và bệnh viện trong tệp Excel.']] },
+{ id: 'nguyen-ly', ten: 'Nguyên lý hoạt động', mota: 'Ví dụ minh họa với mặt hàng găng tay y tế tại ba bệnh viện ở Đồng Nai', loai: 'luong', luong: [
+  ['Khai báo', 'Người dùng chọn bệnh viện và nhập từ khóa mặt hàng, thực hiện một lần.'],
+  ['Tra cứu và tải', 'Mỗi ngày, tiện ích mở muasamcong, tìm theo tên bệnh viện và tải tài liệu của từng gói thầu.'],
+  ['Lưu trữ', 'Tài liệu được sắp xếp theo bệnh viện và gói thầu, trên máy tính và Google Drive.']] },
+{ id: 'tai-lieu', ten: 'Tài liệu tải được', mota: 'Theo từng giai đoạn của gói thầu, từ kế hoạch đến kết quả', loai: 'sau', sau: [
+  ['calendar-days', 'Kế hoạch lựa chọn nhà thầu', ['Kế hoạch (PDF)', '*Quyết định phê duyệt kế hoạch']], ['bell', 'Thông báo mời thầu', ['Thông báo (PDF)', '*Quyết định phê duyệt HSMT']],
+  ['book-open', 'Hồ sơ mời thầu', ['*Các chương, yêu cầu kỹ thuật', '*Biểu mẫu dự thầu']], ['message-square-text', 'Làm rõ hồ sơ mời thầu', ['Nội dung hỏi và trả lời', '*Tệp trả lời đính kèm']],
+  ['gavel', 'Mở thầu', ['Biên bản mở thầu (PDF)', 'Nhà thầu tham dự (Excel)']], ['trophy', 'Kết quả lựa chọn nhà thầu', ['Hàng hóa trúng thầu (Excel)', '*Báo cáo đánh giá, quyết định']]],
+  ghi: ['Tải được ngay sau khi cài đặt', 'Cần cài thêm VNeGP Agent trên Windows'] },
+{ id: 'cai-dat', ten: 'Cài đặt tiện ích', mota: 'Thực hiện một lần trên mỗi máy tính, khoảng 3 phút', b: [
+  { ten: 'Tải bộ cài đặt', tt: [
+    ['Mở trang hướng dẫn AFB và nhấp Tải bộ cài đặt.', ['gh', 'tai', 'bam']],
+    ['Khi trình duyệt báo tải xong, nhấp biểu tượng thư mục để mở nơi lưu tệp.', ['ghx', 'mo', 'bam']]] },
+  { ten: 'Giải nén bộ cài đặt', tt: [
+    ['Nhấp chuột phải vào tệp afb-tai-ho-so-thau.zip.', ['w1', 'zip', 'phai']],
+    ['Chọn Giải nén tất cả (Extract All).', ['w2', 'ex', 'bam']],
+    ['Nhập nơi lưu cố định, ví dụ thư mục Documents, sau đó nhấp Giải nén (Extract).', ['w3', 'dd', 'go', 'C:\\Users\\ban\\Documents\\afb-tai-ho-so-thau'], ['w3', 'nut', 'bam']],
+    ['Mở thư mục vừa giải nén và kiểm tra có thư mục con tien-ich.', ['w4', 'ti', 'khoanh']]],
+    ly: 'Không xóa hoặc di chuyển thư mục này sau khi cài đặt. Chrome đọc tiện ích trực tiếp từ đây.' },
+  { ten: 'Mở trang quản lý tiện ích', tt: [
+    ['Mở thẻ mới, nhập chrome://extensions vào thanh địa chỉ và nhấn Enter.', ['tab', 'dc', 'go', 'chrome://extensions']],
+    ['Bật Chế độ dành cho nhà phát triển ở góc trên bên phải.', ['c1', 'dev', 'bam'], ['c2']]],
+    ly: 'Với Microsoft Edge, nhập edge://extensions.' },
+  { ten: 'Nạp tiện ích vào Chrome', tt: [
+    ['Nhấp Tải tiện ích đã giải nén.', ['c2', 'load', 'bam']],
+    ['Trong cửa sổ chọn thư mục, mở thư mục afb-tai-ho-so-thau.', ['p1', 'bo', 'kep']],
+    ['Nhấp một lần vào thư mục tien-ich, sau đó nhấp Chọn thư mục (Select Folder).', ['p2', 'ti', 'bam'], ['p3', 'nut', 'bam']],
+    ['Xác nhận thẻ AFB Tải hồ sơ thầu đã xuất hiện và đang bật.', ['c3', 'card', 'khoanh']]],
+    ly: 'Chọn thư mục tien-ich, không chọn tệp zip.' },
+  { ten: 'Ghim và mở ứng dụng', tt: [
+    ['Nhấp biểu tượng mảnh ghép trên thanh công cụ của Chrome.', ['c3', 'ghep', 'bam']],
+    ['Nhấp biểu tượng ghim bên cạnh AFB Tải hồ sơ thầu.', ['g1', 'ghim', 'bam']],
+    ['Nhấp biểu tượng AFB để mở ứng dụng.', ['g2', 'afb', 'bam'], ['b0']]] }] },
+{ id: 'thiet-lap', ten: 'Thiết lập theo dõi', mota: 'Khai báo bệnh viện, mặt hàng và lịch tra cứu', b: [
+  { ten: 'Chọn bệnh viện', tt: [
+    ['Tại mục Bệnh viện, chọn vùng, sau đó chọn tỉnh hoặc thành phố.', ['b0', 'vung', 'chon', ['Cả nước', 'Trung du và miền núi phía Bắc', 'Đồng bằng sông Hồng', 'Đông Nam Bộ*']], ['b0', 'tinh', 'chon', ['Mọi tỉnh, thành phố', 'Đồng Nai*', 'Hồ Chí Minh', 'Tây Ninh']]],
+    ['Nhập tên bệnh viện, có thể nhập không dấu.', ['b1', 'tim', 'go', 'long khanh']],
+    ['Nhấp Thêm tại bệnh viện cần theo dõi.', ['b2', 'them', 'bam']],
+    ['Kiểm tra bệnh viện trong danh sách Đang theo dõi. Thực hiện tương tự với các bệnh viện khác.', ['b3', 'ds', 'khoanh'], ['b4', 'ds', 'khoanh']]],
+    ly: 'Danh sách được lưu lại và cộng dồn. Trường hợp danh mục chưa có đơn vị cần tìm, nhấp Tìm tên này trên muasamcong.' },
+  { ten: 'Khai báo mặt hàng', tt: [
+    ['Mở mục Mặt hàng.', ['b4', 'mh', 'bam']],
+    ['Nhấp nhóm hàng phù hợp để nạp sẵn từ khóa.', ['m0', 'nhom', 'bam']],
+    ['Chỉnh sửa từ khóa theo mặt hàng công ty kinh doanh, mỗi dòng một từ khóa.', ['m1', 'kw', 'go', 'găng tay\ngăng khám'], ['m2', 'kw', 'khoanh']],
+    ['Nếu địa bàn có nhiều gói thầu, đánh dấu Chỉ tự tải gói có tên khớp mặt hàng.', ['m2', 'khop', 'khoanh']]],
+    ly: 'Nên dùng cách gọi thường gặp trong tên gói thầu, không dùng tên thương mại.' },
+  { ten: 'Đặt lịch và chọn tài liệu', tt: [
+    ['Mở mục Cài đặt, Google Drive.', ['m2', 'cd', 'bam']],
+    ['Đánh dấu Tự rà mỗi ngày khi Chrome đang mở và chọn giờ bắt đầu.', ['d0', 'auto', 'khoanh'], ['d0', 'gio', 'khoanh']],
+    ['Đánh dấu các loại tài liệu cần tải.', ['d0', 'want', 'khoanh']]],
+    ly: 'Máy tính cần bật và Chrome cần mở. Nếu mở máy sau giờ đã hẹn, tiện ích chạy bù.' }] },
+{ id: 'tai', ten: 'Tra cứu và tải hồ sơ', mota: 'Chạy ngay khi cần hoặc tự động theo lịch hằng ngày', b: [
+  { ten: 'Thực hiện tra cứu', tt: [
+    ['Mở mục Gói thầu và nhấp Rà soát và tải ngay.', ['d0', 'goi', 'bam'], ['r0', 'ra', 'bam']],
+    ['Tiện ích tra cứu lần lượt từng bệnh viện trên muasamcong.', ['r1', 'tt', 'khoanh'], ['s1', 'tim', 'khoanh']],
+    ['Với mỗi gói thầu, tiện ích mở từng thẻ và tải tài liệu đã được công bố.', ['s2', 'tbmt', 'bam'], ['s2', 'hsmt', 'bam'], ['s2', 'lamro', 'bam'], ['s2', 'mo', 'bam'], ['s2', 'kq', 'bam']],
+    ['Theo dõi tiến độ trên bảng gói thầu.', ['r2', 'hang', 'khoanh'], ['r3', 'hang', 'khoanh'], ['r4']]],
+    ly: 'Trong quá trình tra cứu, Chrome mở một cửa sổ thu nhỏ. Không đóng cửa sổ này, tiện ích tự đóng khi hoàn tất.' },
+  { ten: 'Xem danh sách gói thầu', tt: [
+    ['Cột Bước thể hiện giai đoạn hiện tại và thời điểm đóng thầu.', ['r4', 'buoc', 'khoanh']],
+    ['Cột Hồ sơ thể hiện số tệp đã tải.', ['r4', 'st', 'khoanh']],
+    ['Lọc danh sách theo bước, bệnh viện, tình trạng hoặc mặt hàng.', ['r4', 'loc', 'khoanh'], ['r4', 'hopl', 'bam']]] },
+  { ten: 'Mở hồ sơ trên máy tính', tt: [
+    ['Mở thư mục Tải xuống, sau đó mở thư mục Ho so thau.', ['k0', 'hs', 'kep']],
+    ['Mở thư mục mang tên bệnh viện.', ['k1', 'bv', 'kep']],
+    ['Mở thư mục mang số và tên gói thầu.', ['k2', 'goi', 'kep']],
+    ['Mở tài liệu cần xem.', ['k3', 'tep', 'khoanh'], ['k3', 'lr', 'kep']]] },
+  { ten: 'Cập nhật hằng ngày', tt: [
+    ['Đến giờ đã hẹn, tiện ích tự tra cứu toàn bộ danh sách bệnh viện.', ['r1', 'tt', 'khoanh']],
+    ['Khi gói thầu chuyển giai đoạn, trạng thái trên bảng được cập nhật.', ['r4', 'hang', 'khoanh'], ['r5', 'hang', 'khoanh']],
+    ['Tài liệu mới được bổ sung vào đúng thư mục của gói thầu.', ['k3m', 'moi', 'khoanh']]] }] },
+{ id: 'ket-qua', ten: 'Tải danh mục hàng hóa trúng thầu', mota: 'Tra cứu trên phạm vi cả nước theo từ khóa mặt hàng', b: [
+  { ten: 'Đăng nhập muasamcong', tt: [
+    ['Tại mục Mặt hàng, nhấp Đăng nhập muasamcong.', ['m2', 'login', 'bam']],
+    ['Đăng nhập bằng tài khoản nhà thầu trên trang vừa mở.', ['s1', 'dn', 'bam']]],
+    ly: 'Tiện ích không đọc và không lưu mật khẩu.' },
+  { ten: 'Tải kết quả', tt: [
+    ['Đánh dấu từ khóa cần tra cứu.', ['m2', 'kq', 'khoanh']],
+    ['Chọn khoảng thời gian, nên bắt đầu với ba tháng gần nhất.', ['m2', 'ngay', 'khoanh']],
+    ['Nhấp Tải kết quả trúng thầu và chờ thông báo hoàn tất.', ['m2', 'taikq', 'bam'], ['m3', 'tt', 'khoanh'], ['m4', 'tt', 'khoanh']]] },
+  { ten: 'Mở tệp Excel', tt: [
+    ['Trong thư mục Ho so thau, mở thư mục Ket qua trung thau.', ['k1', 'kq', 'kep']],
+    ['Mở tệp Excel theo từ khóa đã chọn.', ['k4', 'xl', 'kep']],
+    ['Lọc theo tên hàng, hãng sản xuất, nhà thầu hoặc bệnh viện.', ['x1', 'dau', 'khoanh'], ['x1']]] }] },
+{ id: 'drive', ten: 'Kết nối Google Drive', mota: 'Thực hiện một lần, khoảng 5 phút, bằng tài khoản Google của người dùng', b: [
+  { ten: 'Sao chép mã kết nối', tt: [
+    ['Tại mục Cài đặt, Google Drive, nhấp Sao chép mã.', ['d0', 'copy', 'bam'], ['d1', 'copy', 'khoanh']],
+    ['Nhấp liên kết script.google.com và đăng nhập tài khoản Google.', ['d1', 'lk', 'bam']]],
+    ly: 'Mã chứa khóa riêng của máy tính này, không gửi cho người khác.' },
+  { ten: 'Dán mã vào Apps Script', tt: [
+    ['Nhấp vào vùng soạn thảo, nhấn Ctrl + A rồi nhấn Delete để xóa mã có sẵn.', ['a1', 'ma', 'bam'], ['a2', 'ma', 'khoanh']],
+    ['Nhấn Ctrl + V để dán mã vừa sao chép.', ['a2x', 'ma', 'bam'], ['a3']],
+    ['Nhấp biểu tượng Lưu.', ['a3', 'luu', 'bam']]] },
+  { ten: 'Triển khai ứng dụng web', tt: [
+    ['Nhấp Triển khai (Deploy), chọn Tùy chọn triển khai mới (New deployment).', ['a3', 'tk', 'bam'], ['a5', 'moi', 'bam']],
+    ['Nhấp biểu tượng bánh răng, chọn Ứng dụng web (Web app).', ['a6', 'rang', 'bam'], ['a7', 'web', 'bam']],
+    ['Tại Người có quyền truy cập (Who has access), chọn Bất kỳ ai (Anyone).', ['a8', 'ai', 'chon', ['Chỉ mình tôi', 'Bất kỳ ai có Tài khoản Google', 'Bất kỳ ai*']]],
+    ['Nhấp Triển khai (Deploy).', ['a9', 'nut', 'bam']]],
+    ly: 'Mã chỉ nhận tệp có đúng khóa riêng của máy tính đã sao chép mã.' },
+  { ten: 'Cấp quyền truy cập', tt: [
+    ['Nhấp Ủy quyền truy cập (Authorize access) và chọn tài khoản Google.', ['a10', 'uq', 'bam'], ['a11', 'tk', 'bam']],
+    ['Tại màn hình cảnh báo, nhấp Nâng cao (Advanced), sau đó nhấp Chuyển tới dự án.', ['a12', 'nc', 'bam'], ['a13', 'ct', 'bam']],
+    ['Nhấp Cho phép (Allow).', ['a14', 'cp', 'bam']]],
+    ly: 'Google hiển thị cảnh báo vì mã do chính người dùng tạo. Quyền này cho phép mã tạo thư mục và tệp trong Google Drive của người dùng.' },
+  { ten: 'Hoàn tất kết nối', tt: [
+    ['Sao chép URL ứng dụng web, địa chỉ kết thúc bằng /exec.', ['a15', 'sc', 'bam']],
+    ['Quay lại ứng dụng, dán URL vào ô bên dưới mục Nối Google Drive.', ['d0', 'url', 'dan', 'https://script.google.com/macros/s/AKfycb…/exec']],
+    ['Nhấp Kiểm tra và nối, chờ thông báo Đã nối.', ['d2', 'nut', 'bam'], ['d3', 'bao', 'khoanh']],
+    ['Chọn nơi lưu hồ sơ là Máy tính và Google Drive, hoặc Chỉ Google Drive.', ['d3', 'noi', 'khoanh']],
+    ['Mở Google Drive và kiểm tra thư mục Ho so thau.', ['dr', 'hs', 'khoanh']]] }] },
+{ id: 'agent', ten: 'Cài đặt VNeGP Agent', mota: 'Áp dụng khi cần tải hồ sơ mời thầu và các quyết định, chỉ dùng trên Windows', b: [
+  { ten: 'Cài đặt phần mềm', tt: [
+    ['Truy cập muasamcong.mof.gov.vn, tìm và tải bộ cài VNeGP Agent do Hệ thống mạng đấu thầu quốc gia cung cấp.', ['s1']],
+    ['Mở bộ cài trong thư mục Tải xuống và làm theo hướng dẫn trên màn hình.', ['w5', 'ag', 'kep']]] },
+  { ten: 'Kiểm tra và tải tài liệu còn thiếu', tt: [
+    ['Tại mục Cài đặt, xác nhận dòng VNeGP Agent đang chạy.', ['d0', 'agent', 'khoanh']],
+    ['Nhấp Rà soát và tải ngay để tải các tệp còn thiếu.', ['d0', 'ra', 'bam'], ['r3', 'hang', 'khoanh']]],
+    ly: 'Có thể cài đặt sau. Tiện ích ghi nhận các tệp chưa tải được và tải bổ sung khi VNeGP Agent hoạt động.' }] },
+{ id: 'hoi-dap', ten: 'Xử lý sự cố', mota: 'Các tình huống thường gặp và cách khắc phục', loai: 'the', the: [
+  ['hospital', 'Ứng dụng yêu cầu chọn lại tên bệnh viện', 'Tên trên muasamcong khác với danh mục. Chọn đúng tên trong các gợi ý, chỉ thực hiện một lần.'],
+  ['search', 'Không tìm thấy bệnh viện', 'Nhập tên, nhấp Tìm tên này trên muasamcong, sau đó nhấp Thêm.'],
+  ['file-text', 'Gói thầu báo còn thiếu tệp', 'Mở VNeGP Agent, sau đó nhấp Rà soát và tải ngay.'],
+  ['clock', 'Tiện ích chưa chạy theo lịch', 'Kiểm tra Chrome đang mở, mục Tự rà mỗi ngày đã được đánh dấu và đã qua giờ hẹn.'],
+  ['cloud', 'Google Drive không nhận tệp', 'Kiểm tra quyền truy cập đã chọn là Bất kỳ ai. Nếu tài khoản công ty bị giới hạn, sử dụng Gmail cá nhân.'],
+  ['refresh-cw', 'muasamcong phản hồi chậm hoặc bảo trì', 'Tiện ích tự thử lại ba lần. Nhấp Rà soát và tải ngay khi trang hoạt động trở lại.']] },
+{ id: 'du-lieu', ten: 'Bảo mật và phạm vi sử dụng', mota: 'Dữ liệu do người dùng quản lý', loai: 'the', the: [
+  ['shield-check', 'Không truyền dữ liệu về AFB', 'Danh sách bệnh viện, mặt hàng và hồ sơ chỉ lưu trên máy tính và Google Drive của người dùng.'],
+  ['lock-keyhole', 'Không yêu cầu tài khoản AFB', 'Người dùng chỉ đăng nhập muasamcong khi tải danh mục hàng hóa trúng thầu.'],
+  ['cloud', 'Giới hạn dung lượng Google Drive', 'Tệp lớn hơn 34 MB được lưu trên máy tính do giới hạn của Google.'],
+  ['globe', 'Nguồn dữ liệu', 'Tiện ích độc lập, không thuộc Hệ thống mạng đấu thầu quốc gia. Danh mục cơ sở y tế từ OpenStreetMap, giấy phép ODbL.']] }
+];

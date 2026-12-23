@@ -1,0 +1,48 @@
+{
+  "manifest_version": 3,
+  "name": "AFB Tải hồ sơ thầu",
+  "short_name": "AFB Hồ sơ thầu",
+  "version": "1.0.0",
+  "description": "Theo dõi gói thầu của các bệnh viện bạn chọn, mỗi ngày tự tải hồ sơ từ muasamcong về máy hoặc Google Drive của bạn.",
+  "icons": {
+    "16": "icon16.png",
+    "48": "icon48.png",
+    "128": "icon128.png"
+  },
+  "action": {
+    "default_title": "Mở AFB Tải hồ sơ thầu"
+  },
+  "background": {
+    "service_worker": "bg.js"
+  },
+  "minimum_chrome_version": "116",
+  "permissions": [
+    "storage",
+    "unlimitedStorage",
+    "alarms",
+    "notifications",
+    "scripting",
+    "downloads",
+    "offscreen",
+    "declarativeNetRequestWithHostAccess"
+  ],
+  "host_permissions": [
+    "https://muasamcong.mof.gov.vn/*",
+    "https://script.google.com/*",
+    "https://script.googleusercontent.com/*",
+    "http://localhost/*",
+    "http://127.0.0.1/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://muasamcong.mof.gov.vn/*"
+      ],
+      "js": [
+        "page.js"
+      ],
+      "run_at": "document_start",
+      "world": "MAIN"
+    }
+  ]
+}
