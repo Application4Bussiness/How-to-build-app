@@ -1,5 +1,5 @@
 # Tải hồ sơ thầu bệnh viện công
-Tài liệu hướng dẫn cài đặt và sử dụng tiện ích trên trình duyệt Chrome
+Tiện ích Chrome tự động tra cứu, tải, xử lý và lưu hồ sơ mỗi ngày
 
 ## Phần 1. Công dụng
 Tiện ích dành cho đơn vị kinh doanh thiết bị, vật tư y tế tham gia đấu thầu tại cơ sở y tế công lập
@@ -14,14 +14,25 @@ Tiện ích dành cho đơn vị kinh doanh thiết bị, vật tư y tế tham 
   Tổng hợp tên hàng, hãng sản xuất, nhà thầu trúng và bệnh viện trong tệp Excel.
 
 ## Phần 2. Nguyên lý hoạt động
-Ví dụ minh họa với mặt hàng găng tay y tế tại ba bệnh viện ở Đồng Nai
+Người dùng thiết lập một lần, tiện ích tự động thực hiện các bước còn lại mỗi ngày
 
-- Khai báo
-  Người dùng chọn bệnh viện và nhập từ khóa mặt hàng, thực hiện một lần.
-- Tra cứu và tải
-  Mỗi ngày, tiện ích mở muasamcong, tìm theo tên bệnh viện và tải tài liệu của từng gói thầu.
-- Lưu trữ
-  Tài liệu được sắp xếp theo bệnh viện và gói thầu, trên máy tính và Google Drive.
+### Bước 2.1. Người dùng thiết lập một lần
+1. Chọn bệnh viện, nhập từ khóa mặt hàng và đặt giờ chạy hằng ngày.
+
+### Bước 2.2. Tiện ích tự tra cứu
+1. Đến giờ đã đặt, tiện ích tự khởi động, không cần người dùng thao tác.
+2. Tiện ích tự mở muasamcong, nhập tên từng bệnh viện và tìm gói thầu.
+
+### Bước 2.3. Tiện ích tự tải tài liệu
+1. Tiện ích mở từng gói thầu, lần lượt vào các thẻ và tải tài liệu đã công bố.
+
+### Bước 2.4. Tiện ích tự xử lý dữ liệu
+1. Tiện ích đặt lại tên tệp, đối chiếu gói thầu với mặt hàng đã khai báo và cập nhật giai đoạn của gói thầu.
+
+### Bước 2.5. Tiện ích tự lưu trữ
+1. Tệp được xếp theo bệnh viện và gói thầu, lưu trên máy tính và chuyển lên Google Drive.
+2. Người dùng mở AFB để xem danh sách gói thầu và hồ sơ đã tải.
+3. Quy trình lặp lại vào ngày hôm sau.
 
 ## Phần 3. Tài liệu tải được
 Theo từng giai đoạn của gói thầu, từ kế hoạch đến kết quả

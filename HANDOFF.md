@@ -40,6 +40,7 @@ Cập nhật: 23/12/2026. Tài khoản / phiên sau đọc file này để làm 
 - Ảnh app: `xvfb-run -a node _src/tien-ich/chup.cjs` rồi `python3 _src/tien-ich/nen.py` (dữ liệu minh hoạ). Cửa sổ Windows, Apps Script, Drive là hình vẽ lại.
 - Thử: `CANH=bv|lai|so|kq xvfb-run -a node _src/test/ext.cjs` (muasamcong giả lập; `EXT=` để thử bản giải nén từ zip; `REAL=1 BV="…"` để thử trang thật).
 - Đã thử trên muasamcong thật (23/12/2026, môi trường đám mây "How-to-build-app" có mở muasamcong + thư viện của trang): tìm theo tên bệnh viện, liệt kê gói theo bước, PDF thông báo, làm rõ, biên bản mở thầu, Excel kết quả đều chạy. Gói chào giá trực tuyến rút gọn (`bidForm=CGTT…`): nút Tải TBMT của trang không ra tệp ⇒ lưu nội dung dạng chữ. CHƯA thử: hàng hóa trúng thầu theo từ khoá (cần đăng nhập nhà thầu), VNeGP Agent thật (Windows), Apps Script trên tài khoản Google thật.
+- Sơ đồ vòng tự động (tra cứu, tải, xử lý, lưu trữ) là hàm `sodo()` trong `hd-man.js`, dùng chung cho bìa, Phần 2 và ảnh Facebook. Màn hình do tiện ích tự làm (`bt`, `z1`…, `r1`, `r2`, xem `laBot`) có nhãn "AFB tự động thực hiện" và con trỏ gắn nhãn AFB. `s3`, `s4` chụp muasamcong thật bằng `chup-msc.cjs`, số liệu gói thay bằng ví dụ găng tay.
 - `SOI=1` in các lệnh trang gọi; `LIET=1` chỉ rà, không tải. Danh mục `csyt.js` từ OpenStreetMap, có thể lẫn vài cơ sở tư.
 
 ## 1. Đã xong

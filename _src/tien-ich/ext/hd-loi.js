@@ -2,17 +2,27 @@
    P: phần; b: bước; tt: thao tác [câu chữ, cảnh, cảnh…]; ly: lưu ý.
    Cảnh = [màn hình, chỗ thao tác, việc làm, chữ gõ / danh sách chọn]; việc: bam kep phai go dan chon khoanh; không có chỗ ⇒ nhìn toàn màn hình. */
 const LV = 'Bệnh viện Đa khoa khu vực Long Khánh', GOI = 'IB2600000001 - Mua găng tay y tế năm 2026';
-const BIA = { tren: 'AFB · Application for Business', ten: 'Tải hồ sơ thầu bệnh viện công', mota: 'Tài liệu hướng dẫn cài đặt và sử dụng tiện ích trên trình duyệt Chrome', nut: 'Xem hướng dẫn', nut2: 'Tải bộ cài đặt' };
+const BIA = { tren: 'AFB · Application for Business', ten: 'Tải hồ sơ thầu bệnh viện công', mota: 'Tiện ích Chrome tự động tra cứu, tải, xử lý và lưu hồ sơ mỗi ngày', nut: 'Xem hướng dẫn', nut2: 'Tải bộ cài đặt' };
 const P = [
 { id: 'cong-dung', ten: 'Công dụng', mota: 'Tiện ích dành cho đơn vị kinh doanh thiết bị, vật tư y tế tham gia đấu thầu tại cơ sở y tế công lập', loai: 'the', the: [
   ['bell', 'Theo dõi gói thầu mới', 'Tra cứu hằng ngày các bệnh viện đã chọn và liệt kê gói thầu mới đăng tải.'],
   ['file-text', 'Chuẩn bị hồ sơ dự thầu', 'Tập hợp thông báo mời thầu, hồ sơ mời thầu và nội dung làm rõ vào một thư mục.'],
   ['gavel', 'Theo dõi kết quả mở thầu', 'Tải biên bản mở thầu và danh sách nhà thầu tham dự khi được công bố.'],
   ['trophy', 'Tra cứu hàng hóa trúng thầu', 'Tổng hợp tên hàng, hãng sản xuất, nhà thầu trúng và bệnh viện trong tệp Excel.']] },
-{ id: 'nguyen-ly', ten: 'Nguyên lý hoạt động', mota: 'Ví dụ minh họa với mặt hàng găng tay y tế tại ba bệnh viện ở Đồng Nai', loai: 'luong', luong: [
-  ['Khai báo', 'Người dùng chọn bệnh viện và nhập từ khóa mặt hàng, thực hiện một lần.'],
-  ['Tra cứu và tải', 'Mỗi ngày, tiện ích mở muasamcong, tìm theo tên bệnh viện và tải tài liệu của từng gói thầu.'],
-  ['Lưu trữ', 'Tài liệu được sắp xếp theo bệnh viện và gói thầu, trên máy tính và Google Drive.']] },
+{ id: 'nguyen-ly', ten: 'Nguyên lý hoạt động', mota: 'Người dùng thiết lập một lần, tiện ích tự động thực hiện các bước còn lại mỗi ngày', b: [
+  { ten: 'Người dùng thiết lập một lần', tt: [
+    ['Chọn bệnh viện, nhập từ khóa mặt hàng và đặt giờ chạy hằng ngày.', ['b2', 'them', 'bam'], ['m2', 'kw', 'khoanh'], ['d0', 'gio', 'khoanh']]] },
+  { ten: 'Tiện ích tự tra cứu', tt: [
+    ['Đến giờ đã đặt, tiện ích tự khởi động, không cần người dùng thao tác.', ['bt'], ['bt', 'q1', 'nhin']],
+    ['Tiện ích tự mở muasamcong, nhập tên từng bệnh viện và tìm gói thầu.', ['z1', 'tim', 'go', LV], ['z1', 'nut', 'bam']]] },
+  { ten: 'Tiện ích tự tải tài liệu', tt: [
+    ['Tiện ích mở từng gói thầu, lần lượt vào các thẻ và tải tài liệu đã công bố.', ['z2', 'tbmt', 'bam'], ['z2', 'hsmt', 'bam'], ['z2', 'lamro', 'bam'], ['bt', 'q2', 'nhin', 4200]]] },
+  { ten: 'Tiện ích tự xử lý dữ liệu', tt: [
+    ['Tiện ích đặt lại tên tệp, đối chiếu gói thầu với mặt hàng đã khai báo và cập nhật giai đoạn của gói thầu.', ['bt', 'q3', 'nhin', 5200]]] },
+  { ten: 'Tiện ích tự lưu trữ', tt: [
+    ['Tệp được xếp theo bệnh viện và gói thầu, lưu trên máy tính và chuyển lên Google Drive.', ['bt', 'q4', 'nhin', 4600]],
+    ['Người dùng mở AFB để xem danh sách gói thầu và hồ sơ đã tải.', ['r4', 'hang', 'khoanh']],
+    ['Quy trình lặp lại vào ngày hôm sau.', ['bt', 'tam', 'nhin', 1800], ['bt']]] }] },
 { id: 'tai-lieu', ten: 'Tài liệu tải được', mota: 'Theo từng giai đoạn của gói thầu, từ kế hoạch đến kết quả', loai: 'sau', sau: [
   ['calendar-days', 'Kế hoạch lựa chọn nhà thầu', ['Kế hoạch (PDF)', '*Quyết định phê duyệt kế hoạch']], ['bell', 'Thông báo mời thầu', ['Thông báo (PDF hoặc dạng chữ)', '*Quyết định phê duyệt HSMT']],
   ['book-open', 'Hồ sơ mời thầu', ['*Các chương, yêu cầu kỹ thuật', '*Biểu mẫu dự thầu']], ['message-square-text', 'Làm rõ hồ sơ mời thầu', ['Nội dung hỏi và trả lời', '*Tệp trả lời đính kèm']],
@@ -63,8 +73,8 @@ const P = [
 { id: 'tai', ten: 'Tra cứu và tải hồ sơ', mota: 'Chạy ngay khi cần hoặc tự động theo lịch hằng ngày', b: [
   { ten: 'Thực hiện tra cứu', tt: [
     ['Mở mục Gói thầu và nhấp Rà soát và tải ngay.', ['d0', 'goi', 'bam'], ['r0', 'ra', 'bam']],
-    ['Tiện ích tra cứu lần lượt từng bệnh viện trên muasamcong.', ['r1', 'tt', 'khoanh'], ['s1', 'tim', 'khoanh']],
-    ['Với mỗi gói thầu, tiện ích mở từng thẻ và tải tài liệu đã được công bố.', ['s2', 'tbmt', 'bam'], ['s2', 'hsmt', 'bam'], ['s2', 'lamro', 'bam'], ['s2', 'mo', 'bam'], ['s2', 'kq', 'bam']],
+    ['Tiện ích tra cứu lần lượt từng bệnh viện trên muasamcong.', ['r1', 'tt', 'khoanh'], ['z1', 'tim', 'go', LV], ['z1', 'nut', 'bam']],
+    ['Với mỗi gói thầu, tiện ích mở từng thẻ và tải tài liệu đã được công bố.', ['z2', 'tbmt', 'bam'], ['z2', 'hsmt', 'bam'], ['z2', 'lamro', 'bam'], ['z3', 'mo', 'bam'], ['z3', 'kq', 'bam']],
     ['Theo dõi tiến độ trên bảng gói thầu.', ['r2', 'hang', 'khoanh'], ['r3', 'hang', 'khoanh'], ['r4']]],
     ly: 'Trong quá trình tra cứu, Chrome mở một cửa sổ thu nhỏ. Không đóng cửa sổ này, tiện ích tự đóng khi hoàn tất.' },
   { ten: 'Xem danh sách gói thầu', tt: [
@@ -77,7 +87,7 @@ const P = [
     ['Mở thư mục mang số và tên gói thầu.', ['k2', 'goi', 'kep']],
     ['Mở tài liệu cần xem.', ['k3', 'tep', 'khoanh'], ['k3', 'lr', 'kep']]] },
   { ten: 'Cập nhật hằng ngày', tt: [
-    ['Đến giờ đã hẹn, tiện ích tự tra cứu toàn bộ danh sách bệnh viện.', ['r1', 'tt', 'khoanh']],
+    ['Đến giờ đã hẹn, tiện ích tự tra cứu toàn bộ danh sách bệnh viện.', ['bt', 'tam', 'nhin', 1800], ['r1', 'tt', 'khoanh']],
     ['Khi gói thầu chuyển giai đoạn, trạng thái trên bảng được cập nhật.', ['r4', 'hang', 'khoanh'], ['r5', 'hang', 'khoanh']],
     ['Tài liệu mới được bổ sung vào đúng thư mục của gói thầu.', ['k3m', 'moi', 'khoanh']]] }] },
 { id: 'ket-qua', ten: 'Tải danh mục hàng hóa trúng thầu', mota: 'Tra cứu trên phạm vi cả nước theo từ khóa mặt hàng', b: [
