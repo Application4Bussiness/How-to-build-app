@@ -287,7 +287,7 @@ async function excels(c, sec, fixType) {
 async function pagePdf(c, sec, type, src) {
   if (!wants(c, sec)) return true;
   const t0 = Date.now();
-  let r = await P('pdfButton', src, 60000) || {};
+  let r = await P('pdfButton', src, c.chaogia ? 9000 : 60000) || {};
   if (r.none) return false;
   if (!r.b64) { const lk = await leak(t0); if (lk) r = lk; }
   if (!r.b64 || r.b64.length < 2000 || !r.b64.startsWith('JVBER')) { say('  · "' + (r.label || type) + '": chưa lấy được file PDF'); return false; }
@@ -376,7 +376,12 @@ async function doJob(it, agent, want) {
     const put = (k, v) => { if (v && !info.fields[k]) info.fields[k] = v; };
     put('Ngày đăng tải', pk.posted); put('Thời điểm đóng thầu', pk.close);
     if (!info.planNo) info.planNo = info.fields['Mã KHLCNT'] || '';
-    await pagePdf(c, 'tbmt', 'Thông báo mời thầu', '^Tải\\s*(TBMT|thông báo)');
+    // gói chào giá trực tuyến rút gọn: nút Tải TBMT của muasamcong không ra tệp ⇒ lưu nội dung thông báo dạng chữ
+    c.chaogia = /bidForm=CGTT/i.test(pk.url);
+    if (!(await pagePdf(c, 'tbmt', 'Thông báo mời thầu', '^Tải\\s*(TBMT|thông báo)')) && wants(c, 'tbmt')) {
+      const chu = gonChu(await P('chuTrang').catch(() => ''));
+      if (chu.length > 200) { c.files.push({ name: docName(c.no, 'Thông báo mời thầu', 'txt', c.used), b64: txt64('Thông báo mời thầu\r\n\r\n' + chu + '\r\n'), sec: 'tbmt', type: 'Thông báo mời thầu', mime: MIME.txt }); say('  ⬇ Thông báo mời thầu (dạng chữ)'); }
+    }
     await attachments(c, 'tbmt', '');
     if (wants(c, 'hsmt') && await P('clickTab', 'Hồ sơ mời thầu')) {
       if (!(await P('waitTdFile', 20000))) say('  · tab HSMT chưa hiện file');
@@ -418,12 +423,13 @@ async function doJob(it, agent, want) {
   await finishJob(it, c, info);
 }
 /* thẻ Làm rõ HSMT / Hội nghị tiền đấu thầu / Kiến nghị: chữ trên thẻ + tệp đính kèm */
+const gonChu = s => String(s || '').split(/\r?\n/).filter(x => x.trim() && !/^\d{1,2}:\d{2}:\d{2}( [AP]M)?$/.test(x.trim())).join('\r\n');   // bỏ dòng đồng hồ của trang
 async function lamRo(c, the) {
   await P('nenChu');
   if (!(await P('clickTab', the))) return;
   await sleep(1800);
-  const chu = await P('chuMoi') || '';
-  if (chu.length > 60 && !/^(không có dữ liệu|chưa có dữ liệu|no data)/i.test(chu)) {
+  const chu = gonChu(await P('chuMoi') || '');
+  if (chu.length > 60 && !(chu.length < 220 && /(không|chưa) có (nội dung|dữ liệu|thông tin|yêu cầu)/i.test(chu))) {
     c.files.push({ name: docName(c.no, the, 'txt', c.used), b64: txt64(the + '\r\n\r\n' + chu), sec: 'lamro', type: the, mime: MIME.txt }); say('  ⬇ ' + the);
   }
   await attachments(c, 'lamro', the);
@@ -520,10 +526,11 @@ async function timTin(q) {
   throw new Error(STOP ? 'Đã dừng' : loi);
 }
 const truong = kh => kh ? ['investorName', 'procuringEntityName'] : ['investorName'];
-/* gợi ý tên chủ đầu tư giống nhất với chữ đã nhập */
+/* gợi ý tên chủ đầu tư giống nhất với chữ đã nhập, chỉ lấy đơn vị y tế */
+const laYTe = n => /\b(benh vien|y te|vien|phong kham|suc khoe|kiem soat benh tat|dieu duong|phuc hoi chuc nang|truyen mau|y khoa|y duoc)\b/.test(norm(n)) && !/\bcong vien\b/.test(norm(n));
 function goiY(rows, chu, them) {
   const W = norm(chu).split(' '), M = new Map(them || []);
-  rows.forEach(x => { if (x.inv) { const k = x.code || norm(x.inv); if (!M.has(k)) M.set(k, { name: x.inv, code: x.code, prov: x.prov }); } });
+  rows.forEach(x => { if (x.inv && laYTe(x.inv)) { const k = x.code || norm(x.inv); if (!M.has(k)) M.set(k, { name: x.inv, code: x.code, prov: x.prov }); } });
   const d = c => { const w = norm(c.name).split(' '); return W.filter(x => w.includes(x)).length / Math.max(W.length, w.length); };
   return [...M.entries()].sort((a, b) => d(b[1]) - d(a[1]));
 }

@@ -133,12 +133,13 @@ function mayChu() {
     },
     async that() {
       const t = setInterval(() => ctx.pages().filter(p => /muasamcong/.test(p.url())).forEach(p => p.screenshot({ path: path.join(OUT, 'live_' + Date.now() + '.png') }).catch(() => {})), 15000);
-      await gui({ t: 'cf', v: { max: +(process.env.MAX || 2), lui: +(process.env.LUI || 30), noi: 'may' } });
+      if (process.env.SOI) ctx.on('page', g => { const w = x => console.log('    ' + new Date().toISOString().slice(14, 19) + ' ' + x); g.on('console', m => m.type() === 'error' && w('C ' + m.text().slice(0, 260))); g.on('pageerror', e => w('E ' + (e.stack || e.message).slice(0, 400))); g.on('response', r => /xhr|fetch/.test(r.request().resourceType()) && w(r.status() + ' ' + r.url().split('?')[0].slice(-90) + ' ' + (r.headers()['content-type'] || '') + ' ' + (r.headers()['content-length'] || ''))); });   // SOI=1: xem trang gọi gì
+      await gui({ t: 'cf', v: { max: +(process.env.MAX || 2), lui: +(process.env.LUI || 30), tuTai: !process.env.LIET, noi: 'may' } });
       for (const n of (process.env.BV || '').split(';').filter(Boolean)) await gui({ t: 'themBV', ds: [{ n, p: '' }] });
       if (process.env.NO) { await gui({ t: 'themSo', v: process.env.NO }); await gui({ t: 'tai' }); s = await cho(15 * 60e3); nk(s); }
       if (process.env.BV) { await gui({ t: 'ra' }); s = await cho(20 * 60e3); nk(s); }
       clearInterval(t); console.log(JSON.stringify(s.bv, null, 1)); console.log(Object.values(s.pk).map(p => [p.no, p.t, p.pub, p.close, p.st, p.note, p.name].join(' | ')).join('\n')); await xem('goi'); await chup('that');
-      ok(Object.values(s.pk).some(p => p.n > 1), 'có gói tải được tệp');
+      if (!process.env.LIET) ok(Object.values(s.pk).some(p => p.n > 1), 'có gói tải được tệp');
       for (const f of ls(DL)) { const h = fs.readFileSync(path.join(DL, f.split('  ')[0])); if (/\.pdf/.test(f)) ok(h.subarray(0, 4).toString('latin1') === '%PDF', 'PDF đọc được: ' + f); if (/\.txt/.test(f)) console.log('— ' + f + '\n' + h.toString('utf8').slice(0, 1500)); }
     }
   };

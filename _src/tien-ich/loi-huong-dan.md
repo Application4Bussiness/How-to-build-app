@@ -29,7 +29,7 @@ Theo từng giai đoạn của gói thầu, từ kế hoạch đến kết quả
 - Kế hoạch lựa chọn nhà thầu
   Kế hoạch (PDF); Quyết định phê duyệt kế hoạch (cần VNeGP Agent)
 - Thông báo mời thầu
-  Thông báo (PDF); Quyết định phê duyệt HSMT (cần VNeGP Agent)
+  Thông báo (PDF hoặc dạng chữ); Quyết định phê duyệt HSMT (cần VNeGP Agent)
 - Hồ sơ mời thầu
   Các chương, yêu cầu kỹ thuật (cần VNeGP Agent); Biểu mẫu dự thầu (cần VNeGP Agent)
 - Làm rõ hồ sơ mời thầu
@@ -186,7 +186,7 @@ Lưu ý. Có thể cài đặt sau. Tiện ích ghi nhận các tệp chưa tả
 Các tình huống thường gặp và cách khắc phục
 
 - Ứng dụng yêu cầu chọn lại tên bệnh viện
-  Tên trên muasamcong khác với danh mục. Chọn đúng tên trong các gợi ý, chỉ thực hiện một lần.
+  Tên trên muasamcong khác với danh mục, thường do đơn vị đổi tên hoặc sáp nhập. Chọn đúng tên trong các gợi ý, chỉ thực hiện một lần.
 - Không tìm thấy bệnh viện
   Nhập tên, nhấp Tìm tên này trên muasamcong, sau đó nhấp Thêm.
 - Gói thầu báo còn thiếu tệp

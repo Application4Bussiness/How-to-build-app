@@ -14,7 +14,7 @@ const P = [
   ['Tra cứu và tải', 'Mỗi ngày, tiện ích mở muasamcong, tìm theo tên bệnh viện và tải tài liệu của từng gói thầu.'],
   ['Lưu trữ', 'Tài liệu được sắp xếp theo bệnh viện và gói thầu, trên máy tính và Google Drive.']] },
 { id: 'tai-lieu', ten: 'Tài liệu tải được', mota: 'Theo từng giai đoạn của gói thầu, từ kế hoạch đến kết quả', loai: 'sau', sau: [
-  ['calendar-days', 'Kế hoạch lựa chọn nhà thầu', ['Kế hoạch (PDF)', '*Quyết định phê duyệt kế hoạch']], ['bell', 'Thông báo mời thầu', ['Thông báo (PDF)', '*Quyết định phê duyệt HSMT']],
+  ['calendar-days', 'Kế hoạch lựa chọn nhà thầu', ['Kế hoạch (PDF)', '*Quyết định phê duyệt kế hoạch']], ['bell', 'Thông báo mời thầu', ['Thông báo (PDF hoặc dạng chữ)', '*Quyết định phê duyệt HSMT']],
   ['book-open', 'Hồ sơ mời thầu', ['*Các chương, yêu cầu kỹ thuật', '*Biểu mẫu dự thầu']], ['message-square-text', 'Làm rõ hồ sơ mời thầu', ['Nội dung hỏi và trả lời', '*Tệp trả lời đính kèm']],
   ['gavel', 'Mở thầu', ['Biên bản mở thầu (PDF)', 'Nhà thầu tham dự (Excel)']], ['trophy', 'Kết quả lựa chọn nhà thầu', ['Hàng hóa trúng thầu (Excel)', '*Báo cáo đánh giá, quyết định']]],
   ghi: ['Tải được ngay sau khi cài đặt', 'Cần cài thêm VNeGP Agent trên Windows'] },
@@ -128,7 +128,7 @@ const P = [
     ['Nhấp Rà soát và tải ngay để tải các tệp còn thiếu.', ['d0', 'ra', 'bam'], ['r3', 'hang', 'khoanh']]],
     ly: 'Có thể cài đặt sau. Tiện ích ghi nhận các tệp chưa tải được và tải bổ sung khi VNeGP Agent hoạt động.' }] },
 { id: 'hoi-dap', ten: 'Xử lý sự cố', mota: 'Các tình huống thường gặp và cách khắc phục', loai: 'the', the: [
-  ['hospital', 'Ứng dụng yêu cầu chọn lại tên bệnh viện', 'Tên trên muasamcong khác với danh mục. Chọn đúng tên trong các gợi ý, chỉ thực hiện một lần.'],
+  ['hospital', 'Ứng dụng yêu cầu chọn lại tên bệnh viện', 'Tên trên muasamcong khác với danh mục, thường do đơn vị đổi tên hoặc sáp nhập. Chọn đúng tên trong các gợi ý, chỉ thực hiện một lần.'],
   ['search', 'Không tìm thấy bệnh viện', 'Nhập tên, nhấp Tìm tên này trên muasamcong, sau đó nhấp Thêm.'],
   ['file-text', 'Gói thầu báo còn thiếu tệp', 'Mở VNeGP Agent, sau đó nhấp Rà soát và tải ngay.'],
   ['clock', 'Tiện ích chưa chạy theo lịch', 'Kiểm tra Chrome đang mở, mục Tự rà mỗi ngày đã được đánh dấu và đã qua giờ hẹn.'],

@@ -230,6 +230,8 @@
   const dong = () => document.body.innerText.split('\n').map(s => s.replace(/\s+/g, ' ').trim()).filter(Boolean);
   W.nenChu = () => { W.nen = new Set(dong()); return { ok: 1 }; };
   W.chuMoi = () => dong().filter(s => !W.nen.has(s)).join('\r\n').slice(0, 60000);
+  /* phần nội dung thông báo: từ Thông tin cơ bản tới trước nút Quay trở lại cuối trang */
+  W.chuTrang = () => { const L = dong(), a = L.indexOf('Thông tin cơ bản'); if (a < 0) return ''; const z = L.findIndex((x, i) => i > a && /^(Quay trở lại|Các trang liên quan)$/.test(x)); return L.slice(a, z < 0 ? undefined : z).join('\r\n').slice(0, 60000); };
   W.srchDbg = () => ({ n: W.srch.length, allF: !!W.allF, last: W.srch.slice(-3).map(x => x.u.slice(0, 80) + ' | ' + x.body.slice(0, 400) + ' ⇒ ' + JSON.stringify(((x.j || {}).page || {}).totalElements)), info: W.info() });
 
   W.clickTab = async text => {
