@@ -2,10 +2,10 @@
    P: phần; b: bước; tt: thao tác [câu chữ, cảnh, cảnh…]; ly: lưu ý.
    Cảnh = [màn hình, chỗ thao tác, việc làm, chữ gõ / danh sách chọn]; việc: bam kep phai go dan chon khoanh; không có chỗ ⇒ nhìn toàn màn hình. */
 const LV = 'Bệnh viện Đa khoa khu vực Long Khánh', GOI = 'IB2600000001 - Mua găng tay y tế năm 2026';
-const BIA = { tren: 'AFB · Application for Business', ten: 'Tải hồ sơ thầu bệnh viện công', mota: 'Tiện ích Chrome tự động tra cứu, tải, xử lý và lưu hồ sơ mỗi ngày', nut: 'Xem hướng dẫn', nut2: 'Tải bộ cài đặt' };
+const BIA = { tren: 'AFB · Application for Business', ten: 'Tải hồ sơ thầu bệnh viện công', mota: 'Tiện ích Chrome tự động tra cứu, tải, lưu hồ sơ và gửi báo cáo email mỗi ngày', nut: 'Xem hướng dẫn', nut2: 'Tải bộ cài đặt' };
 const P = [
 { id: 'cong-dung', ten: 'Công dụng', mota: 'Tiện ích dành cho đơn vị kinh doanh thiết bị, vật tư y tế tham gia đấu thầu tại cơ sở y tế công lập', loai: 'the', the: [
-  ['bell', 'Theo dõi gói thầu mới', 'Tra cứu hằng ngày các bệnh viện đã chọn và liệt kê gói thầu mới đăng tải.'],
+  ['bell', 'Theo dõi gói thầu mới', 'Tra cứu hằng ngày các bệnh viện đã chọn, thông báo trên máy tính và gửi báo cáo qua email khi có gói thầu mới.'],
   ['file-text', 'Chuẩn bị hồ sơ dự thầu', 'Tập hợp thông báo mời thầu, hồ sơ mời thầu và nội dung làm rõ vào một thư mục.'],
   ['gavel', 'Theo dõi kết quả mở thầu', 'Tải biên bản mở thầu và danh sách nhà thầu tham dự khi được công bố.'],
   ['trophy', 'Tra cứu hàng hóa trúng thầu', 'Tổng hợp tên hàng, hãng sản xuất, nhà thầu trúng và bệnh viện trong tệp Excel.']] },
@@ -19,8 +19,9 @@ const P = [
     ['Tiện ích mở từng gói thầu, lần lượt vào các thẻ và tải tài liệu đã công bố.', ['z2', 'tbmt', 'bam'], ['z2', 'hsmt', 'bam'], ['z2', 'lamro', 'bam'], ['z3', 'mo', 'bam'], ['z3', 'kq', 'bam'], ['bt', 'q2', 'nhin', 4200]]] },
   { ten: 'Tiện ích tự xử lý dữ liệu', tt: [
     ['Tiện ích đặt lại tên tệp, đối chiếu gói thầu với mặt hàng đã khai báo và cập nhật giai đoạn của gói thầu.', ['bt', 'q3', 'nhin', 5200]]] },
-  { ten: 'Tiện ích tự lưu trữ', tt: [
+  { ten: 'Tiện ích tự lưu trữ và báo cáo', tt: [
     ['Tệp được xếp theo bệnh viện và gói thầu, lưu trên máy tính và chuyển lên Google Drive.', ['bt', 'q4', 'nhin', 4600]],
+    ['Khi có thông tin mới, tiện ích hiển thị thông báo trên máy tính và gửi báo cáo qua email.', ['n0'], ['h0']],
     ['Người dùng mở AFB để xem danh sách gói thầu và hồ sơ đã tải.', ['r4', 'hang', 'khoanh']],
     ['Quy trình lặp lại vào ngày hôm sau.', ['bt', 'tam', 'nhin', 1800], ['bt']]] }] },
 { id: 'tai-lieu', ten: 'Tài liệu tải được', mota: 'Theo từng giai đoạn của gói thầu, từ kế hoạch đến kết quả', loai: 'sau', sau: [
@@ -88,8 +89,10 @@ const P = [
     ['Mở tài liệu cần xem.', ['k3', 'tep', 'khoanh'], ['k3', 'lr', 'kep']]] },
   { ten: 'Cập nhật hằng ngày', tt: [
     ['Đến giờ đã hẹn, tiện ích tự tra cứu toàn bộ danh sách bệnh viện.', ['bt', 'tam', 'nhin', 1800], ['r1', 'tt', 'khoanh']],
+    ['Khi có gói thầu mới hoặc bước mới, thông báo hiển thị ở góc màn hình. Nhấp thông báo để mở danh sách gói thầu.', ['n0'], ['n1', 'tin', 'bam'], ['r4', 'hang', 'khoanh']],
     ['Khi gói thầu chuyển giai đoạn, trạng thái trên bảng được cập nhật.', ['r4', 'hang', 'khoanh'], ['r5', 'hang', 'khoanh']],
-    ['Tài liệu mới được bổ sung vào đúng thư mục của gói thầu.', ['k3m', 'moi', 'khoanh']]] }] },
+    ['Tài liệu mới được bổ sung vào đúng thư mục của gói thầu.', ['k3m', 'moi', 'khoanh']]],
+    ly: 'Nếu không thấy thông báo, kiểm tra Windows đã cho phép Google Chrome gửi thông báo.' }] },
 { id: 'ket-qua', ten: 'Tải danh mục hàng hóa trúng thầu', mota: 'Tra cứu trên phạm vi cả nước theo từ khóa mặt hàng', b: [
   { ten: 'Đăng nhập muasamcong', tt: [
     ['Tại mục Mặt hàng, nhấp Đăng nhập muasamcong.', ['m2', 'login', 'bam']],
@@ -103,7 +106,7 @@ const P = [
     ['Trong thư mục Ho so thau, mở thư mục Ket qua trung thau.', ['k1', 'kq', 'kep']],
     ['Mở tệp Excel theo từ khóa đã chọn.', ['k4', 'xl', 'kep']],
     ['Lọc theo tên hàng, hãng sản xuất, nhà thầu hoặc bệnh viện.', ['x1', 'dau', 'khoanh'], ['x1']]] }] },
-{ id: 'drive', ten: 'Kết nối Google Drive', mota: 'Thực hiện một lần, khoảng 5 phút, bằng tài khoản Google của người dùng', b: [
+{ id: 'drive', ten: 'Kết nối Google Drive', mota: 'Dùng để lưu hồ sơ và gửi báo cáo email, thực hiện một lần, khoảng 5 phút', b: [
   { ten: 'Sao chép mã kết nối', tt: [
     ['Tại mục Cài đặt, Google Drive, nhấp Sao chép mã.', ['d0', 'copy', 'bam'], ['d1', 'copy', 'khoanh']],
     ['Nhấp liên kết script.google.com và đăng nhập tài khoản Google.', ['d1', 'lk', 'bam']]],
@@ -122,13 +125,32 @@ const P = [
     ['Nhấp Ủy quyền truy cập (Authorize access) và chọn tài khoản Google.', ['a10', 'uq', 'bam'], ['a11', 'tk', 'bam']],
     ['Tại màn hình cảnh báo, nhấp Nâng cao (Advanced), sau đó nhấp Chuyển tới dự án.', ['a12', 'nc', 'bam'], ['a13', 'ct', 'bam']],
     ['Nhấp Cho phép (Allow).', ['a14', 'cp', 'bam']]],
-    ly: 'Google hiển thị cảnh báo vì mã do chính người dùng tạo. Quyền này cho phép mã tạo thư mục và tệp trong Google Drive của người dùng.' },
+    ly: 'Google hiển thị cảnh báo vì mã do chính người dùng tạo. Hai quyền này dùng để lưu tệp vào Google Drive và gửi báo cáo email của chính người dùng.' },
   { ten: 'Hoàn tất kết nối', tt: [
     ['Sao chép URL ứng dụng web, địa chỉ kết thúc bằng /exec.', ['a15', 'sc', 'bam']],
     ['Quay lại ứng dụng, dán URL vào ô bên dưới mục Nối Google Drive.', ['d0', 'url', 'dan', 'https://script.google.com/macros/s/AKfycb…/exec']],
     ['Nhấp Kiểm tra và nối, chờ thông báo Đã nối.', ['d2', 'nut', 'bam'], ['d3', 'bao', 'khoanh']],
     ['Chọn nơi lưu hồ sơ là Máy tính và Google Drive, hoặc Chỉ Google Drive.', ['d3', 'noi', 'khoanh']],
     ['Mở Google Drive và kiểm tra thư mục Ho so thau.', ['dr', 'hs', 'khoanh']]] }] },
+{ id: 'bao-cao', ten: 'Nhận báo cáo qua email', mota: 'Tiện ích lập báo cáo sau mỗi lượt rà soát và gửi bằng tài khoản Google của người dùng', b: [
+  { ten: 'Khai báo người nhận', tt: [
+    ['Mở mục Báo cáo email.', ['d3', 'em', 'bam']],
+    ['Nhập email người nhận và người nhận đồng gửi (CC). Nhiều địa chỉ cách nhau bằng dấu phẩy.', ['e0', 'to', 'go', 'dauthau@example.com'], ['e0', 'cc', 'go', 'truongphong@example.com']],
+    ['Chọn tần suất hằng ngày hoặc hằng tuần.', ['e0', 'lich', 'khoanh']]],
+    ly: 'Cần hoàn tất Phần 8 trước. Nếu đã nối Google Drive từ phiên bản cũ, sao chép lại mã, dán đè, sau đó chọn Triển khai, Quản lý các lần triển khai, Chỉnh sửa, Phiên bản mới.' },
+  { ten: 'Chọn thông tin và địa bàn', tt: [
+    ['Đánh dấu loại thông tin cần nhận.', ['e0', 'loai', 'khoanh']],
+    ['Chọn vùng hoặc tỉnh, thành phố cần báo cáo. Có thể chọn nhiều địa bàn.', ['e1', 'tinh', 'chon', ['Cả vùng Đông Nam Bộ', 'Hồ Chí Minh', 'Đồng Nai*', 'Tây Ninh']], ['e2', 'chip', 'khoanh']],
+    ['Nếu chỉ quan tâm mặt hàng đã khai báo, đánh dấu Chỉ gồm gói khớp mặt hàng của tôi.', ['e2', 'hop', 'khoanh']]],
+    ly: 'Báo cáo gồm các bệnh viện đang theo dõi trong địa bàn. Để bao quát hơn, nhấp Theo dõi thêm bệnh viện trong địa bàn.' },
+  { ten: 'Gửi thử và bật tự động', tt: [
+    ['Nhấp Gửi thử báo cáo và chờ dòng xác nhận.', ['e2', 'gui', 'bam'], ['e3', 'bao', 'khoanh']],
+    ['Đánh dấu Tự gửi báo cáo sau lượt rà soát hằng ngày.', ['e4', 'bat', 'khoanh']]] },
+  { ten: 'Đọc báo cáo', tt: [
+    ['Sau lượt rà soát, tiện ích tự lập và gửi báo cáo tới hộp thư.', ['bt', 'tam', 'nhin', 1800], ['h0']],
+    ['Mở email để xem số lượng gói thầu theo từng loại thông tin.', ['h1', 'thu', 'bam'], ['h2', 'dem', 'khoanh']],
+    ['Mỗi gói thầu có giá, thời điểm đóng thầu hoặc nhà thầu trúng. Nhấp tên gói để mở trang muasamcong, nhấp số tệp để mở hồ sơ trên Google Drive.', ['h2', 'goi', 'khoanh'], ['h2', 'hs', 'bam']]],
+    ly: 'Báo cáo lập theo quy tắc cố định từ thông tin công khai, không dùng dịch vụ AI và không phát sinh chi phí API.' }] },
 { id: 'agent', ten: 'Cài đặt VNeGP Agent', mota: 'Áp dụng khi cần tải hồ sơ mời thầu và các quyết định, chỉ dùng trên Windows', b: [
   { ten: 'Cài đặt phần mềm', tt: [
     ['Truy cập muasamcong.mof.gov.vn, tìm và tải bộ cài VNeGP Agent do Hệ thống mạng đấu thầu quốc gia cung cấp.', ['s1']],
@@ -143,9 +165,11 @@ const P = [
   ['file-text', 'Gói thầu báo còn thiếu tệp', 'Mở VNeGP Agent, sau đó nhấp Rà soát và tải ngay.'],
   ['clock', 'Tiện ích chưa chạy theo lịch', 'Kiểm tra Chrome đang mở, mục Tự rà mỗi ngày đã được đánh dấu và đã qua giờ hẹn.'],
   ['cloud', 'Google Drive không nhận tệp', 'Kiểm tra quyền truy cập đã chọn là Bất kỳ ai. Nếu tài khoản công ty bị giới hạn, sử dụng Gmail cá nhân.'],
+  ['mail', 'Chưa nhận được báo cáo email', 'Mở mục Báo cáo email và xem dòng trạng thái, sau đó nhấp Gửi thử báo cáo. Kiểm tra cả thư mục Thư rác.'],
+  ['package', 'Cập nhật phiên bản tiện ích', 'Giải nén bộ mới đè lên thư mục cũ, mở chrome://extensions và nhấp biểu tượng tải lại. Danh sách theo dõi được giữ nguyên.'],
   ['refresh-cw', 'muasamcong phản hồi chậm hoặc bảo trì', 'Tiện ích tự thử lại ba lần. Nhấp Rà soát và tải ngay khi trang hoạt động trở lại.']] },
 { id: 'du-lieu', ten: 'Bảo mật và phạm vi sử dụng', mota: 'Dữ liệu do người dùng quản lý', loai: 'the', the: [
-  ['shield-check', 'Không truyền dữ liệu về AFB', 'Danh sách bệnh viện, mặt hàng và hồ sơ chỉ lưu trên máy tính và Google Drive của người dùng.'],
+  ['shield-check', 'Không truyền dữ liệu về AFB', 'Dữ liệu chỉ lưu trên máy tính và Google Drive của người dùng. Báo cáo gửi từ tài khoản Google của người dùng.'],
   ['lock-keyhole', 'Không yêu cầu tài khoản AFB', 'Người dùng chỉ đăng nhập muasamcong khi tải danh mục hàng hóa trúng thầu.'],
   ['cloud', 'Giới hạn dung lượng Google Drive', 'Tệp lớn hơn 34 MB được lưu trên máy tính do giới hạn của Google.'],
   ['globe', 'Nguồn dữ liệu', 'Tiện ích độc lập, không thuộc Hệ thống mạng đấu thầu quốc gia. Danh mục cơ sở y tế từ OpenStreetMap, giấy phép ODbL.']] }

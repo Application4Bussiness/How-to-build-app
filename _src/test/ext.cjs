@@ -1,9 +1,9 @@
 // Thử tiện ích AFB Tải hồ sơ thầu.
-//   Trang giả (máy chủ HTTPS cục bộ):  xvfb-run -a node _src/test/ext.cjs            CANH=bv|lai|so|kq để chạy riêng 1 cảnh
+//   Trang giả (máy chủ HTTPS cục bộ):  xvfb-run -a node _src/test/ext.cjs            CANH=bv|lai|so|kq|mail để chạy riêng 1 cảnh
 //   muasamcong thật:                   REAL=1 BV="Bệnh viện …" NO="IB… PL…" xvfb-run -a node _src/test/ext.cjs
 const { chromium } = require('playwright');
 const http = require('http'), https = require('https'), fs = require('fs'), path = require('path'), os = require('os'), { spawn, execFileSync } = require('child_process');
-const EXT = process.env.EXT || path.resolve(__dirname, '../tien-ich/ext'), REAL = !!process.env.REAL, CANH = (process.env.CANH || (REAL ? 'that' : 'bv,lai,so,kq')).split(',');
+const EXT = process.env.EXT || path.resolve(__dirname, '../tien-ich/ext'), REAL = !!process.env.REAL, CANH = (process.env.CANH || (REAL ? 'that' : 'bv,lai,so,kq,mail')).split(',');
 const TMP = fs.mkdtempSync(path.join(os.tmpdir(), 'afb-')), DL = path.join(TMP, 'dl'), PF = path.join(TMP, 'pf'), OUT = process.env.OUT || path.join(TMP, 'out');
 for (const d of [OUT, DL, path.join(PF, 'Default')]) fs.mkdirSync(d, { recursive: true });
 fs.writeFileSync(path.join(PF, 'Default/Preferences'), JSON.stringify({ download: { default_directory: DL, prompt_for_download: false }, extensions: { ui: { developer_mode: true } } }));
@@ -21,7 +21,7 @@ const iA = [A, 'vn0000000001'], iB = [B, 'vn0000000002'], iD = ['Bệnh viện D
 let TB = [tb('IB2600000001', iA, 'Mua găng tay y tế năm 2026', -5, 9, 0, 480e6), tb('IB2600000003', iA, 'Mua vật tư y tế tiêu hao năm 2026', -16, -2, 0, 1250e6), tb('IB2600000004', iA, 'Mua bơm tiêm, dây truyền dịch năm 2026', -70, -50, -3, 630e6),
   tb('IB2600000005', iA, 'Mua hóa chất xét nghiệm năm 2025', -300, -280, 0, 900e6), tb('IB2600000006', iB, 'Mua phim khô y tế năm 2026', -8, 6, 0, 210e6), tb('IB2600000007', iD, 'Mua găng tay, khẩu trang năm 2026', -4, 10, 0, 150e6)];
 const KH = [{ id: 'PL2600000002', type: 'es-plan-project-p', planNo: 'PL2600000002', planVersion: '00', name: 'Kế hoạch lựa chọn nhà thầu mua vật tư y tế năm 2026', investorName: A, investorCode: iA[1], publicDate: ngay(-20), investTotal: 2360e6, locations: [{ provName: 'Đồng Nai' }] }];
-const TIM = [], KQ = [], DRV = [];
+const TIM = [], KQ = [], DRV = [], THU = []; let CHAN = '';
 function tim(q) {
   const f = q.query[0], w = f.keyWord.toLowerCase(), t = (f.filters.find(x => x.fieldName === 'type') || { fieldValues: ['es-notify-contractor'] }).fieldValues[0]; TIM.push(f.keyWord + '|' + f.matchFields.join() + '|' + t);
   const L = /plan/.test(t) || /^pl/.test(w) ? KH : TB, g = x => [].concat(x).join(' ').toLowerCase();
@@ -48,9 +48,9 @@ function drive() {
   const it = a => { let i = 0; return { hasNext: () => i < a.length, next: () => a[i++] }; };
   const bc = n => ({ getUrl: () => 'https://drive.google.com/drive/folders/minhhoa', getFoldersByName: t => it(n.con.filter(c => c.ten === t).map(bc)), createFolder: t => { const c = nd(t, n); n.con.push(c); return bc(c); },
     getFilesByName: t => it(n.tep.filter(f => f.ten === t).map(f => ({ getId: () => f.id, setTrashed: () => { n.tep = n.tep.filter(x => x !== f); } }))), createFile: b => { const f = Object.assign({ id: Math.random() }, b); n.tep.push(f); return { getId: () => f.id, getUrl: () => 'u' }; } });
-  const env = { DriveApp: { getRootFolder: () => bc(root) }, LockService: { getScriptLock: () => ({ waitLock() {}, releaseLock() {} }) }, ContentService: { MimeType: { JSON: 1 }, createTextOutput: t => ({ setMimeType: () => t }) },
+  const nho = {}, env = { MailApp: { sendEmail: m => { if (CHAN) throw new Error(CHAN); THU.push(m); } }, CacheService: { getScriptCache: () => ({ get: k => nho[k] || null, put: (k, v) => { nho[k] = v; } }) }, DriveApp: { getRootFolder: () => bc(root) }, LockService: { getScriptLock: () => ({ waitLock() {}, releaseLock() {} }) }, ContentService: { MimeType: { JSON: 1 }, createTextOutput: t => ({ setMimeType: () => t }) },
     Utilities: { base64Decode: s => Buffer.from(s, 'base64'), newBlob: (b, m, ten) => ({ b, m, ten }) } };
-  return { root, goi: (khoa, body) => { const ma = new Function(fs.readFileSync(path.join(EXT, 'drive.js'), 'utf8') + ';return MA_DRIVE')().replace('__KHOA__', khoa); return new Function(...Object.keys(env), ma + ';return doPost')(...Object.values(env))({ postData: { contents: body } }); } };
+  return { root, xoaNho: () => { for (const k in nho) delete nho[k]; }, goi: (khoa, body) => { const ma = new Function(fs.readFileSync(path.join(EXT, 'drive.js'), 'utf8') + ';return MA_DRIVE')().replace('__KHOA__', khoa); return new Function(...Object.keys(env), ma + ';return doPost')(...Object.values(env))({ postData: { contents: body } }); } };
 }
 const G = drive(); let KHOA = '';
 function mayChu() {
@@ -130,6 +130,34 @@ function mayChu() {
       await xem('mh'); await pp.fill('#kw', 'kim luồn\ngăng tay'); await pp.fill('#tu', '2026-01-01'); await pp.fill('#den', '2026-06-30'); await pp.click('#taikq'); s = await cho(120e3); nk(s); await chup('mh');
       ok(KQ.length === 4 && /"keyWord":"kim luồn"/.test(KQ[0]) && /2026-01-01T/.test(KQ[0]) && /2026-06-30T/.test(KQ[1]), '2 từ khoá × 2 khoảng ngày'); ok(/8 dòng kết quả trong 4 tệp/.test(s.st.msg), 'đếm đúng dòng và tệp: ' + s.st.msg);
       ok(ls(DL).filter(f => /Ket qua trung thau/.test(f)).length === 4, '4 tệp Excel');
+    },
+    async mail() {   // thông báo trên máy + báo cáo email
+      const w = find(), mo = () => w.evaluate(() => { TB_ = []; chrome.notifications.create = async o => { TB_.push(o); }; }); await w.evaluate(() => { self.TB_ = []; }); await mo();
+      await gui({ t: 'themBV', ds: [{ n: A, p: 'Đồng Nai' }, { n: B, p: 'Đồng Nai' }, { n: 'Bệnh viện Mẫu', p: 'Tây Ninh' }] }); await gui({ t: 'cf', v: { want: ['tbmt'], kw: ['găng tay'], gio: 0 } });
+      await w.evaluate(([iA, iB]) => { Object.assign(BV[0], { code: iA[1], name: iA[0] }); Object.assign(BV[1], { code: iB[1], name: iB[0] }); BV[2].st = 'chonten'; }, [iA, iB]);
+      const den = f => pp.waitForFunction(f, null, { timeout: 8000 }).then(() => true, () => false);
+      await xem('em'); await pp.waitForTimeout(500); await pp.click('#e-bat'); ok(await den(() => !document.querySelector('#e-bat').checked && /người nhận/.test(document.querySelector('#e-bao').textContent)), 'chưa nhập người nhận ⇒ không bật');
+      await pp.fill('#e-to', 'dauthau@example.com, sai'); await pp.click('#e-gui'); ok(await den(() => /chưa đúng: sai/.test(document.querySelector('#e-bao').textContent)), 'địa chỉ sai ⇒ báo đúng địa chỉ');
+      await pp.fill('#e-to', 'dauthau@example.com; kinhdoanh@example.com'); await pp.fill('#e-cc', 'truongphong@example.com'); await pp.click('#e-bat'); ok(await den(() => !document.querySelector('#e-bat').checked && /tài khoản Google/.test(document.querySelector('#e-bao').textContent)), 'chưa nối Google ⇒ không bật');
+      await gui({ t: 'cf', v: { drive: 'https://script.google.com/macros/s/AKmau/exec', noi: 'ca2' } }); await pp.waitForTimeout(400); await pp.click('#e-bat'); await pp.waitForTimeout(700); s = await kho(); ok(s.cf.mail.bat && s.cf.auto && s.cf.mail.cc === 'truongphong@example.com', 'bật báo cáo ⇒ bật luôn tự rà');
+      await pp.selectOption('#e-tinh', 'Đồng Nai'); await pp.waitForTimeout(500); ok(/2 bệnh viện/.test(await pp.textContent('#e-bv')) && await pp.isVisible('#e-them'), 'địa bàn Đồng Nai: 2 bệnh viện, gợi ý thêm');
+      await w.evaluate(() => { henGio(); }); await pp.waitForTimeout(500); s = await cho(200e3); nk(s); const m = THU[0] || {};
+      ok(THU.length === 1 && m.to === 'dauthau@example.com,kinhdoanh@example.com' && m.cc === 'truongphong@example.com', 'rà xong ⇒ tự gửi 1 email đúng người nhận, CC'); ok(/Báo cáo gói thầu ngày/.test(m.subject) && /IB2600000001/.test(m.htmlBody) && /IB2600000006/.test(m.htmlBody) && /khớp găng tay/.test(m.htmlBody) && /Công ty Minh Họa/.test(m.htmlBody) && /480\.000\.000 đồng/.test(m.htmlBody) && /drive\.google\.com/.test(m.htmlBody), 'nội dung: gói mới, kết quả, giá, mặt hàng, liên kết Drive');
+      ok(!/Bệnh viện Mẫu/.test(m.htmlBody), 'bệnh viện ngoài địa bàn không vào báo cáo'); if (m.htmlBody) fs.writeFileSync(path.join(OUT, 'mail.html'), m.htmlBody);
+      let tb = await w.evaluate(() => TB_); ok(tb.length === 1 && /gói thầu mới/.test(tb[0].title) && /Mời thầu 2, .*kết quả 1/.test(tb[0].message), 'thông báo trên máy: ' + tb.map(x => x.title + ' / ' + x.message).join(' | ').replace(/\n/g, ' / '));
+      await w.evaluate(() => henGio()); await pp.waitForTimeout(1500); ok(THU.length === 1, 'cùng ngày không gửi lặp');
+      await w.evaluate(() => { chrome.notifications.onClicked.dispatch('x'); }).catch(() => {}); await xem('em'); await pp.waitForTimeout(800); await chup('email');
+      // hôm sau: gia hạn đóng thầu, gói đăng đã lâu nay hết hạn; chỉ nhận loại thay đổi
+      TB[0].bidCloseDate = ngay(12); TB[0].notifyVersion = '01'; const xoa = () => w.evaluate(() => { ST.mail.d = '2026-01-01'; BV.forEach(h => { h.last = h.st === 'chonten' ? '' : homNay(); }); });
+      const nhu = async (o, lap) => { await gui({ t: 'cf', v: { mail: Object.assign((await kho()).cf.mail, o) } }); await xoa(); await w.evaluate(async l => { if (l) { BV.forEach(h => { h.last = '2026-01-01'; }); await chrome.storage.local.remove('ngay'); } CF.khoa = CF.khoa; henGio(); }, lap); await pp.waitForTimeout(700); s = await cho(200e3); };
+      G.xoaNho(); await nhu({ loai: ['sua'] }, true); ok(THU.length === 2 && /đóng thầu đổi từ/.test(THU[1].htmlBody) && !/IB2600000006/.test(THU[1].htmlBody), 'gia hạn ⇒ báo thời điểm cũ, mới; chỉ gồm loại đã chọn');
+      G.xoaNho(); await nhu({ loai: ['tb'] }); ok(THU.length === 2 && /không gửi/.test(s.st.mail.kq), 'không có tin mới ⇒ không gửi'); await nhu({ rong: true }); ok(THU.length === 3 && /Không có gói thầu mới/.test(THU[2].htmlBody), 'chọn gửi cả khi không có tin ⇒ vẫn gửi');
+      G.xoaNho(); CHAN = 'You do not have permission to call MailApp.sendEmail'; await mo(); await nhu({}); for (let i = 0; i < 4; i++) { await w.evaluate(() => henGio()); await pp.waitForTimeout(600); s = await cho(60e3); }
+      tb = await w.evaluate(() => TB_); ok(THU.length === 3 && s.st.mail.lan === 3 && /chưa có quyền gửi email/.test(s.st.mail.kq) && tb.length === 1 && /Chưa gửi được/.test(tb[0].title), 'chưa cấp quyền ⇒ thử 3 lần rồi báo rõ'); CHAN = '';
+      const han = (o, st, thu) => w.evaluate(([o, st, thu]) => { const a = CF.mail, b = ST.mail, t = (new Date().getDay() + thu + 7) % 7; CF.mail = Object.assign({}, a, { lich: 'tuan', thu: t, bd: homNay() }, o); ST.mail = st && { d: isoAdd(homNay(), st) }; const r = denHan(); CF.mail = a; ST.mail = b; return r; }, [o, st, thu]);
+      ok(await han({}, 0, 0) && !await han({}, 0, 1) && !await han({}, 0, -1) && await han({}, -7, -1) && !await han({}, -1, -1) && await han({}, -7, 0), 'hằng tuần: đúng ngày, gửi bù khi máy tắt, không gửi sớm');
+      const AP = () => ctx.pages().filter(p => /app\.html/.test(p.url())), so = AP().length; for (const p of AP()) await p.evaluate(() => xem('em')); await w.evaluate(() => moApp('#goi')); await pp.waitForTimeout(1500);   // có thể đang mở nhiều thẻ AFB: đúng 1 thẻ chuyển sang Gói thầu, không mở thêm
+      ok(AP().length === so && (await Promise.all(AP().map(p => p.evaluate(() => !document.querySelector('#v-goi').hidden)))).filter(Boolean).length === 1, 'nhấp thông báo ⇒ mở danh sách gói thầu');
     },
     async that() {
       const t = setInterval(() => ctx.pages().filter(p => /muasamcong/.test(p.url())).forEach(p => p.screenshot({ path: path.join(OUT, 'live_' + Date.now() + '.png') }).catch(() => {})), 15000);

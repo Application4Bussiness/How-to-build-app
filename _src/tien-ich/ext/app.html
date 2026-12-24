@@ -1,7 +1,7 @@
 <!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AFB Tải hồ sơ thầu</title>
 <link rel="icon" href="icon48.png"><link rel="stylesheet" href="font.css"><link rel="stylesheet" href="app.css"></head><body>
 <header><img src="icon128.png" alt=""><h1>AFB Tải hồ sơ thầu</h1>
-  <nav><button data-v="bv">Bệnh viện</button><button data-v="goi">Gói thầu</button><button data-v="mh">Mặt hàng</button><button data-v="cd">Cài đặt, Google Drive</button><a href="huong-dan.html" target="_blank">Hướng dẫn</a></nav></header>
+  <nav><button data-v="bv">Bệnh viện</button><button data-v="goi">Gói thầu</button><button data-v="mh">Mặt hàng</button><button data-v="em">Báo cáo email</button><button data-v="cd">Cài đặt, Google Drive</button><a href="huong-dan.html" target="_blank">Hướng dẫn</a></nav></header>
 <div id="tt" role="status"><i id="ti"></i><span id="ts"></span><button id="ra" class="pri">Rà soát và tải ngay</button><button id="dung" hidden>Dừng</button></div>
 <main>
 <section id="v-bv" class="hai">
@@ -44,6 +44,19 @@
     <div class="nut"><button id="login">Đăng nhập muasamcong</button><button id="taikq" class="pri">Tải kết quả trúng thầu</button></div>
     <p class="nho">Mục này của muasamcong chỉ mở cho tài khoản nhà thầu. Bạn tự đăng nhập trên trang muasamcong, tiện ích không đọc mật khẩu.</p></div>
 </section>
+<section id="v-em" class="hai" hidden>
+  <div class="the"><h2>Báo cáo gói thầu qua email</h2>
+    <label id="e-tu"><input type="checkbox" id="e-bat">Tự gửi báo cáo sau lượt rà soát hằng ngày</label>
+    <label class="cot">Người nhận<input id="e-to" type="text" inputmode="email" autocomplete="off" placeholder="Nhiều địa chỉ cách nhau bằng dấu phẩy"></label>
+    <label class="cot">Đồng gửi (CC)<input id="e-cc" type="text" inputmode="email" autocomplete="off" placeholder="Có thể để trống"></label>
+    <div class="loc"><label class="cot">Tần suất<select id="e-lich"><option value="ngay">Hằng ngày</option><option value="tuan">Hằng tuần</option></select></label><label class="cot" id="e-thu0">Ngày gửi<select id="e-thu"><option value="1">Thứ Hai</option><option value="2">Thứ Ba</option><option value="3">Thứ Tư</option><option value="4">Thứ Năm</option><option value="5">Thứ Sáu</option><option value="6">Thứ Bảy</option><option value="0">Chủ nhật</option></select></label></div>
+    <h3>Thông tin cần nhận</h3><div id="e-loai" class="luoi"></div>
+    <h3>Địa bàn</h3><select id="e-tinh" aria-label="Thêm địa bàn"></select><div id="e-chip" class="chip db"></div><p id="e-bv" class="nho"></p><button id="e-them" hidden></button>
+    <h3>Phạm vi</h3><label><input type="checkbox" id="e-hop">Chỉ gồm gói khớp mặt hàng của tôi</label><label><input type="checkbox" id="e-rong">Gửi cả khi không có thông tin mới</label>
+    <div class="nut"><button id="e-gui" class="pri">Gửi thử báo cáo</button><button id="e-noi">Nối tài khoản Google</button></div><p id="e-bao" class="nho" role="status"></p>
+  </div>
+  <div class="the"><h2>Xem trước báo cáo <span>7 ngày gần đây</span></h2><iframe id="e-xem" title="Xem trước báo cáo" sandbox="allow-popups"></iframe></div>
+</section>
 <section id="v-cd" class="hai" hidden>
   <div class="the"><h2>Rà soát hằng ngày</h2>
     <label><input type="checkbox" id="auto">Tự rà mỗi ngày khi Chrome đang mở</label>
@@ -60,11 +73,11 @@
     <h3>Nối Google Drive của bạn</h3>
     <ol><li>Bấm <button id="copy">Sao chép mã</button></li><li>Mở <a href="https://script.google.com/home/projects/create" target="_blank">script.google.com</a>, xoá mã có sẵn, dán mã vừa chép rồi lưu.</li><li>Bấm Triển khai, chọn Tùy chọn triển khai mới, loại Ứng dụng web, người có quyền truy cập là Bất kỳ ai.</li><li>Chép URL ứng dụng web và dán vào đây.</li></ol>
     <input id="drive" type="url" placeholder="https://script.google.com/macros/s/…/exec" aria-label="URL ứng dụng web"><div class="nut"><button id="noidrive" class="pri">Kiểm tra và nối</button><span id="d-bao"></span></div>
-    <p class="nho">Mã chạy trong tài khoản Google của bạn. <a href="huong-dan.html#drive" target="_blank">Xem từng bước bằng hình</a></p>
+    <p class="nho">Mã chạy trong tài khoản Google của bạn, dùng để lưu tệp lên Drive và gửi báo cáo email. <a href="huong-dan.html#drive" target="_blank">Xem từng bước bằng hình</a></p>
     <div class="nut"><button id="mo">Mở thư mục Tải xuống</button></div>
   </div>
   <details class="the"><summary>Nhật ký</summary><pre id="log"></pre></details>
 </section>
 </main>
 <footer>Danh mục cơ sở y tế: © <a href="https://www.openstreetmap.org/copyright" target="_blank">OpenStreetMap contributors</a>, ODbL. Tiện ích độc lập, không thuộc Hệ thống mạng đấu thầu quốc gia.</footer>
-<script src="csyt.js"></script><script src="mathang.js"></script><script src="drive.js"></script><script src="app.js"></script></body></html>
+<script src="csyt.js"></script><script src="mathang.js"></script><script src="drive.js"></script><script src="baocao.js"></script><script src="app.js"></script></body></html>

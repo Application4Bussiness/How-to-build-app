@@ -1,7 +1,8 @@
 /* AFB Tải hồ sơ thầu — phần chạy nền.
    Người dùng chọn bệnh viện (hoặc dán số gói, nhập mặt hàng) ⇒ tiện ích mở muasamcong trong 1 cửa sổ thu nhỏ, làm đúng các bước một người vẫn bấm:
    tìm gói của bệnh viện ⇒ mở từng gói ⇒ kế hoạch, thông báo, hồ sơ mời thầu, làm rõ, biên bản mở thầu, kết quả ⇒ lưu vào Tải xuống / Ho so thau
-   và (nếu người dùng nối) Google Drive của chính họ. Không có máy chủ của AFB, không gửi dữ liệu cho bên thứ ba. */
+   và (nếu người dùng nối) Google Drive của chính họ, gửi báo cáo bằng email của chính họ. Không có máy chủ của AFB, không gửi dữ liệu cho bên thứ ba. */
+importScripts('baocao.js');
 const VER = chrome.runtime.getManifest().version;
 const HOME = 'https://muasamcong.mof.gov.vn/';
 const ROOT = 'Ho so thau';
@@ -11,7 +12,7 @@ const MIME = { pdf: 'application/pdf', xlsx: 'application/vnd.openxmlformats-off
   doc: 'application/msword', docx: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', zip: 'application/zip', rar: 'application/vnd.rar', txt: 'text/plain;charset=utf-8' };
 
 /* ───────── dữ liệu (cất trong chrome.storage.local, app.html đọc) ───────── */
-const CF0 = { auto: true, gio: 8, lui: 30, tuTai: true, khop: false, max: 40, want: null, noi: 'may', drive: '', khoa: '', show: false, kw: [] };
+const CF0 = { auto: true, gio: 8, lui: 30, tuTai: true, khop: false, max: 40, want: null, noi: 'may', drive: '', khoa: '', show: false, kw: [], mail: MAIL0 };
 let ST = { v: VER, busy: false, viec: '', msg: '', agent: false, job: '', log: [] };
 let BV = [], PK = {}, CF = Object.assign({}, CF0), STOP = false;
 /* BV: {k, n (tên chọn), p (tỉnh), name + code (tên, mã đúng trên muasamcong), last, moi, st: '' | chonten | loi, cand:[{name,code,prov}]}
@@ -59,10 +60,10 @@ async function goiDrive(body) {
     try {
       const r = await fetch(CF.drive, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(Object.assign({ khoa: CF.khoa }, body)), credentials: 'omit', signal: ac.signal });
       const t = await r.text();
-      try { return JSON.parse(t); } catch (e) { last = 'Google không trả lời đúng. Kiểm tra lại mục Người có quyền truy cập đã chọn Bất kỳ ai chưa'; }
+      try { return JSON.parse(t); } catch (e) { last = 'Google không trả lời đúng. Kiểm tra mục Người có quyền truy cập đã chọn Bất kỳ ai và mã đã được cấp quyền'; }
     } catch (e) { last = e.name === 'AbortError' ? 'Google trả lời quá lâu' : 'không gọi được Google'; }
     finally { clearTimeout(to); }
-    if (body.lenh === 'thu') break;
+    if (body.lenh !== 'luu') break;
     await sleep(3000 * (i + 1));
   }
   return { ok: false, error: last };
@@ -71,7 +72,7 @@ async function luu(path, b64, mime) {
   const size = b64.length * 0.75, dr = CF.noi !== 'may' && CF.drive;
   if (size > FILE_MAX) throw new Error('tệp ' + Math.round(size / 1048576) + ' MB quá lớn, hãy tải trực tiếp trên trang gói');
   if (!dr || CF.noi === 'ca2' || size > DRIVE_MAX) await luuMay(path, b64, mime);
-  if (dr && size <= DRIVE_MAX) { const r = await goiDrive({ lenh: 'luu', path, mime, b64 }); if (!r.ok) { if (CF.noi === 'drive') await luuMay(path, b64, mime); throw new Error('chưa lên được Drive: ' + r.error); } }
+  if (dr && size <= DRIVE_MAX) { const r = await goiDrive({ lenh: 'luu', path, mime, b64 }); if (!r.ok) { if (CF.noi === 'drive') await luuMay(path, b64, mime); throw new Error('chưa lên được Drive: ' + r.error); } return r.dir; }
 }
 const txt64 = s => bufB64(new TextEncoder().encode('\ufeff' + s).buffer);
 
@@ -441,7 +442,7 @@ async function finishJob(it, c, info) {
   const dir = safe(inv, 50).replace(/[. ]+$/, '') + '/' + safe(it.no + (ten ? ' - ' + ten : ''), 60).replace(/[. ]+$/, '');
   let n = 0; const loi = [];
   for (const f of c.files) {
-    try { await luu(dir + '/' + f.name, f.b64, f.mime); n++; } catch (e) { loi.push(e.message); say('  ! ' + f.name + ': ' + e.message); }
+    try { it.dr = await luu(dir + '/' + f.name, f.b64, f.mime) || it.dr || ''; n++; } catch (e) { loi.push(e.message); say('  ! ' + f.name + ': ' + e.message); }
     f.b64 = '';
   }
   const need = c.agentFiles.map(a => ({ name: docName(c.no, a.type, extOf(a.name), c.used), fileId: a.fileId }));
@@ -563,26 +564,28 @@ async function raBV(h) {
     if (STOP) throw new Error('Đã dừng');
     const r = await timTin({ kh, word: code, fields: ['investorCode'], page });
     const cua = r.rows.filter(x => x.code === code), ngay = x => x.kq > x.pub ? x.kq : x.pub;
-    items.push(...cua.filter(x => !ngay(x) || ngay(x) >= since));
+    items.push(...cua.filter(x => PK[x.no] || !ngay(x) || ngay(x) >= since));   // gói đã có trong bảng thì luôn cập nhật, dù đăng đã lâu
     // kết quả xếp mới trước; gói cũ vừa có kết quả nằm sâu hơn ⇒ đi thêm tới khi ngày đăng quá 6 tháng trước mốc
     const cu = r.rows.map(x => x.pub).filter(Boolean).sort()[0];
     if (!r.rows.length || (page + 1) * SIZE >= r.total || (cu && cu < isoAdd(since, kh ? 0 : -180))) break;
   }
   let moi = 0;
-  for (const x of items) if (nhan(x)) moi++;
+  for (const x of items) if (nhan(x, h)) moi++;
   Object.assign(h, { last: today, st: '', note: '', cand: [], moi });
   return moi;
 }
+const gioVN = s => (s.length > 10 ? s.slice(11, 16) + ' ngày ' : '') + s.slice(8, 10) + '/' + s.slice(5, 7) + '/' + s.slice(0, 4);
 /* 1 dòng tìm được ⇒ thêm / cập nhật gói; true = gói mới hoặc có bước mới */
-function nhan(x) {
+function nhan(x, h) {
   if (!x.no) return false;
   const old = PK[x.no], sig = x.ver + '|' + x.step, t = x.kh ? 'kh' : /kqlcnt/i.test(x.step) ? 'kq' : x.close && new Date(x.close + (x.close.length > 10 ? '' : 'T23:59')) < new Date() ? 'mo' : 'tb';
   const cc = norm(x.name), hop = (CF.kw || []).filter(k => cc.includes(norm(k)));
-  const v = { t, name: x.name, inv: x.inv, prov: x.prov, price: x.price, pub: x.kq || x.pub, close: x.close, win: x.win, sig, hop };
+  const v = { t, name: x.name, inv: x.inv, prov: x.prov, price: x.price, pub: x.kq || x.pub, close: x.close, win: x.win, sig, hop, tp: (h && h.p) || '' };
   const vao = CF.tuTai && (!CF.khop || hop.length) ? 'cho' : 'moi';
-  if (!old) { PK[x.no] = Object.assign({ no: x.no, st: vao, note: '', n: 0, at: homNay() }, v); return true; }
+  if (!old) { PK[x.no] = Object.assign({ no: x.no, st: vao, note: '', n: 0, at: homNay(), sk: { l: t, luc: Date.now() } }, v); return true; }
   // cùng số nhưng đã sang bước mới (mở thầu, có kết quả, sửa thông báo) ⇒ tải lại để có đủ tài liệu
   const doi = old.sig && (old.sig !== sig || old.t !== t);
+  if (doi) old.sk = { l: t === 'tb' && old.t === 'tb' ? 'sua' : t, luc: Date.now(), ghi: t === 'tb' && old.close && x.close && old.close !== x.close ? 'Thời điểm đóng thầu đổi từ ' + gioVN(old.close) + ' sang ' + gioVN(x.close) : '' };
   Object.assign(old, v); if (doi) { old.at = homNay(); if (old.st !== 'moi') { old.st = 'cho'; old.note = 'có bước mới'; } }
   return !!doi;
 }
@@ -593,7 +596,7 @@ function don() {   // giữ tối đa 3000 gói gần nhất trong danh sách (t
 async function raSoat(tuDong, chi) {
   const today = homNay(), L = BV.filter(h => chi ? h.k === chi : !(tuDong && h.last === today) && h.st !== 'chonten');
   if (!L.length && !tuDong) set({ msg: BV.length ? 'Các bệnh viện còn lại đang chờ bạn chọn đúng tên' : 'Chưa chọn bệnh viện nào' });
-  let moi = 0, i = 0, loi = 0; const co = [];
+  let moi = 0, i = 0, loi = 0; const co = [], t0 = Date.now();
   for (const h of L) {
     if (STOP) break;
     set({ job: h.name || h.n, msg: 'Đang rà bệnh viện ' + (++i) + '/' + L.length });
@@ -603,18 +606,46 @@ async function raSoat(tuDong, chi) {
   }
   don();
   if (L.length) set({ msg: (STOP ? 'Đã dừng. ' : 'Rà xong ' + i + ' bệnh viện. ') + moi + ' gói mới hoặc có bước mới' + (loi ? ', ' + loi + ' bệnh viện lỗi' : '') });
-  if (moi && tuDong) chrome.notifications.create({ type: 'basic', iconUrl: 'icon128.png', title: moi + ' gói thầu mới hoặc có bước mới', message: co.slice(0, 4).join(', ') + (co.length > 4 ? ' và ' + (co.length - 4) + ' nơi khác' : '') }).catch(() => {});
+  if (moi && tuDong) baoTin(moi + ' gói thầu mới hoặc có bước mới', LOAI_BC.map(l => [l[2], Object.values(PK).filter(p => p.sk && p.sk.l === l[0] && p.sk.luc >= t0).length]).filter(x => x[1]).map(x => x[0] + ' ' + x[1]).join(', ').replace(/^./, c => c.toUpperCase()) + '\n' + co.slice(0, 4).join(', ') + (co.length > 4 ? ' và ' + (co.length - 4) + ' nơi khác' : ''));
   const m = ST.msg;
   if (!STOP && Object.values(PK).some(x => x.st === 'cho')) { await taiGoi(); ST.msg = m + '. ' + ST.msg; }
   return !loi && !STOP;
+}
+const baoTin = (title, message) => chrome.notifications.create({ type: 'basic', iconUrl: 'icon128.png', title, message }).catch(() => {});
+/* ───────── báo cáo email: gửi bằng tài khoản Google người dùng đã nối (Apps Script), sau lượt rà hằng ngày ───────── */
+const baoCao = (nay, tu) => lapBaoCao({ pk: PK, bv: BV, mail: CF.mail, nay, tu });
+async function guiMail(bc, id) {
+  const to = tachMail(CF.mail.to), cc = tachMail(CF.mail.cc), sai = [...to, ...cc].find(x => !laMail(x));
+  if (!to.length) return { ok: false, error: 'Chưa nhập email người nhận' };
+  if (sai) return { ok: false, error: 'Địa chỉ email chưa đúng: ' + sai };
+  if (!CF.drive) return { ok: false, error: 'Chưa nối tài khoản Google trong mục Cài đặt' };
+  const t = await goiDrive({ lenh: 'thu' }); if (!t.ok) return t;
+  if (!(t.ban >= 2)) return { ok: false, error: 'Mã trong Apps Script là bản cũ. Hãy sao chép lại mã, dán đè và triển khai phiên bản mới' };
+  const r = await goiDrive({ lenh: 'mail', id, to: to.join(','), cc: cc.join(','), tieuDe: bc.tieuDe, html: bc.html });
+  return r.ok || !/permission|quyền|authoriz/i.test(r.error) ? r : { ok: false, error: 'Apps Script chưa có quyền gửi email. Hãy triển khai phiên bản mới và cấp quyền' };
+}
+/* đến kỳ gửi chưa: hằng ngày, hoặc ngày đã chọn trong tuần (máy tắt đúng hôm đó thì gửi bù) */
+function denHan() {
+  const m = CF.mail, d = homNay(), s = ST.mail || {}; if (!m.bat || !m.to || !CF.drive) return false;
+  const moc = m.lich === 'tuan' ? isoAdd(d, -((new Date().getDay() - m.thu + 7) % 7)) : d;
+  return (s.d || '') < moc && (!!s.d || moc >= (m.bd || d)) && !(s.nd === d && s.lan >= 3);
+}
+async function guiTuDong() {
+  if (!denHan()) return;
+  const nay = Date.now(), d = homNay(), s = ST.mail || {}, lan = s.nd === d ? s.lan + 1 : 1, bc = baoCao(nay, s.luc || nay - 7 * 864e5);
+  if (!bc.n && !CF.mail.rong) { set({ mail: { d, luc: nay, kq: 'Không có thông tin mới nên không gửi', khi: nay } }); return; }
+  const r = await guiMail(bc, CF.khoa.slice(0, 6) + d);
+  if (r.ok) { say('✓ Đã gửi báo cáo email, ' + bc.n + ' gói'); set({ mail: { d, luc: nay, kq: 'Đã gửi báo cáo, ' + bc.n + ' gói', khi: nay } }); return; }
+  say('✗ Báo cáo email: ' + r.error); set({ mail: Object.assign({}, s, { nd: d, lan, kq: 'Chưa gửi được. ' + r.error, khi: nay, loi: 1 }) });
+  if (lan === 3) baoTin('Chưa gửi được báo cáo email', r.error);
 }
 /* tự rà mỗi ngày: từ giờ đã hẹn, hễ Chrome đang mở là chạy; hỏng thì thử lại, tối đa 3 lần / ngày */
 async function henGio() {
   await READY;
   const d = homNay(); if (!CF.auto || RUN || !BV.length || new Date().getHours() < CF.gio) return;
-  const x = (await chrome.storage.local.get('ngay')).ngay || {}; if (x.d === d && (x.xong || x.lan >= 3)) return;
+  const x = (await chrome.storage.local.get('ngay')).ngay || {}; if (x.d === d && (x.xong || x.lan >= 3)) { if (denHan()) start('mail', guiTuDong); return; }
   const lan = x.d === d ? x.lan + 1 : 1; await chrome.storage.local.set({ ngay: { d, lan } });
-  start('ra', async () => { if (await raSoat(true)) await chrome.storage.local.set({ ngay: { d, lan, xong: 1 } }); });
+  start('ra', async () => { const xong = await raSoat(true); if (xong) await chrome.storage.local.set({ ngay: { d, lan, xong: 1 } }); if (xong || lan >= 3) await guiTuDong(); });
 }
 
 /* ───────── kết quả trúng thầu theo từ khoá mặt hàng ─────────
@@ -693,6 +724,8 @@ const LENH = {
   dung() { STOP = true; if (RUN) set({ msg: 'Đang dừng, chờ xong bước dở' }); return { ok: true }; },
   cf(m) { Object.assign(CF, m.v || {}); return { ok: true }; },
   async thuDrive() { return goiDrive({ lenh: 'thu' }); },
+  xemMail() { const n = Date.now(); return { ok: true, ...baoCao(n, n - 7 * 864e5) }; },
+  async thuMail() { const n = Date.now(); return guiMail(baoCao(n, n - 7 * 864e5)); },
   async agent() { const agent = await agentAlive(); set({ agent }); return { ok: true, agent }; },
   login() { chrome.tabs.create({ url: EPRICE, active: true }); return { ok: true }; }
 };
@@ -701,12 +734,12 @@ chrome.runtime.onMessage.addListener((m, sender, reply) => {
   READY.then(() => LENH[m.t](m)).then(async r => { await ghi(); save(); reply(r); }, e => reply({ ok: false, error: e.message }));
   return true;
 });
-async function moApp() {
-  const u = chrome.runtime.getURL('app.html'), [t] = await chrome.tabs.query({ url: u + '*' });
-  if (t) { await chrome.tabs.update(t.id, { active: true }); await chrome.windows.update(t.windowId, { focused: true }); } else chrome.tabs.create({ url: u });
+async function moApp(muc) {
+  const u = chrome.runtime.getURL('app.html'), h = typeof muc === 'string' ? muc : '', [t] = await chrome.tabs.query({ url: u + '*' });
+  if (t) { await chrome.tabs.update(t.id, h ? { active: true, url: u + h } : { active: true }); await chrome.windows.update(t.windowId, { focused: true }); } else chrome.tabs.create({ url: u + h });
 }
 chrome.action.onClicked.addListener(moApp);
-chrome.notifications.onClicked.addListener(moApp);
+chrome.notifications.onClicked.addListener(id => { chrome.notifications.clear(id); moApp('#goi'); });
 chrome.runtime.onInstalled.addListener(d => { if (d.reason === 'install') moApp(); });
 chrome.alarms.get('ngay').then(a => { if (!a) chrome.alarms.create('ngay', { delayInMinutes: 1, periodInMinutes: 15 }); });
 chrome.alarms.onAlarm.addListener(a => { if (a.name === 'ngay') henGio(); });

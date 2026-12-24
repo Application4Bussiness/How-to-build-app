@@ -104,6 +104,38 @@ $('noidrive').onclick = async () => {
 };
 $('mo').onclick = () => chrome.downloads.showDefaultFolder();
 
+/* ── báo cáo email ── */
+let MLT = 0;   // câu báo vừa hiện thì giữ, không để trạng thái cũ ghi đè
+const ML = () => Object.assign({}, MAIL0, X.cf.mail), luuMl = o => { X.cf.mail = Object.assign(ML(), o); return gui({ t: 'cf', v: { mail: X.cf.mail } }).then(xemMl); }, baoMl = s => { MLT = s ? Date.now() : 0; $('e-bao').textContent = s; };
+$('e-loai').append(...LOAI_BC.map(l => el('label', {}, el('input', { type: 'checkbox', value: l[0] }), l[1])));
+$('e-loai').onchange = () => { const L = [...$('e-loai').querySelectorAll('input')], C = L.filter(b => b.checked); if (!C.length) { L[0].checked = true; C.push(L[0]); } luuMl({ loai: C.map(b => b.value) }); };
+$('e-tinh').append(opt('', 'Thêm vùng hoặc tỉnh, thành phố'), ...VUNG.map((v, i) => { const g = el('optgroup', { label: v[0] }); g.append(opt('v' + i, 'Cả vùng ' + v[0]), ...v[1].map(p => opt(p, p))); return g; }));
+$('e-tinh').onchange = e => { const v = e.target.value; e.target.value = ''; if (v) luuMl({ tinh: [...new Set([...ML().tinh, ...(/^v\d$/.test(v) ? VUNG[v[1]][1] : [v])])] }).then(veMl); };
+/* địa chỉ hợp lệ mới lưu; trả về lỗi đầu tiên */
+const loiMl = () => { const to = tachMail($('e-to').value), cc = tachMail($('e-cc').value), s = [...to, ...cc].find(x => !laMail(x)); return s ? 'Địa chỉ email chưa đúng: ' + s : !to.length ? 'Nhập email người nhận' : to.length + cc.length > 20 ? 'Mỗi báo cáo gửi tối đa 20 địa chỉ' : ''; };
+const luuDC = async () => { const s = loiMl(); baoMl(s); if (!s) await luuMl({ to: tachMail($('e-to').value).join(', '), cc: tachMail($('e-cc').value).join(', ') }); else if (!$('e-to').value.trim()) await luuMl({ to: '', bat: false }); return !s; };
+for (const i of ['e-to', 'e-cc']) $(i).onchange = luuDC;
+$('e-lich').onchange = e => luuMl({ lich: e.target.value }).then(veMl); $('e-thu').onchange = e => luuMl({ thu: +e.target.value });
+for (const i of ['hop', 'rong']) $('e-' + i).onchange = e => luuMl({ [i]: e.target.checked });
+$('e-bat').onchange = async e => {
+  if (!e.target.checked) { await luuMl({ bat: false }); return veMl(); }
+  if (!await luuDC()) { e.target.checked = false; return; }
+  if (!X.cf.drive) { e.target.checked = false; return baoMl('Nối tài khoản Google trước, email được gửi từ tài khoản này'); }
+  const d = new Date(); await gui({ t: 'cf', v: { auto: true } }); await luuMl({ bat: true, bd: new Date(d - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 10) }); veMl();
+};
+$('e-noi').onclick = () => { xem('cd'); $('copy').focus(); };
+$('e-gui').onclick = async () => { if (!await luuDC()) return; const B = $('e-gui'); B.disabled = true; baoMl('Đang gửi'); const r = await gui({ t: 'thuMail' }); B.disabled = false; baoMl(r.ok ? 'Đã gửi tới ' + ML().to + (ML().cc ? ', đồng gửi ' + ML().cc : '') : r.error); };
+async function xemMl() { if ($('v-em').hidden) return; const r = await gui({ t: 'xemMail' }); if (r.ok && $('e-xem').srcdoc !== r.html) $('e-xem').srcdoc = r.html; }
+function veMl() {
+  const m = ML(), s = X.st.mail, T = new Set(m.tinh), co = X.bv.filter(h => !T.size || T.has(h.p)).length, nha = new Set(X.bv.map(h => h.k)), them = T.size ? DS.filter(d => T.has(d.p) && d.l === 0 && !nha.has(d.k)) : [];
+  $('e-bat').checked = m.bat; $('e-hop').checked = m.hop; $('e-rong').checked = m.rong; $('e-lich').value = m.lich; $('e-thu').value = m.thu; $('e-thu0').hidden = m.lich !== 'tuan'; $('e-noi').hidden = !!X.cf.drive;
+  $('e-loai').querySelectorAll('input').forEach(b => { b.checked = m.loai.includes(b.value); });
+  $('e-chip').replaceChildren(...m.tinh.map(p => el('button', { textContent: p + ' ✕', ariaLabel: 'Bỏ ' + p, onclick: () => luuMl({ tinh: ML().tinh.filter(x => x !== p) }).then(veMl) })));
+  $('e-bv').textContent = (T.size ? 'Địa bàn đã chọn có ' : 'Chưa chọn địa bàn, báo cáo gồm toàn bộ ') + co + ' bệnh viện đang theo dõi.';
+  $('e-them').hidden = !them.length; $('e-them').textContent = 'Theo dõi thêm ' + them.length + ' bệnh viện trong địa bàn'; $('e-them').onclick = () => gui({ t: 'themBV', ds: them.map(d => ({ n: d.n, p: d.p })) });
+  if (Date.now() - MLT > 6000) $('e-bao').textContent = (m.bat && !X.cf.auto ? 'Mục Tự rà mỗi ngày đang tắt nên báo cáo chưa tự gửi.' : s && s.khi ? new Date(s.khi).toLocaleString('vi-VN', { hour: '2-digit', minute: '2-digit', day: '2-digit', month: '2-digit', year: 'numeric' }) + '. ' + s.kq : m.bat ? 'Báo cáo đầu tiên được gửi sau lượt rà soát kế tiếp.' : '');
+}
+
 /* ── khung chung ── */
 let LOIT = 0; function loi(s) { LOIT = Date.now(); $('ts').textContent = s; }
 function veTT() {
@@ -114,8 +146,9 @@ function veTT() {
 }
 $('ra').onclick = async () => { const r = await gui({ t: X.bv.length ? 'ra' : 'tai' }); if (!r.ok) loi(r.error); };
 $('dung').onclick = () => gui({ t: 'dung' });
-const V = ['bv', 'goi', 'mh', 'cd'];
-function xem(v) { if (!V.includes(v)) v = 'bv'; V.forEach(x => { $('v-' + x).hidden = x !== v; }); document.querySelectorAll('nav button').forEach(b => b.classList.toggle('on', b.dataset.v === v)); history.replaceState(null, '', '#' + v); }
+const V = ['bv', 'goi', 'mh', 'em', 'cd'];
+function xem(v) { if (!V.includes(v)) v = 'bv'; V.forEach(x => { $('v-' + x).hidden = x !== v; }); document.querySelectorAll('nav button').forEach(b => b.classList.toggle('on', b.dataset.v === v)); history.replaceState(null, '', '#' + v); if (v === 'em') xemMl(); }
+addEventListener('hashchange', () => xem(location.hash.slice(1)));
 document.querySelectorAll('nav button').forEach(b => { b.onclick = () => xem(b.dataset.v); });
 async function nap(ch) {
   X = Object.assign(X, await chrome.storage.local.get(['st', 'bv', 'pk', 'cf']));
@@ -123,7 +156,8 @@ async function nap(ch) {
   const c = X.cf; for (const i of ['auto', 'tuTai', 'khop', 'show']) $(i).checked = !!c[i]; for (const i of ['gio', 'lui', 'max']) $(i).value = c[i];
   document.querySelectorAll('[name=noi]').forEach(r => { r.checked = r.value === c.noi; });
   $('want').querySelectorAll('input').forEach(b => { b.checked = !c.want || c.want.includes(b.value.split(',')[0]); });
-  if (!ch) { $('drive').value = c.drive || ''; $('kw').value = (c.kw || []).join('\n'); veKw(); }
+  if (!ch || ch.cf || ch.bv || JSON.stringify(((ch.st || {}).oldValue || {}).mail) !== JSON.stringify(X.st.mail)) veMl(); if (ch && (ch.pk || ch.bv)) xemMl();
+  if (!ch) { $('e-to').value = ML().to; $('e-cc').value = ML().cc; $('drive').value = c.drive || ''; $('kw').value = (c.kw || []).join('\n'); veKw(); }
 }
 chrome.storage.onChanged.addListener((ch, a) => { if (a === 'local') { for (const k in ch) if (JSON.stringify(ch[k].newValue) === JSON.stringify(ch[k].oldValue)) delete ch[k]; nap(ch); } });
 (async () => {

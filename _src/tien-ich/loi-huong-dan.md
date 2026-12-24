@@ -1,11 +1,11 @@
 # Tải hồ sơ thầu bệnh viện công
-Tiện ích Chrome tự động tra cứu, tải, xử lý và lưu hồ sơ mỗi ngày
+Tiện ích Chrome tự động tra cứu, tải, lưu hồ sơ và gửi báo cáo email mỗi ngày
 
 ## Phần 1. Công dụng
 Tiện ích dành cho đơn vị kinh doanh thiết bị, vật tư y tế tham gia đấu thầu tại cơ sở y tế công lập
 
 - Theo dõi gói thầu mới
-  Tra cứu hằng ngày các bệnh viện đã chọn và liệt kê gói thầu mới đăng tải.
+  Tra cứu hằng ngày các bệnh viện đã chọn, thông báo trên máy tính và gửi báo cáo qua email khi có gói thầu mới.
 - Chuẩn bị hồ sơ dự thầu
   Tập hợp thông báo mời thầu, hồ sơ mời thầu và nội dung làm rõ vào một thư mục.
 - Theo dõi kết quả mở thầu
@@ -29,10 +29,11 @@ Người dùng thiết lập một lần, tiện ích tự động thực hiện
 ### Bước 2.4. Tiện ích tự xử lý dữ liệu
 1. Tiện ích đặt lại tên tệp, đối chiếu gói thầu với mặt hàng đã khai báo và cập nhật giai đoạn của gói thầu.
 
-### Bước 2.5. Tiện ích tự lưu trữ
+### Bước 2.5. Tiện ích tự lưu trữ và báo cáo
 1. Tệp được xếp theo bệnh viện và gói thầu, lưu trên máy tính và chuyển lên Google Drive.
-2. Người dùng mở AFB để xem danh sách gói thầu và hồ sơ đã tải.
-3. Quy trình lặp lại vào ngày hôm sau.
+2. Khi có thông tin mới, tiện ích hiển thị thông báo trên máy tính và gửi báo cáo qua email.
+3. Người dùng mở AFB để xem danh sách gói thầu và hồ sơ đã tải.
+4. Quy trình lặp lại vào ngày hôm sau.
 
 ## Phần 3. Tài liệu tải được
 Theo từng giai đoạn của gói thầu, từ kế hoạch đến kết quả
@@ -127,8 +128,10 @@ Lưu ý. Cửa sổ này mặc định thu nhỏ trên thanh tác vụ. Để xe
 
 ### Bước 6.4. Cập nhật hằng ngày
 1. Đến giờ đã hẹn, tiện ích tự tra cứu toàn bộ danh sách bệnh viện.
-2. Khi gói thầu chuyển giai đoạn, trạng thái trên bảng được cập nhật.
-3. Tài liệu mới được bổ sung vào đúng thư mục của gói thầu.
+2. Khi có gói thầu mới hoặc bước mới, thông báo hiển thị ở góc màn hình. Nhấp thông báo để mở danh sách gói thầu.
+3. Khi gói thầu chuyển giai đoạn, trạng thái trên bảng được cập nhật.
+4. Tài liệu mới được bổ sung vào đúng thư mục của gói thầu.
+Lưu ý. Nếu không thấy thông báo, kiểm tra Windows đã cho phép Google Chrome gửi thông báo.
 
 ## Phần 7. Tải danh mục hàng hóa trúng thầu
 Tra cứu trên phạm vi cả nước theo từ khóa mặt hàng
@@ -149,7 +152,7 @@ Lưu ý. Tiện ích không đọc và không lưu mật khẩu.
 3. Lọc theo tên hàng, hãng sản xuất, nhà thầu hoặc bệnh viện.
 
 ## Phần 8. Kết nối Google Drive
-Thực hiện một lần, khoảng 5 phút, bằng tài khoản Google của người dùng
+Dùng để lưu hồ sơ và gửi báo cáo email, thực hiện một lần, khoảng 5 phút
 
 ### Bước 8.1. Sao chép mã kết nối
 1. Tại mục Cài đặt, Google Drive, nhấp Sao chép mã.
@@ -172,7 +175,7 @@ Lưu ý. Mã chỉ nhận tệp có đúng khóa riêng của máy tính đã sa
 1. Nhấp Ủy quyền truy cập (Authorize access) và chọn tài khoản Google.
 2. Tại màn hình cảnh báo, nhấp Nâng cao (Advanced), sau đó nhấp Chuyển tới dự án.
 3. Nhấp Cho phép (Allow).
-Lưu ý. Google hiển thị cảnh báo vì mã do chính người dùng tạo. Quyền này cho phép mã tạo thư mục và tệp trong Google Drive của người dùng.
+Lưu ý. Google hiển thị cảnh báo vì mã do chính người dùng tạo. Hai quyền này dùng để lưu tệp vào Google Drive và gửi báo cáo email của chính người dùng.
 
 ### Bước 8.5. Hoàn tất kết nối
 1. Sao chép URL ứng dụng web, địa chỉ kết thúc bằng /exec.
@@ -181,19 +184,44 @@ Lưu ý. Google hiển thị cảnh báo vì mã do chính người dùng tạo.
 4. Chọn nơi lưu hồ sơ là Máy tính và Google Drive, hoặc Chỉ Google Drive.
 5. Mở Google Drive và kiểm tra thư mục Ho so thau.
 
-## Phần 9. Cài đặt VNeGP Agent
+## Phần 9. Nhận báo cáo qua email
+Tiện ích lập báo cáo sau mỗi lượt rà soát và gửi bằng tài khoản Google của người dùng
+
+### Bước 9.1. Khai báo người nhận
+1. Mở mục Báo cáo email.
+2. Nhập email người nhận và người nhận đồng gửi (CC). Nhiều địa chỉ cách nhau bằng dấu phẩy.
+3. Chọn tần suất hằng ngày hoặc hằng tuần.
+Lưu ý. Cần hoàn tất Phần 8 trước. Nếu đã nối Google Drive từ phiên bản cũ, sao chép lại mã, dán đè, sau đó chọn Triển khai, Quản lý các lần triển khai, Chỉnh sửa, Phiên bản mới.
+
+### Bước 9.2. Chọn thông tin và địa bàn
+1. Đánh dấu loại thông tin cần nhận.
+2. Chọn vùng hoặc tỉnh, thành phố cần báo cáo. Có thể chọn nhiều địa bàn.
+3. Nếu chỉ quan tâm mặt hàng đã khai báo, đánh dấu Chỉ gồm gói khớp mặt hàng của tôi.
+Lưu ý. Báo cáo gồm các bệnh viện đang theo dõi trong địa bàn. Để bao quát hơn, nhấp Theo dõi thêm bệnh viện trong địa bàn.
+
+### Bước 9.3. Gửi thử và bật tự động
+1. Nhấp Gửi thử báo cáo và chờ dòng xác nhận.
+2. Đánh dấu Tự gửi báo cáo sau lượt rà soát hằng ngày.
+
+### Bước 9.4. Đọc báo cáo
+1. Sau lượt rà soát, tiện ích tự lập và gửi báo cáo tới hộp thư.
+2. Mở email để xem số lượng gói thầu theo từng loại thông tin.
+3. Mỗi gói thầu có giá, thời điểm đóng thầu hoặc nhà thầu trúng. Nhấp tên gói để mở trang muasamcong, nhấp số tệp để mở hồ sơ trên Google Drive.
+Lưu ý. Báo cáo lập theo quy tắc cố định từ thông tin công khai, không dùng dịch vụ AI và không phát sinh chi phí API.
+
+## Phần 10. Cài đặt VNeGP Agent
 Áp dụng khi cần tải hồ sơ mời thầu và các quyết định, chỉ dùng trên Windows
 
-### Bước 9.1. Cài đặt phần mềm
+### Bước 10.1. Cài đặt phần mềm
 1. Truy cập muasamcong.mof.gov.vn, tìm và tải bộ cài VNeGP Agent do Hệ thống mạng đấu thầu quốc gia cung cấp.
 2. Mở bộ cài trong thư mục Tải xuống và làm theo hướng dẫn trên màn hình.
 
-### Bước 9.2. Kiểm tra và tải tài liệu còn thiếu
+### Bước 10.2. Kiểm tra và tải tài liệu còn thiếu
 1. Tại mục Cài đặt, xác nhận dòng VNeGP Agent đang chạy.
 2. Nhấp Rà soát và tải ngay để tải các tệp còn thiếu.
 Lưu ý. Có thể cài đặt sau. Tiện ích ghi nhận các tệp chưa tải được và tải bổ sung khi VNeGP Agent hoạt động.
 
-## Phần 10. Xử lý sự cố
+## Phần 11. Xử lý sự cố
 Các tình huống thường gặp và cách khắc phục
 
 - Ứng dụng yêu cầu chọn lại tên bệnh viện
@@ -206,14 +234,18 @@ Các tình huống thường gặp và cách khắc phục
   Kiểm tra Chrome đang mở, mục Tự rà mỗi ngày đã được đánh dấu và đã qua giờ hẹn.
 - Google Drive không nhận tệp
   Kiểm tra quyền truy cập đã chọn là Bất kỳ ai. Nếu tài khoản công ty bị giới hạn, sử dụng Gmail cá nhân.
+- Chưa nhận được báo cáo email
+  Mở mục Báo cáo email và xem dòng trạng thái, sau đó nhấp Gửi thử báo cáo. Kiểm tra cả thư mục Thư rác.
+- Cập nhật phiên bản tiện ích
+  Giải nén bộ mới đè lên thư mục cũ, mở chrome://extensions và nhấp biểu tượng tải lại. Danh sách theo dõi được giữ nguyên.
 - muasamcong phản hồi chậm hoặc bảo trì
   Tiện ích tự thử lại ba lần. Nhấp Rà soát và tải ngay khi trang hoạt động trở lại.
 
-## Phần 11. Bảo mật và phạm vi sử dụng
+## Phần 12. Bảo mật và phạm vi sử dụng
 Dữ liệu do người dùng quản lý
 
 - Không truyền dữ liệu về AFB
-  Danh sách bệnh viện, mặt hàng và hồ sơ chỉ lưu trên máy tính và Google Drive của người dùng.
+  Dữ liệu chỉ lưu trên máy tính và Google Drive của người dùng. Báo cáo gửi từ tài khoản Google của người dùng.
 - Không yêu cầu tài khoản AFB
   Người dùng chỉ đăng nhập muasamcong khi tải danh mục hàng hóa trúng thầu.
 - Giới hạn dung lượng Google Drive
