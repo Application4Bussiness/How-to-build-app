@@ -2,7 +2,7 @@
    P: phần; b: bước; tt: thao tác [câu chữ, cảnh, cảnh…]; ly: lưu ý.
    Cảnh = [màn hình, chỗ thao tác, việc làm, chữ gõ / danh sách chọn]; việc: bam kep phai go dan chon khoanh; không có chỗ ⇒ nhìn toàn màn hình. */
 const LV = 'Bệnh viện Đa khoa khu vực Long Khánh', GOI = 'IB2600000001 - Mua găng tay y tế năm 2026';
-const BIA = { tren: 'AFB · Application for Business', ten: 'Tải hồ sơ thầu bệnh viện công', mota: 'Tiện ích Chrome tự động tra cứu, tải, lưu hồ sơ và gửi báo cáo email mỗi ngày', nut: 'Xem hướng dẫn', nut2: 'Tải bộ cài đặt' };
+const BIA = { tren: 'BOT Hồ sơ thầu', ten: 'Tải hồ sơ thầu bệnh viện công', mota: 'Tiện ích Chrome tự động tra cứu, tải, lưu hồ sơ và gửi báo cáo email mỗi ngày', nut: 'Xem hướng dẫn', nut2: 'Tải bộ cài đặt' };
 const P = [
 { id: 'cong-dung', ten: 'Công dụng', mota: 'Tiện ích dành cho đơn vị kinh doanh thiết bị, vật tư y tế tham gia đấu thầu tại cơ sở y tế công lập', loai: 'the', the: [
   ['bell', 'Theo dõi gói thầu mới', 'Tra cứu hằng ngày các bệnh viện đã chọn, thông báo trên máy tính và gửi báo cáo qua email khi có gói thầu mới.'],
@@ -22,7 +22,7 @@ const P = [
   { ten: 'Tiện ích tự lưu trữ và báo cáo', tt: [
     ['Tệp được xếp theo bệnh viện và gói thầu, lưu trên máy tính và chuyển lên Google Drive.', ['bt', 'q4', 'nhin', 4600]],
     ['Khi có thông tin mới, tiện ích hiển thị thông báo trên máy tính và gửi báo cáo qua email.', ['n0'], ['h0']],
-    ['Người dùng mở AFB để xem danh sách gói thầu và hồ sơ đã tải.', ['r4', 'hang', 'khoanh']],
+    ['Người dùng mở ứng dụng để xem danh sách gói thầu và hồ sơ đã tải.', ['r4', 'hang', 'khoanh']],
     ['Quy trình lặp lại vào ngày hôm sau.', ['bt', 'tam', 'nhin', 1800], ['bt']]] }] },
 { id: 'tai-lieu', ten: 'Tài liệu tải được', mota: 'Theo từng giai đoạn của gói thầu, từ kế hoạch đến kết quả', loai: 'sau', sau: [
   ['calendar-days', 'Kế hoạch lựa chọn nhà thầu', ['Kế hoạch (PDF)', '*Quyết định phê duyệt kế hoạch']], ['bell', 'Thông báo mời thầu', ['Thông báo (PDF hoặc dạng chữ)', '*Quyết định phê duyệt HSMT']],
@@ -31,12 +31,12 @@ const P = [
   ghi: ['Tải được ngay sau khi cài đặt', 'Cần cài thêm VNeGP Agent trên Windows'] },
 { id: 'cai-dat', ten: 'Cài đặt tiện ích', mota: 'Thực hiện một lần trên mỗi máy tính, khoảng 3 phút', b: [
   { ten: 'Tải bộ cài đặt', tt: [
-    ['Mở trang hướng dẫn AFB và nhấp Tải bộ cài đặt.', ['gh', 'tai', 'bam']],
+    ['Mở trang hướng dẫn và nhấp Tải bộ cài đặt.', ['gh', 'tai', 'bam']],
     ['Khi trình duyệt báo tải xong, nhấp biểu tượng thư mục để mở nơi lưu tệp.', ['ghx', 'mo', 'bam']]] },
   { ten: 'Giải nén bộ cài đặt', tt: [
-    ['Nhấp chuột phải vào tệp afb-tai-ho-so-thau.zip.', ['w1', 'zip', 'phai']],
+    ['Nhấp chuột phải vào tệp bot-ho-so-thau.zip.', ['w1', 'zip', 'phai']],
     ['Chọn Giải nén tất cả (Extract All).', ['w2', 'ex', 'bam']],
-    ['Nhập nơi lưu cố định, ví dụ thư mục Documents, sau đó nhấp Giải nén (Extract).', ['w3', 'dd', 'go', 'C:\\Users\\ban\\Documents\\afb-tai-ho-so-thau'], ['w3', 'nut', 'bam']],
+    ['Nhập nơi lưu cố định, ví dụ thư mục Documents, sau đó nhấp Giải nén (Extract).', ['w3', 'dd', 'go', 'C:\\Users\\ban\\Documents\\bot-ho-so-thau'], ['w3', 'nut', 'bam']],
     ['Mở thư mục vừa giải nén và kiểm tra có thư mục con tien-ich.', ['w4', 'ti', 'khoanh']]],
     ly: 'Không xóa hoặc di chuyển thư mục này sau khi cài đặt. Chrome đọc tiện ích trực tiếp từ đây.' },
   { ten: 'Mở trang quản lý tiện ích', tt: [
@@ -45,14 +45,14 @@ const P = [
     ly: 'Với Microsoft Edge, nhập edge://extensions.' },
   { ten: 'Nạp tiện ích vào Chrome', tt: [
     ['Nhấp Tải tiện ích đã giải nén.', ['c2', 'load', 'bam']],
-    ['Trong cửa sổ chọn thư mục, mở thư mục afb-tai-ho-so-thau.', ['p1', 'bo', 'kep']],
+    ['Trong cửa sổ chọn thư mục, mở thư mục bot-ho-so-thau.', ['p1', 'bo', 'kep']],
     ['Nhấp một lần vào thư mục tien-ich, sau đó nhấp Chọn thư mục (Select Folder).', ['p2', 'ti', 'bam'], ['p3', 'nut', 'bam']],
-    ['Xác nhận thẻ AFB Tải hồ sơ thầu đã xuất hiện và đang bật.', ['c3', 'card', 'khoanh']]],
+    ['Xác nhận thẻ BOT Hồ sơ thầu đã xuất hiện và đang bật.', ['c3', 'card', 'khoanh']]],
     ly: 'Chọn thư mục tien-ich, không chọn tệp zip.' },
   { ten: 'Ghim và mở ứng dụng', tt: [
     ['Nhấp biểu tượng mảnh ghép trên thanh công cụ của Chrome.', ['c3', 'ghep', 'bam']],
-    ['Nhấp biểu tượng ghim bên cạnh AFB Tải hồ sơ thầu.', ['g1', 'ghim', 'bam']],
-    ['Nhấp biểu tượng AFB để mở ứng dụng.', ['g2', 'afb', 'bam'], ['b0']]] }] },
+    ['Nhấp biểu tượng ghim bên cạnh BOT Hồ sơ thầu.', ['g1', 'ghim', 'bam']],
+    ['Nhấp biểu tượng BOT để mở ứng dụng.', ['g2', 'afb', 'bam'], ['b0']]] }] },
 { id: 'thiet-lap', ten: 'Thiết lập theo dõi', mota: 'Khai báo bệnh viện, mặt hàng và lịch tra cứu', b: [
   { ten: 'Chọn bệnh viện', tt: [
     ['Tại mục Bệnh viện, chọn vùng, sau đó chọn tỉnh hoặc thành phố.', ['b0', 'vung', 'chon', ['Cả nước', 'Trung du và miền núi phía Bắc', 'Đồng bằng sông Hồng', 'Đông Nam Bộ*']], ['b0', 'tinh', 'chon', ['Mọi tỉnh, thành phố', 'Đồng Nai*', 'Hồ Chí Minh', 'Tây Ninh']]],
@@ -169,8 +169,8 @@ const P = [
   ['package', 'Cập nhật phiên bản tiện ích', 'Giải nén bộ mới đè lên thư mục cũ, mở chrome://extensions và nhấp biểu tượng tải lại. Danh sách theo dõi được giữ nguyên.'],
   ['refresh-cw', 'muasamcong phản hồi chậm hoặc bảo trì', 'Tiện ích tự thử lại ba lần. Nhấp Rà soát và tải ngay khi trang hoạt động trở lại.']] },
 { id: 'du-lieu', ten: 'Bảo mật và phạm vi sử dụng', mota: 'Dữ liệu do người dùng quản lý', loai: 'the', the: [
-  ['shield-check', 'Không truyền dữ liệu về AFB', 'Dữ liệu chỉ lưu trên máy tính và Google Drive của người dùng. Báo cáo gửi từ tài khoản Google của người dùng.'],
-  ['lock-keyhole', 'Không yêu cầu tài khoản AFB', 'Người dùng chỉ đăng nhập muasamcong khi tải danh mục hàng hóa trúng thầu.'],
+  ['shield-check', 'Không truyền dữ liệu về nhà phát triển', 'Dữ liệu chỉ lưu trên máy tính và Google Drive của người dùng. Báo cáo gửi từ tài khoản Google của người dùng.'],
+  ['lock-keyhole', 'Không yêu cầu đăng ký tài khoản', 'Người dùng chỉ đăng nhập muasamcong khi tải danh mục hàng hóa trúng thầu.'],
   ['cloud', 'Giới hạn dung lượng Google Drive', 'Tệp lớn hơn 34 MB được lưu trên máy tính do giới hạn của Google.'],
   ['globe', 'Nguồn dữ liệu', 'Tiện ích độc lập, không thuộc Hệ thống mạng đấu thầu quốc gia. Danh mục cơ sở y tế từ OpenStreetMap, giấy phép ODbL.']] }
 ];

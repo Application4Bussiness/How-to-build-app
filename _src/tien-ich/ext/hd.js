@@ -1,5 +1,5 @@
 /* Trang hướng dẫn: mục lục phần (chân trang), bước + thao tác (bên trái), màn hình diễn lại thao tác (bên phải). Chữ ở hd-loi.js, màn hình và trình phát ở hd-man.js */
-const $ = s => document.querySelector(s), O = (i, c = '') => `<div class="o ${c}">${ic(i)}</div>`, MAU = ['n', 'a'], ZIPURL = '../tai-ve/afb-tai-ho-so-thau.zip', WEB = location.protocol.startsWith('http');
+const $ = s => document.querySelector(s), O = (i, c = '') => `<div class="o ${c}">${ic(i)}</div>`, MAU = ['n', 'a'], ZIPURL = '../tai-ve/bot-ho-so-thau.zip', WEB = location.protocol.startsWith('http');
 const T = [{ id: 'dau', bia: 1 }, ...P], NGAN = { 'cong-dung': 'Giới thiệu', 'cai-dat': 'Cài đặt', 'thiet-lap': 'Thiết lập', tai: 'Tải hồ sơ', 'ket-qua': 'Hàng trúng thầu', drive: 'Google Drive', 'bao-cao': 'Báo cáo email', agent: 'VNeGP Agent', 'hoi-dap': 'Sự cố' };
 const CU2 = { 'vi-du': 'nguyen-ly', 'benh-vien': 'thiet-lap', 'mat-hang': 'thiet-lap' };
 let i = 0, b = 0, t = 0, chayTD = !YEN, phats = [];

@@ -32,7 +32,7 @@ Người dùng thiết lập một lần, tiện ích tự động thực hiện
 ### Bước 2.5. Tiện ích tự lưu trữ và báo cáo
 1. Tệp được xếp theo bệnh viện và gói thầu, lưu trên máy tính và chuyển lên Google Drive.
 2. Khi có thông tin mới, tiện ích hiển thị thông báo trên máy tính và gửi báo cáo qua email.
-3. Người dùng mở AFB để xem danh sách gói thầu và hồ sơ đã tải.
+3. Người dùng mở ứng dụng để xem danh sách gói thầu và hồ sơ đã tải.
 4. Quy trình lặp lại vào ngày hôm sau.
 
 ## Phần 3. Tài liệu tải được
@@ -55,11 +55,11 @@ Theo từng giai đoạn của gói thầu, từ kế hoạch đến kết quả
 Thực hiện một lần trên mỗi máy tính, khoảng 3 phút
 
 ### Bước 4.1. Tải bộ cài đặt
-1. Mở trang hướng dẫn AFB và nhấp Tải bộ cài đặt.
+1. Mở trang hướng dẫn và nhấp Tải bộ cài đặt.
 2. Khi trình duyệt báo tải xong, nhấp biểu tượng thư mục để mở nơi lưu tệp.
 
 ### Bước 4.2. Giải nén bộ cài đặt
-1. Nhấp chuột phải vào tệp afb-tai-ho-so-thau.zip.
+1. Nhấp chuột phải vào tệp bot-ho-so-thau.zip.
 2. Chọn Giải nén tất cả (Extract All).
 3. Nhập nơi lưu cố định, ví dụ thư mục Documents, sau đó nhấp Giải nén (Extract).
 4. Mở thư mục vừa giải nén và kiểm tra có thư mục con tien-ich.
@@ -72,15 +72,15 @@ Lưu ý. Với Microsoft Edge, nhập edge://extensions.
 
 ### Bước 4.4. Nạp tiện ích vào Chrome
 1. Nhấp Tải tiện ích đã giải nén.
-2. Trong cửa sổ chọn thư mục, mở thư mục afb-tai-ho-so-thau.
+2. Trong cửa sổ chọn thư mục, mở thư mục bot-ho-so-thau.
 3. Nhấp một lần vào thư mục tien-ich, sau đó nhấp Chọn thư mục (Select Folder).
-4. Xác nhận thẻ AFB Tải hồ sơ thầu đã xuất hiện và đang bật.
+4. Xác nhận thẻ BOT Hồ sơ thầu đã xuất hiện và đang bật.
 Lưu ý. Chọn thư mục tien-ich, không chọn tệp zip.
 
 ### Bước 4.5. Ghim và mở ứng dụng
 1. Nhấp biểu tượng mảnh ghép trên thanh công cụ của Chrome.
-2. Nhấp biểu tượng ghim bên cạnh AFB Tải hồ sơ thầu.
-3. Nhấp biểu tượng AFB để mở ứng dụng.
+2. Nhấp biểu tượng ghim bên cạnh BOT Hồ sơ thầu.
+3. Nhấp biểu tượng BOT để mở ứng dụng.
 
 ## Phần 5. Thiết lập theo dõi
 Khai báo bệnh viện, mặt hàng và lịch tra cứu
@@ -244,9 +244,9 @@ Các tình huống thường gặp và cách khắc phục
 ## Phần 12. Bảo mật và phạm vi sử dụng
 Dữ liệu do người dùng quản lý
 
-- Không truyền dữ liệu về AFB
+- Không truyền dữ liệu về nhà phát triển
   Dữ liệu chỉ lưu trên máy tính và Google Drive của người dùng. Báo cáo gửi từ tài khoản Google của người dùng.
-- Không yêu cầu tài khoản AFB
+- Không yêu cầu đăng ký tài khoản
   Người dùng chỉ đăng nhập muasamcong khi tải danh mục hàng hóa trúng thầu.
 - Giới hạn dung lượng Google Drive
   Tệp lớn hơn 34 MB được lưu trên máy tính do giới hạn của Google.

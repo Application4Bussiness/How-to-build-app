@@ -1,7 +1,7 @@
-/* AFB Tải hồ sơ thầu — phần chạy nền.
+/* BOT Hồ sơ thầu — phần chạy nền.
    Người dùng chọn bệnh viện (hoặc dán số gói, nhập mặt hàng) ⇒ tiện ích mở muasamcong trong 1 cửa sổ thu nhỏ, làm đúng các bước một người vẫn bấm:
    tìm gói của bệnh viện ⇒ mở từng gói ⇒ kế hoạch, thông báo, hồ sơ mời thầu, làm rõ, biên bản mở thầu, kết quả ⇒ lưu vào Tải xuống / Ho so thau
-   và (nếu người dùng nối) Google Drive của chính họ, gửi báo cáo bằng email của chính họ. Không có máy chủ của AFB, không gửi dữ liệu cho bên thứ ba. */
+   và (nếu người dùng nối) Google Drive của chính họ, gửi báo cáo bằng email của chính họ. Không có máy chủ riêng, không gửi dữ liệu cho bên thứ ba. */
 importScripts('baocao.js');
 const VER = chrome.runtime.getManifest().version;
 const HOME = 'https://muasamcong.mof.gov.vn/';

@@ -1,4 +1,4 @@
-// Thử tiện ích AFB Tải hồ sơ thầu.
+// Thử tiện ích BOT Hồ sơ thầu.
 //   Trang giả (máy chủ HTTPS cục bộ):  xvfb-run -a node _src/test/ext.cjs            CANH=bv|lai|so|kq|mail để chạy riêng 1 cảnh
 //   muasamcong thật:                   REAL=1 BV="Bệnh viện …" NO="IB… PL…" xvfb-run -a node _src/test/ext.cjs
 const { chromium } = require('playwright');
@@ -156,7 +156,7 @@ function mayChu() {
       tb = await w.evaluate(() => TB_); ok(THU.length === 3 && s.st.mail.lan === 3 && /chưa có quyền gửi email/.test(s.st.mail.kq) && tb.length === 1 && /Chưa gửi được/.test(tb[0].title), 'chưa cấp quyền ⇒ thử 3 lần rồi báo rõ'); CHAN = '';
       const han = (o, st, thu) => w.evaluate(([o, st, thu]) => { const a = CF.mail, b = ST.mail, t = (new Date().getDay() + thu + 7) % 7; CF.mail = Object.assign({}, a, { lich: 'tuan', thu: t, bd: homNay() }, o); ST.mail = st && { d: isoAdd(homNay(), st) }; const r = denHan(); CF.mail = a; ST.mail = b; return r; }, [o, st, thu]);
       ok(await han({}, 0, 0) && !await han({}, 0, 1) && !await han({}, 0, -1) && await han({}, -7, -1) && !await han({}, -1, -1) && await han({}, -7, 0), 'hằng tuần: đúng ngày, gửi bù khi máy tắt, không gửi sớm');
-      const AP = () => ctx.pages().filter(p => /app\.html/.test(p.url())), so = AP().length; for (const p of AP()) await p.evaluate(() => xem('em')); await w.evaluate(() => moApp('#goi')); await pp.waitForTimeout(1500);   // có thể đang mở nhiều thẻ AFB: đúng 1 thẻ chuyển sang Gói thầu, không mở thêm
+      const AP = () => ctx.pages().filter(p => /app\.html/.test(p.url())), so = AP().length; for (const p of AP()) await p.evaluate(() => xem('em')); await w.evaluate(() => moApp('#goi')); await pp.waitForTimeout(1500);   // có thể đang mở nhiều thẻ BOT: đúng 1 thẻ chuyển sang Gói thầu, không mở thêm
       ok(AP().length === so && (await Promise.all(AP().map(p => p.evaluate(() => !document.querySelector('#v-goi').hidden)))).filter(Boolean).length === 1, 'nhấp thông báo ⇒ mở danh sách gói thầu');
     },
     async that() {

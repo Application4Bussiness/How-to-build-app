@@ -1,4 +1,4 @@
-/* AFB Tải hồ sơ thầu — chạy TRONG trang muasamcong, và CHỈ trong cửa sổ tải do tiện ích mở (cờ sessionStorage afbbot = 1).
+/* BOT Hồ sơ thầu — chạy TRONG trang muasamcong, và CHỈ trong cửa sổ tải do tiện ích mở (cờ sessionStorage afbbot = 1).
    Trang muasamcong người dùng tự mở không bị đụng tới.
    - Bắt mã tệp (fileId) trang gửi tới VNeGP Agent (localhost:1234), tiện ích tự nhờ Agent lấy tệp.
    - Giữ kết quả tìm kiếm và tệp do trang tự dựng (Xuất Excel, Tải TBMT), tiện ích lưu lại đúng thư mục của gói. */

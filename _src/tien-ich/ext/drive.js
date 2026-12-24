@@ -1,5 +1,5 @@
 /* Mã dán vào Apps Script của người dùng. __KHOA__ được thay bằng khoá riêng của từng máy khi bấm Sao chép mã. */
-const MA_DRIVE = `// AFB Tải hồ sơ thầu — lưu tệp vào Google Drive của bạn và gửi báo cáo bằng email của bạn.
+const MA_DRIVE = `// BOT Hồ sơ thầu — lưu tệp vào Google Drive của bạn và gửi báo cáo bằng email của bạn.
 const KHOA = '__KHOA__';
 const THU_MUC = 'Ho so thau';
 
@@ -22,7 +22,7 @@ function doPost(e) {
 function guiMail(d) {
   const nho = CacheService.getScriptCache();
   if (d.id && nho.get(d.id)) return { ok: true };   // báo cáo này đã gửi, không gửi lặp
-  MailApp.sendEmail({ to: d.to, cc: d.cc || '', subject: d.tieuDe, htmlBody: d.html, name: 'AFB Tải hồ sơ thầu' });
+  MailApp.sendEmail({ to: d.to, cc: d.cc || '', subject: d.tieuDe, htmlBody: d.html, name: 'BOT Hồ sơ thầu' });
   if (d.id) nho.put(d.id, '1', 21600);
   return { ok: true };
 }
@@ -31,5 +31,5 @@ function thuMuc(cha, ten) {
   try { const co = cha.getFoldersByName(ten); return co.hasNext() ? co.next() : cha.createFolder(ten); } finally { khoa.releaseLock(); }
 }
 function tra(o) { return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }
-function doGet() { return ContentService.createTextOutput('AFB Tải hồ sơ thầu đang chạy.'); }
+function doGet() { return ContentService.createTextOutput('BOT Hồ sơ thầu đang chạy.'); }
 `;
