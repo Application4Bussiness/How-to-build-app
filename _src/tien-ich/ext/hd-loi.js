@@ -110,7 +110,7 @@ const P = [
   { ten: 'Sao chép mã kết nối', tt: [
     ['Tại mục Cài đặt, Google Drive, nhấp Sao chép mã.', ['d0', 'copy', 'bam'], ['d1', 'copy', 'khoanh']],
     ['Nhấp liên kết script.google.com và đăng nhập tài khoản Google.', ['d1', 'lk', 'bam']]],
-    ly: 'Mã chứa khóa riêng của máy tính này, không gửi cho người khác.' },
+    ly: 'Nên sử dụng một email mới chuyên dụng cho công việc này. Mã chứa khóa riêng của máy tính, không gửi cho người khác.' },
   { ten: 'Dán mã vào Apps Script', tt: [
     ['Nhấp vào vùng soạn thảo, nhấn Ctrl + A rồi nhấn Delete để xóa mã có sẵn.', ['a1', 'ma', 'bam'], ['a2', 'ma', 'khoanh']],
     ['Nhấn Ctrl + V để dán mã vừa sao chép.', ['a2x', 'ma', 'bam'], ['a3']],
@@ -164,7 +164,7 @@ const P = [
   ['search', 'Không tìm thấy bệnh viện', 'Nhập tên, nhấp Tìm tên này trên muasamcong, sau đó nhấp Thêm.'],
   ['file-text', 'Gói thầu báo còn thiếu tệp', 'Mở VNeGP Agent, sau đó nhấp Rà soát và tải ngay.'],
   ['clock', 'Tiện ích chưa chạy theo lịch', 'Kiểm tra Chrome đang mở, mục Tự rà mỗi ngày đã được đánh dấu và đã qua giờ hẹn.'],
-  ['cloud', 'Google Drive không nhận tệp', 'Kiểm tra quyền truy cập đã chọn là Bất kỳ ai. Nếu tài khoản công ty bị giới hạn, sử dụng Gmail cá nhân.'],
+  ['cloud', 'Google Drive không nhận tệp', 'Kiểm tra quyền truy cập đã chọn là Bất kỳ ai. Nếu tài khoản công ty bị giới hạn, sử dụng Gmail chuyên dụng.'],
   ['mail', 'Chưa nhận được báo cáo email', 'Mở mục Báo cáo email và xem dòng trạng thái, sau đó nhấp Gửi thử báo cáo. Kiểm tra cả thư mục Thư rác.'],
   ['package', 'Cập nhật phiên bản tiện ích', 'Giải nén bộ mới đè lên thư mục cũ, mở chrome://extensions và nhấp biểu tượng tải lại. Danh sách theo dõi được giữ nguyên.'],
   ['refresh-cw', 'muasamcong phản hồi chậm hoặc bảo trì', 'Tiện ích tự thử lại ba lần. Nhấp Rà soát và tải ngay khi trang hoạt động trở lại.']] },
@@ -172,5 +172,76 @@ const P = [
   ['shield-check', 'Không truyền dữ liệu về nhà phát triển', 'Dữ liệu chỉ lưu trên máy tính và Google Drive của người dùng. Báo cáo gửi từ tài khoản Google của người dùng.'],
   ['lock-keyhole', 'Không yêu cầu đăng ký tài khoản', 'Người dùng chỉ đăng nhập muasamcong khi tải danh mục hàng hóa trúng thầu.'],
   ['cloud', 'Giới hạn dung lượng Google Drive', 'Tệp lớn hơn 34 MB được lưu trên máy tính do giới hạn của Google.'],
-  ['globe', 'Nguồn dữ liệu', 'Tiện ích độc lập, không thuộc Hệ thống mạng đấu thầu quốc gia. Danh mục cơ sở y tế từ OpenStreetMap, giấy phép ODbL.']] }
+  ['globe', 'Nguồn dữ liệu', 'Tiện ích độc lập, không thuộc Hệ thống mạng đấu thầu quốc gia. Danh mục cơ sở y tế từ OpenStreetMap, giấy phép ODbL.']] },
+{ id: 'tuy-chinh', ten: 'Tùy chỉnh', mota: 'Trách nhiệm bảo mật và cách mở rộng tiện ích cho ngành hàng khác', loai: 'tuy', the: [
+  ['shield-check', 'Bảo mật', 'Tiện ích do người phát triển xây dựng bằng Claude Code và đang sử dụng trong công việc thực tế. Người dùng khác tự chịu trách nhiệm về bảo mật thông tin và dữ liệu khi cung cấp email để sử dụng tiện ích.', 'Tạo một email mới chuyên dụng cho công việc này. Không sử dụng email cá nhân hoặc email công ty đang chứa dữ liệu quan trọng.'],
+  ['layers', 'Tính mở rộng', 'Tiện ích hiện hướng tới chủ đầu tư là bệnh viện và cơ sở y tế khám chữa bệnh. Chưa xác định được tính khả thi đối với nhóm mặt hàng thuộc ngành khác.', 'Điền thông tin công việc, sao chép prompt và gửi cho Claude Code để dựng một tiện ích phù hợp với ngành hàng.']],
+  o: [['nganh', 'Ngành hàng', 'thiết bị trường học'], ['cdt', 'Chủ đầu tư', 'trường học, sở giáo dục'], ['tukhoa', 'Từ khóa', 'bàn ghế, máy chiếu, bảng tương tác'], ['muctieu', 'Mục tiêu công việc', 'nhận báo cáo gói mới mỗi sáng']] }
 ];
+/* Prompt ở Phần Tùy chỉnh. {{…}} được thay bằng thông tin người dùng điền, để trống thì giữ chỗ cần điền trong ngoặc vuông. */
+const PROMPT = `Hãy dựng cho tôi một tiện ích Chrome theo dõi gói thầu trên muasamcong.mof.gov.vn, phù hợp với ngành hàng và mục tiêu công việc dưới đây. Tôi không biết lập trình, hãy trả lời bằng tiếng Việt, giải thích ngắn gọn và hướng dẫn từng bước.
+
+# 1. Thông tin công việc
+- Ngành hàng: {{nganh}}
+- Chủ đầu tư cần theo dõi: {{cdt}}
+- Từ khóa mặt hàng: {{tukhoa}}
+- Mục tiêu công việc: {{muctieu}}
+
+Trước khi làm, hãy hỏi tôi tối đa 5 câu về những điểm còn thiếu, ví dụ địa bàn, loại gói thầu, tài liệu cần tải, người nhận báo cáo, tần suất.
+
+# 2. Bản gốc để phát triển tiếp
+Tải và đọc bộ cài BOT Hồ sơ thầu, bản dành cho ngành y tế:
+https://application4bussiness.github.io/How-to-build-app/tai-ve/bot-ho-so-thau.zip
+Nếu không tải được, hãy yêu cầu tôi gửi tệp này.
+
+Vai trò của các tệp trong thư mục tien-ich:
+- bg.js: tra cứu theo lịch, tải tài liệu, lưu tệp, gửi thông báo và báo cáo.
+- page.js: thao tác trong trang muasamcong.
+- csyt.js: danh mục cơ sở y tế theo tỉnh, thành phố.
+- mathang.js: nhóm từ khóa mặt hàng.
+- baocao.js: lập báo cáo email. drive.js: mã Apps Script để lưu Google Drive và gửi email.
+- app.html, app.js, app.css: giao diện.
+
+Giữ phần tra cứu, tải, lưu và báo cáo đang chạy tốt. Chỉ thay những phần gắn với ngành y tế:
+- Danh mục trong csyt.js, thay bằng danh mục chủ đầu tư của ngành tôi, có tỉnh hoặc thành phố. Lấy từ nguồn công khai và ghi rõ nguồn.
+- Nhóm từ khóa trong mathang.js.
+- Hàm laYTe trong bg.js, hiện chỉ gợi ý tên đơn vị y tế.
+- Hàm kqOpen trong page.js, hiện mở mục "Thiết bị, vật tư y tế" khi tra cứu hàng hóa trúng thầu.
+- Loại cơ sở, tên gọi, ví dụ và câu chữ trong app.html, app.js và baocao.js.
+
+# 3. Đánh giá tính khả thi trước khi viết mã
+Khảo sát ít nhất 5 gói thầu thật đã công khai của ngành tôi, gồm gói đang mời thầu, đã mở thầu và đã có kết quả. Sau đó lập bảng cho biết từng nội dung sau làm được, làm được có điều kiện hay không làm được, kèm lý do:
+- Tìm gói thầu theo tên và mã chủ đầu tư.
+- Các loại gói thường gặp, gồm hàng hóa, xây lắp, tư vấn, phi tư vấn, hỗn hợp, chào giá trực tuyến.
+- Tài liệu có ở từng giai đoạn, tài liệu nào cần VNeGP Agent hoặc tài khoản nhà thầu.
+- Tra cứu hàng hóa trúng thầu của ngành tôi.
+Nếu không truy cập được muasamcong, hãy nói rõ và hướng dẫn tôi cung cấp ảnh chụp hoặc mở quyền truy cập, không tự suy đoán. Chờ tôi đồng ý với bảng này rồi mới viết mã.
+
+# 4. Chức năng cần có
+1. Chọn chủ đầu tư theo vùng, tỉnh hoặc tên, tìm được cả khi nhập không dấu. Danh sách được lưu và cộng dồn.
+2. Khai báo từ khóa mặt hàng, đánh dấu gói thầu khớp từ khóa.
+3. Tự tra cứu mỗi ngày theo giờ đã đặt khi Chrome đang mở. Nếu mở máy muộn thì chạy bù.
+4. Phân biệt các bước kế hoạch, đang mời thầu, đã đóng thầu, có kết quả. Cập nhật khi gói thầu thay đổi hoặc gia hạn.
+5. Tải tài liệu đã công khai và xếp vào thư mục theo chủ đầu tư và gói thầu, trên máy tính hoặc Google Drive.
+6. Hiển thị thông báo trên máy tính. Gửi báo cáo email với người nhận, CC, tần suất, loại thông tin và địa bàn do tôi chọn. Lập báo cáo theo quy tắc cố định, không gọi API trả phí.
+7. Hiển thị tiến độ, nhật ký, nút Dừng và câu báo lỗi dễ hiểu.
+
+# 5. Yêu cầu kỹ thuật và bảo mật
+- Chrome Manifest V3, chỉ xin những quyền cần thiết và giải thích từng quyền cho tôi.
+- Chỉ lấy thông tin công khai. Không vượt mã xác thực, không đọc hoặc lưu mật khẩu. Nghỉ giữa các lượt tải để không gây tải nặng cho muasamcong.
+- Dữ liệu chỉ nằm trên máy và tài khoản Google của tôi, không gửi về máy chủ khác.
+- Không ghi email, khóa hoặc dữ liệu thật vào mã nguồn. Hướng dẫn tôi dùng một email riêng cho việc này.
+- Đặt tên và biểu tượng mới, không dùng tên của cơ quan nhà nước.
+
+# 6. Kiểm thử
+- Dựng trang giả lập để thử tự động các trường hợp: có gói mới, gói đổi bước, trang phản hồi chậm, tên chủ đầu tư không khớp, gửi email lỗi.
+- Thử trên muasamcong với ít nhất 3 chủ đầu tư và mở từng tệp đã tải để kiểm tra nội dung.
+- Báo rõ phần nào đã thử đạt, phần nào chưa thử được.
+
+# 7. Bàn giao
+- Tệp zip để cài vào Chrome, kèm hướng dẫn cài đặt từng bước có hình.
+- Hướng dẫn nối Google Drive và email.
+- Danh sách giới hạn hiện có và cách cập nhật khi muasamcong thay đổi giao diện.
+
+Hãy bắt đầu bằng các câu hỏi ở mục 1.`;
+const dienPrompt = v => PROMPT.replace(/\{\{(\w+)\}\}/g, (m, k) => { const o = P[P.length - 1].o.find(x => x[0] === k); return (v[k] || '').trim() || '[điền ' + o[1].toLowerCase() + ', ví dụ ' + o[2] + ']'; });

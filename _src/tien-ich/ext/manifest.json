@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "BOT Hồ sơ thầu",
   "short_name": "BOT Hồ sơ thầu",
-  "version": "1.1.1",
+  "version": "1.1.2",
   "description": "Theo dõi gói thầu của các bệnh viện bạn chọn, mỗi ngày tự tải hồ sơ từ muasamcong về máy, Google Drive và gửi báo cáo email.",
   "icons": {
     "16": "icon16.png",
