@@ -3,7 +3,7 @@ const $ = s => document.querySelector(s), O = (i, c = '') => `<div class="o ${c}
 const T = [{ id: 'dau', bia: 1 }, ...P], NGAN = { 'cong-dung': 'Giới thiệu', 'cai-dat': 'Cài đặt', 'thiet-lap': 'Thiết lập', tai: 'Tải hồ sơ', 'ket-qua': 'Hàng trúng thầu', drive: 'Google Drive', agent: 'VNeGP Agent', 'hoi-dap': 'Sự cố' };
 const CU2 = { 'vi-du': 'nguyen-ly', 'benh-vien': 'thiet-lap', 'mat-hang': 'thiet-lap' };
 let i = 0, b = 0, t = 0, chayTD = !YEN, phats = [];
-const VONG = { bia: [['bt'], ['bt', 'q1', 'nhin', 2200], ['z1', 'tim', 'go', LV], ['z2', 'tbmt', 'bam'], ['bt', 'q2', 'nhin', 3600], ['bt', 'q3', 'nhin', 3600], ['bt', 'q4', 'nhin', 3600], ['r4', 'hang', 'khoanh'], ['bt']] };
+const VONG = { bia: [['bt'], ['bt', 'q1', 'nhin', 2200], ['z0'], ['z1', 'tim', 'go', LV], ['z2', 'tbmt', 'bam'], ['z2', 'hsmt', 'bam'], ['z2', 'lamro', 'bam'], ['bt', 'q2', 'nhin', 3600], ['bt', 'q3', 'nhin', 3600], ['bt', 'q4', 'nhin', 3600], ['r4', 'hang', 'khoanh'], ['bt']] };
 async function vong(E, C) { const p = new Phat(E); phats.push(p); while (await p.chay(C)); }
 const trang = {
   bia: () => `<div class="bia"><div class="l"><p class="up">${BIA.tren}</p><h1 class="up" style="--d:.1s">${BIA.ten}</h1><p class="up" style="--d:.2s">${BIA.mota}</p><div class="nut2 up" style="--d:.35s"><button class="taive" data-d="1">${ic('play')}${BIA.nut}</button>${WEB ? `<a class="taive p" href="${ZIPURL}" download>${ic('download')}${BIA.nut2}</a>` : ''}</div></div><div class="r"><div class="phim ca" id="ph"></div></div></div>`,

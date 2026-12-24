@@ -21,7 +21,7 @@ Người dùng thiết lập một lần, tiện ích tự động thực hiện
 
 ### Bước 2.2. Tiện ích tự tra cứu
 1. Đến giờ đã đặt, tiện ích tự khởi động, không cần người dùng thao tác.
-2. Tiện ích tự mở muasamcong, nhập tên từng bệnh viện và tìm gói thầu.
+2. Tiện ích tự mở một cửa sổ Chrome riêng, vào muasamcong, nhập tên từng bệnh viện và tìm gói thầu.
 
 ### Bước 2.3. Tiện ích tự tải tài liệu
 1. Tiện ích mở từng gói thầu, lần lượt vào các thẻ và tải tài liệu đã công bố.
@@ -109,10 +109,10 @@ Chạy ngay khi cần hoặc tự động theo lịch hằng ngày
 
 ### Bước 6.1. Thực hiện tra cứu
 1. Mở mục Gói thầu và nhấp Rà soát và tải ngay.
-2. Tiện ích tra cứu lần lượt từng bệnh viện trên muasamcong.
-3. Với mỗi gói thầu, tiện ích mở từng thẻ và tải tài liệu đã được công bố.
+2. Tiện ích tự mở một cửa sổ Chrome riêng và tra cứu lần lượt từng bệnh viện trên muasamcong.
+3. Với mỗi gói thầu, tiện ích tự mở từng thẻ và tải tài liệu đã được công bố.
 4. Theo dõi tiến độ trên bảng gói thầu.
-Lưu ý. Trong quá trình tra cứu, Chrome mở một cửa sổ thu nhỏ. Không đóng cửa sổ này, tiện ích tự đóng khi hoàn tất.
+Lưu ý. Cửa sổ này mặc định thu nhỏ trên thanh tác vụ. Để xem tiện ích thao tác, đánh dấu Hiện cửa sổ khi đang tải trong mục Cài đặt. Không đóng cửa sổ, tiện ích tự đóng khi hoàn tất.
 
 ### Bước 6.2. Xem danh sách gói thầu
 1. Cột Bước thể hiện giai đoạn hiện tại và thời điểm đóng thầu.

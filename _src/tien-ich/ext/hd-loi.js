@@ -14,9 +14,9 @@ const P = [
     ['Chọn bệnh viện, nhập từ khóa mặt hàng và đặt giờ chạy hằng ngày.', ['b2', 'them', 'bam'], ['m2', 'kw', 'khoanh'], ['d0', 'gio', 'khoanh']]] },
   { ten: 'Tiện ích tự tra cứu', tt: [
     ['Đến giờ đã đặt, tiện ích tự khởi động, không cần người dùng thao tác.', ['bt'], ['bt', 'q1', 'nhin']],
-    ['Tiện ích tự mở muasamcong, nhập tên từng bệnh viện và tìm gói thầu.', ['z1', 'tim', 'go', LV], ['z1', 'nut', 'bam']]] },
+    ['Tiện ích tự mở một cửa sổ Chrome riêng, vào muasamcong, nhập tên từng bệnh viện và tìm gói thầu.', ['z0'], ['z1', 'tim', 'go', LV], ['z1', 'nut', 'bam']]] },
   { ten: 'Tiện ích tự tải tài liệu', tt: [
-    ['Tiện ích mở từng gói thầu, lần lượt vào các thẻ và tải tài liệu đã công bố.', ['z2', 'tbmt', 'bam'], ['z2', 'hsmt', 'bam'], ['z2', 'lamro', 'bam'], ['bt', 'q2', 'nhin', 4200]]] },
+    ['Tiện ích mở từng gói thầu, lần lượt vào các thẻ và tải tài liệu đã công bố.', ['z2', 'tbmt', 'bam'], ['z2', 'hsmt', 'bam'], ['z2', 'lamro', 'bam'], ['z3', 'mo', 'bam'], ['z3', 'kq', 'bam'], ['bt', 'q2', 'nhin', 4200]]] },
   { ten: 'Tiện ích tự xử lý dữ liệu', tt: [
     ['Tiện ích đặt lại tên tệp, đối chiếu gói thầu với mặt hàng đã khai báo và cập nhật giai đoạn của gói thầu.', ['bt', 'q3', 'nhin', 5200]]] },
   { ten: 'Tiện ích tự lưu trữ', tt: [
@@ -73,10 +73,10 @@ const P = [
 { id: 'tai', ten: 'Tra cứu và tải hồ sơ', mota: 'Chạy ngay khi cần hoặc tự động theo lịch hằng ngày', b: [
   { ten: 'Thực hiện tra cứu', tt: [
     ['Mở mục Gói thầu và nhấp Rà soát và tải ngay.', ['d0', 'goi', 'bam'], ['r0', 'ra', 'bam']],
-    ['Tiện ích tra cứu lần lượt từng bệnh viện trên muasamcong.', ['r1', 'tt', 'khoanh'], ['z1', 'tim', 'go', LV], ['z1', 'nut', 'bam']],
-    ['Với mỗi gói thầu, tiện ích mở từng thẻ và tải tài liệu đã được công bố.', ['z2', 'tbmt', 'bam'], ['z2', 'hsmt', 'bam'], ['z2', 'lamro', 'bam'], ['z3', 'mo', 'bam'], ['z3', 'kq', 'bam']],
+    ['Tiện ích tự mở một cửa sổ Chrome riêng và tra cứu lần lượt từng bệnh viện trên muasamcong.', ['r1', 'tt', 'khoanh'], ['z0'], ['z1', 'tim', 'go', LV], ['z1', 'nut', 'bam']],
+    ['Với mỗi gói thầu, tiện ích tự mở từng thẻ và tải tài liệu đã được công bố.', ['z2', 'tbmt', 'bam'], ['z2', 'hsmt', 'bam'], ['z2', 'lamro', 'bam'], ['z3', 'mo', 'bam'], ['z3', 'kq', 'bam']],
     ['Theo dõi tiến độ trên bảng gói thầu.', ['r2', 'hang', 'khoanh'], ['r3', 'hang', 'khoanh'], ['r4']]],
-    ly: 'Trong quá trình tra cứu, Chrome mở một cửa sổ thu nhỏ. Không đóng cửa sổ này, tiện ích tự đóng khi hoàn tất.' },
+    ly: 'Cửa sổ này mặc định thu nhỏ trên thanh tác vụ. Để xem tiện ích thao tác, đánh dấu Hiện cửa sổ khi đang tải trong mục Cài đặt. Không đóng cửa sổ, tiện ích tự đóng khi hoàn tất.' },
   { ten: 'Xem danh sách gói thầu', tt: [
     ['Cột Bước thể hiện giai đoạn hiện tại và thời điểm đóng thầu.', ['r4', 'buoc', 'khoanh']],
     ['Cột Hồ sơ thể hiện số tệp đã tải.', ['r4', 'st', 'khoanh']],

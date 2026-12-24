@@ -49,7 +49,7 @@ const deep = (pg, js) => pg.evaluate(`(()=>{const r=(${js}).getBoundingClientRec
   await p.evaluate(() => { document.querySelector('#copy').textContent = 'Đã sao chép'; }); await chup('d1', { copy: '#copy', lk: '#v-cd ol a' }); await p.evaluate(() => { document.querySelector('#copy').textContent = 'Sao chép mã'; });
   await p.fill('#drive', 'https://script.google.com/macros/s/AKfycb…/exec'); await chup('d2', { url: '#drive', nut: '#noidrive' });
   await dat(async () => { CF.noi = 'ca2'; CF.drive = 'x'; await ghi(); }); await p.evaluate(() => { document.querySelector('#d-bao').innerHTML = 'Đã nối. <a href="#">Mở thư mục Ho so thau trên Drive</a>'; }); await chup('d3', { bao: '#d-bao', noi: '#v-cd .the:nth-child(2) label:nth-of-type(2)' });
-  Object.assign(V, {"s3":{"tim":[1.1,25.44,40.59,5.6],"nut":[41.7,25.44,5,5.6]},"s4":{"tbmt":[66.5,51.6,6.8,4.4],"hsmt":[13.86,47,9.1,3.9],"lamro":[24.12,47,8.4,3.9]}});   // s3, s4: chup-msc.cjs
+  Object.assign(V, {"s3":{"tim":[1.1,25.44,40.59,5.6],"nut":[41.7,25.44,5,5.6]},"s4":{"tbmt":[66.5,51.6,6.8,4.4],"hsmt":[13.86,47,9.1,3.9],"lamro":[24.12,47,8.4,3.9]},"s5":{"mo":[14.8,41,10,4],"kq":[25.6,41,14.4,4]}});   // s3, s4, s5: chup-msc.cjs
   V.s1 = { tim: [0.2, 23.8, 38.6, 5.6], dn: [83.4, 10.3, 7.4, 5] }; V.s2 = { tbmt: [67, 49.3, 7.2, 4], hsmt: [13.4, 44.9, 9.4, 3.8], lamro: [23.4, 44.9, 8.6, 3.8], mo: [14.8, 39, 10, 4], kq: [25.4, 39, 14.6, 4] };   // muasamcong
   await c.close(); fs.writeFileSync(path.join(OUT, 'vung.js'), 'const VUNG_ANH=' + JSON.stringify(V) + ';\n'); console.log(Object.keys(V).join(' '));
 })();
