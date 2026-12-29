@@ -9,13 +9,13 @@
  *   5. Chỉ trả dữ liệu cho người có tên trong tab "Người dùng", sau khi nhập đúng mã 6 số gửi qua email.
  *
  * Cài lần đầu: dán tệp này, chọn hàm caiDat, bấm Chạy, cho phép. Sau đó Triển khai, chọn Ứng dụng web.
- * Khoá bí mật do caiDat tự tạo và cất trong Thuộc tính tập lệnh, không nằm trong mã.
+ * Khóa bí mật do caiDat tự tạo và cất trong Thuộc tính tập lệnh, không nằm trong mã.
  */
 
 var TAB = { kq: 'Kết quả', nhom: 'Nhóm hàng', hang: 'Hãng', cs: 'Cơ sở y tế', ng: 'Người dùng', td: 'Theo dõi', dt: 'Đối thủ', cot: 'Tên cột', tep: 'Tệp đã nạp', ch: 'Cấu hình', nk: 'Nhật ký' };
 var DAU = {
   kq: ['Mã dòng', 'Ngày nạp', 'Lĩnh vực', 'Nhóm hàng', 'Tên hàng hóa', 'Quy cách, hàm lượng', 'Đơn vị tính', 'Số lượng', 'Đơn giá trúng thầu', 'Hãng', 'Hãng (theo tệp gốc)', 'Xuất xứ', 'Số lưu hành, số đăng ký', 'Nhà thầu trúng', 'Mã nhà thầu', 'Cơ sở y tế', 'Tỉnh, thành phố', 'Mã gói thầu (TBMT)', 'Hình thức', 'Ngày có kết quả', 'Số quyết định', 'Thời gian hợp đồng (tháng)', 'Số nhà thầu dự', 'Tệp nguồn'],
-  nhom: ['Lĩnh vực', 'Nhóm hàng', 'Từ khoá nhận vào', 'Từ khoá loại ra'],
+  nhom: ['Lĩnh vực', 'Nhóm hàng', 'Từ khóa nhận vào', 'Từ khóa loại ra'],
   hang: ['Hãng', 'Cách viết khác', 'Vai trò', 'Nước', 'Ghi chú'],
   cs: ['Cơ sở y tế', 'Cách viết khác', 'Tỉnh, thành phố', 'Loại hình', 'Ghi chú'],
   ng: ['Email', 'Họ tên', 'Vai trò', 'Đang dùng', 'Nhận email', 'Tỉnh quan tâm', 'Đăng nhập lần cuối'],
@@ -107,14 +107,15 @@ function caiDat() {
   ScriptApp.getProjectTriggers().forEach(function (t) { if (/^(tuDong|banTinTuan)$/.test(t.getHandlerFunction())) ScriptApp.deleteTrigger(t); });
   ScriptApp.newTrigger('tuDong').timeBased().everyHours(1).create();
   ScriptApp.newTrigger('banTinTuan').timeBased().onWeekDay(ScriptApp.WeekDay.MONDAY).atHour(7).create();
-  dongGoi(); nhatKy_('Cài đặt', 'Đã tạo đủ tab, hẹn giờ và khoá bí mật');
-  return kiemTra();
+  dongGoi(); nhatKy_('Cài đặt', 'Đã tạo đủ tab, hẹn giờ và khóa bí mật');
+  var s = tinhTrang_(); Logger.log(s); bao_('Đã cài đặt xong'); return s;
 }
-function kiemTra() {
+function kiemTra() { var s = tinhTrang_(), ui = SpreadsheetApp.getUi(); ui.alert('Kiểm tra cài đặt', s, ui.ButtonSet.OK); }
+function bao_(s) { try { SpreadsheetApp.getActive().toast(s, 'Kết quả thầu', 8); } catch (e) {} }
+function tinhTrang_() {
   var ch = cauHinh_(), n = dong_('kq').length, tm = thuMuc_(), P = PropertiesService.getScriptProperties();
   var s = ['Số dòng kết quả: ' + n, 'Thư mục đọc được: ' + (tm.map(function (f) { return f.getName(); }).join(', ') || 'chưa có'), 'Người dùng đang bật: ' + nguoi_().length,
-    'Hẹn giờ: ' + ScriptApp.getProjectTriggers().length, 'Khoá bí mật: ' + (P.getProperty('KHOA') ? 'đã có' : 'chưa có'), 'Email còn gửi được hôm nay: ' + MailApp.getRemainingDailyQuota(), 'Địa chỉ ứng dụng: ' + (ch['Địa chỉ ứng dụng'] || 'chưa điền')].join('\n');
-  Logger.log(s); try { SpreadsheetApp.getUi().alert('Kiểm tra cài đặt', s, SpreadsheetApp.getUi().ButtonSet.OK); } catch (e) {}
+    'Hẹn giờ: ' + ScriptApp.getProjectTriggers().length, 'Khóa bí mật: ' + (P.getProperty('KHOA') ? 'đã có' : 'chưa có'), 'Email còn gửi được hôm nay: ' + MailApp.getRemainingDailyQuota(), 'Địa chỉ ứng dụng: ' + (ch['Địa chỉ ứng dụng'] || 'chưa điền')].join('\n');
   return s;
 }
 
@@ -129,7 +130,7 @@ function napTepMoi() {
       var ten = f.getName(), loai = f.getMimeType(), sua = String(f.getLastUpdated().getTime());
       if (!/^~\$/.test(ten) && da[f.getId()] !== sua && (/\.(xlsx|csv)$/i.test(ten) || loai === 'application/vnd.google-apps.spreadsheet')) ds.push({ f: f, ten: ten, loai: loai, sua: sua });
     });
-    if (!ds.length) return tong;                                         // không có tệp mới thì nghỉ ngay
+    if (!ds.length) { bao_('Không có tệp mới'); return tong; }           // không có tệp mới thì nghỉ ngay
     var bo = boChuan_(), co = {}; dong_('kq').forEach(function (r) { co[r[C.ma]] = 1; });
     ds.sort(function (a, b) { return a.sua - b.sua; }).every(function (x) {
       if (Date.now() - t0 > 240000) return false;                        // gần hết 6 phút của Google thì dừng, lượt sau đọc tiếp
@@ -148,6 +149,7 @@ function napTepMoi() {
     if (bo.hangMoi.length) ghiThem_('hang', bo.hangMoi); if (bo.csMoi.length) ghiThem_('cs', bo.csMoi);
     if (moi.length) { ghiThem_('kq', moi); dongGoi(); }
     if (tong.tep) nhatKy_('Nạp tệp', tong.tep + ' tệp, thêm ' + tong.them + ' dòng, bỏ ' + tong.trung + ' dòng trùng');
+    bao_('Đã đọc ' + tong.tep + ' tệp, thêm ' + tong.them + ' dòng, bỏ ' + tong.trung + ' dòng trùng');
     if (moi.length) baoMoi_(moi);
     return tong;
   } finally { khoa.releaseLock(); }

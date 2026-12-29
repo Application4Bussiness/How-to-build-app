@@ -1,6 +1,6 @@
 # AFB — sổ bàn giao (việc đang làm dở)
 
-Cập nhật: 23/12/2026. Tài khoản / phiên sau đọc file này để làm tiếp.
+Cập nhật: 29/12/2026. Tài khoản / phiên sau đọc file này để làm tiếp.
 
 ## 0. Trạng thái
 - Đã đẩy lên `main` và GitHub Pages đã chạy (18/12/2026): **https://application4bussiness.github.io/How-to-build-app/**
@@ -45,6 +45,16 @@ Cập nhật: 23/12/2026. Tài khoản / phiên sau đọc file này để làm 
 - Báo cáo email (v1.1.0): `ext/baocao.js` lập báo cáo theo quy tắc cố định, KHÔNG dùng AI / API trả phí (người dùng chốt); gửi bằng `MailApp` trong mã Apps Script của người dùng (`drive.js`, `ban: 2`; bản cũ phải dán lại mã + triển khai phiên bản mới). Cài đặt ở `CF.mail`, trạng thái lần gửi ở `ST.mail`, sự kiện của gói ở `sk {l, luc, ghi}`. Gửi sau lượt rà tự động, hỏng thì thử 3 lần / ngày. Cảnh `n0`, `n1` = thông báo Windows, `h0`–`h2` = hộp thư (`em.webp` là email thật do tiện ích lập). CHƯA thử gửi bằng tài khoản Google thật.
 - Phần 13 Tùy chỉnh (`loai: 'tuy'`): cảnh báo bảo mật, tính mở rộng, prompt cho Claude Code. Prompt là `PROMPT` ở cuối `hd-loi.js`, nêu tên tệp / hàm cần thay (`csyt.js`, `mathang.js`, `laYTe`, `kqOpen`) ⇒ đổi tên các chỗ này thì sửa cả prompt.
 - `SOI=1` in các lệnh trang gọi; `LIET=1` chỉ rà, không tải. Danh mục `csyt.js` từ OpenStreetMap, có thể lẫn vài cơ sở tư.
+
+## 0d. Đợt 29/12/2026: bài "Tự xây ứng dụng phân tích kết quả thầu" (`ung-dung-thau/`)
+- Người dùng yêu cầu bài A–Z cho người không biết lập trình: đã có tệp kết quả trúng thầu (thuốc và vật tư) ⇒ Google Sheet + Apps Script ⇒ GitHub Pages ⇒ ứng dụng cài trên điện thoại, máy tính ⇒ cải tiến bằng Claude Code. Dữ liệu 100% bịa, không nhóm hàng / hãng nào gợi tới công ty; cột đơn giá có sẵn nhưng để trống (có số thì ứng dụng tự hiện thước đo Giá trị).
+- Phần xuất bản: `ung-dung-thau/index.html` + `hd.js` + `hd.css` (17 phần, 123 màn hoạt ảnh) · `ung-dung-thau/app/` (ứng dụng mẫu chạy thật, cài được, mở được khi mất mạng) · `ung-dung-thau/anh/` (ảnh chụp ứng dụng) · `tai-ve/ung-dung-thau/` (bảng mẫu có dữ liệu, bảng trống, 6 tệp kết quả mẫu, bộ khung ứng dụng). **Không sửa tay** `index.html`, `hd.js`, `hd.css`, `anh/`, `du-lieu-mau.js`, tệp tải về.
+- Nguồn ở `_src/ung-dung/`: `hd/loi.js` (lời từng bước), `hd/prompt.js` (prompt đầy đủ + 12 mẫu cải tiến), `hd/man.js` (màn vẽ), `hd/trinh-chieu.js`, `hd/them.css`; trình phát dùng chung `_src/tien-ich/ext/hd-man.js` (sửa ở đó thì dựng lại cả hai bài). `khung/` = tệp chép vào bộ khung: máy chủ `may-chu/Ma.gs`, `CLAUDE.md`, `README.md`. Giao diện ứng dụng sửa thẳng ở `ung-dung-thau/app/`.
+- Dựng lại tất cả: `node _src/test/srv.cjs . 8765 &` rồi `bash _src/ung-dung/dung.sh` (~40 giây, đúng thứ tự, hỏng thì dừng). Chỉ sửa lời thì `node _src/ung-dung/dung-hd.cjs` là đủ.
+- Thử: `node _src/ung-dung/thu-app.cjs may | dt | noi` (52 bài), `node _src/ung-dung/thu-hd.cjs [chup <thư mục>]`; `chay-mau.cjs` chạy `Ma.gs` thật trong Node với Google giả lập (`gia-lap.cjs`, 31 bài).
+- Đổi tệp của `app/` ⇒ tăng `?v=` trong `app/index.html` và hằng `V` ở `app/sw.js` (máy đã cài mới nhận bản mới).
+- Tên bịa: tránh trùng nơi có thật (đã bỏ Thốt Nốt, Hồ Gươm). Tên lớp CSS trong `man.js` tránh `cam`, `x`; tên màn tránh bắt đầu bằng `z`, `bt`, `n0`, `h0`, `r1`, `r2` (trình phát coi là màn BOT).
+- CHƯA làm: chạy thử trên tài khoản Google thật (mới thử bằng Google giả lập); nối máy chủ tự động bằng clasp (`khung/may-chu/noi-tu-dong.yml`, phần nâng cao, cần OAuth client riêng) chưa chạy thật.
 
 ## 1. Đã xong
 - Thương hiệu **AFB** (dòng mô tả "Application for Business"), định vị "Kho ứng dụng miễn phí cho doanh nghiệp":

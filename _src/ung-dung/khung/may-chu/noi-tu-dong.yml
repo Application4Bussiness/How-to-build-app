@@ -1,0 +1,33 @@
+# Mỗi khi may-chu/Ma.gs trên nhánh main thay đổi, GitHub tự đưa mã mới vào Apps Script và cập nhật đúng bản đang chạy.
+# Muốn dùng: chép tệp này thành .github/workflows/may-chu.yml và tạo ba khóa SCRIPT_ID, DEPLOYMENT_ID, CLASPRC_JSON.
+name: Cập nhật máy chủ
+on:
+  push:
+    branches: [main]
+    paths: ['may-chu/Ma.gs', 'may-chu/appsscript.json']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency: may-chu
+jobs:
+  cap-nhat:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Đưa mã vào Apps Script
+        env:
+          CLASPRC_JSON: ${{ secrets.CLASPRC_JSON }}
+          SCRIPT_ID: ${{ secrets.SCRIPT_ID }}
+          DEPLOYMENT_ID: ${{ secrets.DEPLOYMENT_ID }}
+        run: |
+          npm install --global @google/clasp@3.4.1
+          mkdir -p "$RUNNER_TEMP/gas"
+          cp may-chu/Ma.gs may-chu/appsscript.json "$RUNNER_TEMP/gas/"
+          printf '%s' "$CLASPRC_JSON" > "$HOME/.clasprc.json"
+          printf '{"scriptId":"%s","rootDir":"."}' "$SCRIPT_ID" > "$RUNNER_TEMP/gas/.clasp.json"
+          cd "$RUNNER_TEMP/gas"
+          clasp push --force
+          clasp update-deployment "$DEPLOYMENT_ID" --description "Cập nhật từ GitHub ${GITHUB_SHA::7}"

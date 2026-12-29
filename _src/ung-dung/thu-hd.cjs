@@ -1,0 +1,20 @@
+/* Thử trang hướng dẫn: mọi cảnh có đủ màn và chỗ chỉ, vùng chỉ nằm trong khung, không lỗi console, không tràn ngang.
+   node _src/ung-dung/thu-hd.cjs [chup <thư mục>]   cần máy chủ tĩnh ở cổng 8765 */
+const { chromium } = require('playwright'), fs = require('fs'), U = 'http://localhost:8765/ung-dung-thau/', ra = process.argv[2] === 'chup' ? process.argv[3] : '';
+(async () => {
+  const b = await chromium.launch(); let loi = 0; const bao = s => { loi++; console.log('LỖI', s); };
+  /* 1. từng cảnh */
+  const p = await (await b.newContext({ viewport: { width: 1440, height: 810 } })).newPage(); p.on('pageerror', e => bao('js ' + e.message)); p.on('console', m => m.type() === 'error' && bao('console ' + m.text())); p.on('requestfailed', r => bao('tải hỏng ' + r.url())); p.on('response', r => r.status() >= 400 && bao(r.status() + ' ' + r.url()));
+  await p.goto(U); await p.waitForTimeout(500);
+  const kq = await p.evaluate(() => { const L = [], M = new Set(), h = document.createElement('div'); h.className = 'phim'; h.style.cssText = 'position:fixed;left:0;top:0;width:1180px'; document.body.append(h); const f = new Phat(h);
+    const xet = (c, noi) => { M.add(c[0]); if (!MAN[c[0]]) return L.push(noi + ' thiếu màn ' + c[0]); f.man = ''; f.lop.innerHTML = ''; f.mo(c[0]); if (!c[1]) return; try { const r = f.vung(c[1]); if (r.w < 8 || r.h < 8) L.push(`${noi} ${c[0]}.${c[1]} quá nhỏ ${r.w}x${r.h}`); if (r.x < -2 || r.y < -2 || r.x + r.w > 1184 || r.y + r.h > 834) L.push(`${noi} ${c[0]}.${c[1]} ra ngoài khung ${[r.x, r.y, r.w, r.h]}`); } catch (e) { L.push(noi + ' ' + e.message); } };
+    VONG.forEach(c => xet(c, 'bìa')); P.forEach(q => (q.b || []).forEach((x, i) => x.tt.forEach((y, j) => { if (y.length < 2) L.push(`${q.id}.${i + 1}.${j + 1} không có cảnh`); y.slice(1).forEach(c => xet(c, `${q.id}.${i + 1}.${j + 1}`)); }))); const thua = Object.keys(MAN).filter(k => !M.has(k)); f.huy(); h.remove(); return { L, M: [...M], thua }; });
+  kq.L.forEach(bao); console.log(kq.M.length, 'màn hình được dùng');
+  /* 2. từng phần ở máy tính và điện thoại */
+  const ids = await p.evaluate(() => T.map(x => x.id)); await p.close();
+  for (const [w, h, ten] of [[1440, 810, 'may'], [390, 844, 'dt']]) { const q = await (await b.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: ra ? 1.5 : 1 })).newPage(); q.on('pageerror', e => bao(ten + ' ' + e.message)); await q.goto(U); if (!ra) await q.addStyleTag({ content: '*,*::after{animation:none!important}' }); for (const id of ids) { await q.evaluate(x => { location.hash = x; }, id); await q.waitForTimeout(ra ? 1700 : 250);
+      const r = await q.evaluate(() => { const L = []; if (document.documentElement.scrollWidth > innerWidth + 1) L.push('tràn ngang ' + document.documentElement.scrollWidth); const bd = document.querySelector('.bd'); if (bd && innerWidth > 820) { const y = bd.getBoundingClientRect(); [...bd.querySelectorAll('.lu>*,.hoi>*,.ba3>*,.cb>*,.mr2>*,.chuoi>*,.meo>*')].forEach(e => { const z = e.getBoundingClientRect(); if (z.bottom > y.bottom + 3 || z.top < y.top - 3) L.push(e.className + ' tràn dọc ' + Math.round(z.bottom - y.bottom) + ' / ' + Math.round(y.top - z.top)); }); } return [...new Set(L)]; }); r.forEach(x => bao(`${ten} ${id}: ${x}`)); if (ra) await q.screenshot({ path: `${ra}/${ten}_${id}.png` }); } await q.close(); }
+  /* 3. chụp mọi màn để xem bằng mắt */
+  if (ra) await Promise.all([0, 1, 2, 3].map(async n => { const q = await (await b.newContext({ viewport: { width: 1180, height: 830 } })).newPage(); await q.goto(U); await q.evaluate(() => { document.body.innerHTML = '<div class="phim" id="x" style="width:1180px;border-radius:0"></div>'; window.F = new Phat(document.querySelector('#x')); }); for (const m of kq.M.filter((_, i) => i % 4 === n)) { await q.evaluate(m => { F.lop.innerHTML = ''; F.man = ''; F.mo(m); F.dat(-99, -99); }, m); await q.waitForTimeout(/^(sd|lc|c4|a4x|dt3)/.test(m) ? 4800 : 620); await q.screenshot({ path: `${ra}/m_${m}.png` }); } }));
+  await b.close(); console.log(loi ? loi + ' lỗi' : 'Đạt'); process.exit(loi ? 1 : 0);
+})();

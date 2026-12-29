@@ -20,6 +20,7 @@ const dem = {}; D.moi.forEach(t => t.dong.forEach(x => { const s = x[t.cot.index
 c.ghiThem_('td', [['lan@example.com', 'Cơ sở y tế', top[0], new Date()], ['lan@example.com', 'Cơ sở y tế', top[2], new Date()], ['lan@example.com', 'Hãng', 'Sunmeda', new Date()]]);
 let them = 0, trung = 0, thu0 = g.thu.length; D.moi.forEach((t, i) => { g.chinh(`2026-12-${['09', '09', '18', '18', '27', '27'][i]}T0${6 + i % 2}:00:00+07:00`); tm.tep.push(g.tep(t.ten, fs.readFileSync(`${T}/moi/${t.ten}`), XL)); const q = c.napTepMoi(); them += q.them; trung += q.trung; });
 ok(trung > 0 && them + trung === D.moi.reduce((s, t) => s + t.dong.length, 0), `6 tệp mới: thêm ${them}, bỏ trùng ${trung}`);
+{ const d = v => v && v.getTime ? { d: c.ngayVN_(v) } : v; fs.writeFileSync(T + '/sau-nap.json', JSON.stringify({ moi: c.dong_('kq').slice(-9).map(r => r.map(d)), tep: c.dong_('tep').map(r => r.map(d)) })); }   // cho ảnh minh họa của bài hướng dẫn
 const thu = g.thu.slice(thu0); ok(thu.length && thu.every(m => ['lan@example.com', 'chu.app@example.com'].includes(m.to)), 'chỉ gửi người chọn nhận ngay: ' + thu.length + ' email'); ok(thu.some(m => /nơi đang theo dõi/.test(m.subject)), 'tiêu đề nêu nơi theo dõi: ' + thu[thu.length - 1].subject);
 g.chinh('2026-12-28T07:00:00+07:00'); const b0 = g.thu.length; c.banTinTuan(); const tuan = g.thu.slice(b0); ok(tuan.length === 3, 'bản tin tuần 3 người: ' + tuan[1].subject);
 /* đăng nhập */
@@ -35,6 +36,6 @@ c.tab_('ng').getRange(3, 4).setValue('Không'); ok(g.goi({ viec: 'mo', tk: p.tk 
 ok(c.so_('8.800.000') === 8800000 && c.so_('1.234,5') === 1234.5 && c.so_('12,5') === 12.5 && c.so_('1,234,000') === 1234000 && c.so_(7) === 7, 'đọc số kiểu Việt Nam'); ok(c.tinh_('Tỉnh Thừa Thiên Huế') === 'Huế' && c.tinh_('Tỉnh Hà Nam') === 'Ninh Bình' && c.tinh_('Phòng cho thuê') === '', 'đổi tỉnh cũ sang tỉnh mới');
 const hs = c.dong_('hang'); c.tab_('hang').getRange(hs.findIndex(h => h[0] === 'Sao Biển') + 2, 1).setValue('Sao Biển Med'); c.chuanHoaLai(); ok(c.dong_('kq').some(x => x[9] === 'Sao Biển Med') && !c.dong_('kq').some(x => x[9] === 'Sao Biển'), 'đổi tên hãng rồi xếp lại toàn bộ');
 /* dữ liệu cho bản dùng thử */
-fs.writeFileSync(T + '/thu.json', JSON.stringify([thu[thu.length - 1], tuan[1], g.thu.find(x => /mã đăng nhập/.test(x.subject))]));
+fs.writeFileSync(T + '/thu.json', JSON.stringify([thu.filter(m => m.to === 'lan@example.com').sort((a, b) => b.htmlBody.length - a.htmlBody.length)[0], tuan[1], g.thu.find(x => /mã đăng nhập/.test(x.subject))]));
 if (!loi) { const js = '/* Dữ liệu mẫu cho bản dùng thử. Mọi tên bệnh viện, công ty, hãng đều do máy đặt, không phải số liệu thật. */\nwindow.DU_LIEU_MAU=' + JSON.stringify({ moc: D.moc, vai: { toi: ['Hừng Đông'], doi: ['Sunmeda', 'Sao Biển', 'Zentora', 'Đồi Chè'] }, goi: { ...goi, v: 'mau', luc: '2026-12-27T00:00:00Z' } }) + ';\n'; fs.writeFileSync(path.join(__dirname, '../../ung-dung-thau/app/du-lieu-mau.js'), js); console.log('du-lieu-mau.js', Math.round(js.length / 1024), 'KB,', Math.round(require('zlib').gzipSync(js).length / 1024), 'KB nén'); }
 console.log(`${dat} đạt, ${loi} lỗi`); process.exit(loi ? 1 : 0);
