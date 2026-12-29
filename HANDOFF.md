@@ -54,6 +54,8 @@ Cập nhật: 29/12/2026. Tài khoản / phiên sau đọc file này để làm 
 - Thử: `node _src/ung-dung/thu-app.cjs may | dt | noi` (52 bài), `node _src/ung-dung/thu-hd.cjs [chup <thư mục>]`; `chay-mau.cjs` chạy `Ma.gs` thật trong Node với Google giả lập (`gia-lap.cjs`, 31 bài).
 - Đổi tệp của `app/` ⇒ tăng `?v=` trong `app/index.html` và hằng `V` ở `app/sw.js` (máy đã cài mới nhận bản mới).
 - Tên bịa: tránh trùng nơi có thật (đã bỏ Thốt Nốt, Hồ Gươm). Tên lớp CSS trong `man.js` tránh `cam`, `x`; tên màn tránh bắt đầu bằng `z`, `bt`, `n0`, `h0`, `r1`, `r2` (trình phát coi là màn BOT).
+- Bài Facebook: chữ lưu ở `_src/bai-dang/<ngày>-<tên>.md` (mỗi bài đăng một tệp, để bài sau viết nối), ảnh `node _src/ung-dung/anh-fb.cjs` ⇒ `tai-ve/ung-dung-ket-qua-thau.png`, cùng khuôn với ảnh bài BOT Hồ sơ thầu. Chữ của bài BOT không được lưu lại.
+- Đã lên `main` 29/12/2026.
 - CHƯA làm: chạy thử trên tài khoản Google thật (mới thử bằng Google giả lập); nối máy chủ tự động bằng clasp (`khung/may-chu/noi-tu-dong.yml`, phần nâng cao, cần OAuth client riêng) chưa chạy thật.
 
 ## 1. Đã xong
