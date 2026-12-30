@@ -1,5 +1,5 @@
 /* PHẦN TÍNH TOÁN: đọc gói dữ liệu, dựng hợp đồng, gói thầu và dung lượng thị trường. Không đụng tới giao diện.
-   Gói dữ liệu máy chủ gửi về: tu = các bảng tên (nhóm lớn, nhóm hàng, hãng, nhà thầu, bệnh viện, tỉnh…), d = kết quả trúng thầu, g = gói thầu, h = hàng trong gói thầu.
+   Gói dữ liệu máy chủ gửi về: tu = các bảng tên (td nhóm điều trị, lv phân nhóm, nh hoạt chất ở một dạng bào chế, tn nhóm thầu, sp tên thuốc, hãng, nhà thầu, bệnh viện, tỉnh…), d = kết quả trúng thầu, g = gói thầu, h = hàng trong gói thầu.
    Mỗi bảng là các cột số, cùng một vị trí là cùng một dòng; số trong cột trỏ tới bảng tên. Ngày = số ngày kể từ 01/01/2020. Tiền = đồng. */
 const MOC0 = Date.UTC(2020, 0, 1), NGAY = 864e5;
 const gon = s => String(s ?? '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').trim(), neo = s => gon(s).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
@@ -17,51 +17,57 @@ const DL = {
   U: null, D: null, n: 0, HD: [], GOI: [], MUC: [], nay: soNgay(new Date()), ty: 26000, toi: new Set(), doi: new Set(), npp: new Set(),
   /* lech: số ngày dời đi, chỉ dùng cho dữ liệu mẫu để ngày tháng luôn gần hôm nay */
   nap(goi, lech = 0) {
-    const U = this.U = goi.tu, D = this.D = goi.d; this.n = D.nh.length; this.bao = goi.bao || 90; this.ty = goi.ty || 26000; this.chua = goi.chua || 0; for (const k of ['lv', 'nh', 'hg', 'nt', 'cs', 'sp', 'qc', 'dv', 'xx', 'sd', 'tb', 'ht', 'ti']) U[k] = U[k] || [];
+    const U = this.U = goi.tu, D = this.D = goi.d; this.n = D.nh.length; this.bao = goi.bao || 90; this.ty = goi.ty || 26000; this.chua = goi.chua || 0; if (Array.isArray((U.lv || [])[0])) { U.lvTd = U.lv.map(x => x[1]); U.lv = U.lv.map(x => x[0]); } for (const k of ['td', 'lv', 'nh', 'tn', 'hg', 'nt', 'cs', 'sp', 'qc', 'dv', 'xx', 'sd', 'tb', 'ht', 'ti']) U[k] = U[k] || [];
     this.G0 = goi.g || { km: [] }; this.H0 = goi.h || { g: [] }; if (lech) { const f = x => x ? x + lech : x; D.ng = D.ng.map(f); D.na = D.na.map(f); for (const k of ['ng', 'dg', 'na', 'su']) this.G0[k] = this.G0[k].map(f); }
-    D.lv = D.nh.map(k => U.nh[k][0]); D.ti = D.cs.map(k => U.cs[k][1]); D.gt = D.sl.map((x, i) => x * D.gi[i]);
+    /* hoạt chất có hai dạng bào chế thì tên ghi kèm dạng, để hai bên không lẫn nhau */
+    const trung = {}; U.nh.forEach(x => trung[x[1]] = (trung[x[1]] || 0) + 1); this.hc = U.nh.map(x => x[1]); this.dang = U.nh.map(x => x[3] || ''); this.phu = U.nh.map(x => x[4] || ''); U.db = [...new Set(this.dang)].filter(Boolean); this.db = this.dang.map(t => U.db.indexOf(t)); this.goc = U.tn.includes('Biệt dược gốc') ? U.tn.indexOf('Biệt dược gốc') : -9;
+    /* loại thuốc: bg = 0 thuốc generic, bg = 1 biệt dược gốc. co[hoạt chất * 2 + bg] cho biết hoạt chất đó có loại nào trong dữ liệu */
+    this.tdLv = U.lvTd || U.lv.map(() => 0); D.tn = D.tn || D.nh.map(() => -1); this.coTn = new Set(D.tn); if (this.H0.g.length && !this.H0.tn) this.H0.tn = this.H0.g.map(() => -1); const bg = L => (L || []).map(t => t === this.goc ? 1 : 0); D.bg = bg(D.tn); this.H0.bg = bg(this.H0.tn); this.co = new Set([...D.nh.map((k, i) => k * 2 + D.bg[i]), ...(this.H0.nh || []).map((k, i) => k * 2 + this.H0.bg[i])]); this.haiLoai = D.bg.some(x => x) && D.bg.some(x => !x);
+    D.lv = D.nh.map(k => U.nh[k][0]); D.td = D.lv.map(l => this.tdLv[l]); D.ti = D.cs.map(k => U.cs[k][1]); D.gt = D.sl.map((x, i) => x * D.gi[i]);
     this.dau = D.ng.reduce((a, b) => Math.min(a, b), 1e9); this.cuoi = D.ng.reduce((a, b) => Math.max(a, b), 0); this.napCuoi = [D.na, this.G0.su || []].flat().reduce((a, b) => Math.max(a, b), 0); this.nam = []; for (let y = namCua(this.cuoi); y >= namCua(this.dau); y--) this.nam.push(y);
-    this.ten = { nh: U.nh.map(x => x[1]), hg: U.hg.map(x => x[0]), nt: U.nt, cs: U.cs.map(x => x[0]), ti: U.ti, sp: U.sp, tb: U.tb }; this.neo = {}; for (const k in this.ten) this.neo[k] = new Map(this.ten[k].map((t, i) => [neo(t), i])); this._tk = null;
+    this.ten = { td: U.td, lv: U.lv, tn: U.tn, db: U.db, nh: U.nh.map(x => trung[x[1]] > 1 && x[3] ? x[1] + ', ' + x[3].toLowerCase() : x[1]), hg: U.hg.map(x => x[0]), nt: U.nt, cs: U.cs.map(x => x[0]), ti: U.ti, sp: U.sp, tb: U.tb }; this.neo = {}; for (const k in this.ten) this.neo[k] = new Map(this.ten[k].map((t, i) => [neo(t), i])); this._tk = null;
   },
   /* vai trò: hãng của mình, đối thủ, nhà phân phối của mình. Đổi vai trò thì tính lại toàn bộ */
   vai(v) { const f = (L, k) => new Set((L || []).map(t => this.neo[k].get(neo(t))).filter(i => i !== undefined)); this.toi = f(v.toi, 'hg'); this.doi = f(v.doi, 'hg'); this.npp = f(v.npp, 'nt'); this.dungHopDong(); this.dungGoi(); this.dungMuc(); },
 
-  /* HỢP ĐỒNG = một nhóm hàng trong một gói có kết quả. v là giá trị một năm, f là phần của hãng mình (0 đến 1) */
+  /* HỢP ĐỒNG = một hoạt chất trong một gói có kết quả, biệt dược gốc để riêng (bg = 1). v là giá trị một năm, f là phần của hãng mình (0 đến 1) */
   dungHopDong() {
-    const { D, U } = this, m = new Map(); for (let i = 0; i < this.n; i++) { const k = D.tb[i] * 1000 + D.nh[i]; let h = m.get(k); if (!h) m.set(k, h = { tb: D.tb[i], nh: D.nh[i], lv: D.lv[i], cs: D.cs[i], ti: D.ti[i], ng: D.ng[i], th: 0, na: D.na[i], r: [], tong: 0, luong: 0, hg: new Map() }); h.r.push(i); h.ng = Math.max(h.ng, D.ng[i]); h.th = Math.max(h.th, D.th[i]); }
+    const { D, U } = this, m = new Map(); for (let i = 0; i < this.n; i++) { const bg = D.bg[i], k = (D.tb[i] * 1000 + D.nh[i]) * 2 + bg; let h = m.get(k); if (!h) m.set(k, h = { tb: D.tb[i], nh: D.nh[i], bg, lv: D.lv[i], td: D.td[i], cs: D.cs[i], ti: D.ti[i], ng: D.ng[i], th: 0, na: D.na[i], r: [], tong: 0, luong: 0, hg: new Map() }); h.r.push(i); h.ng = Math.max(h.ng, D.ng[i]); h.th = Math.max(h.th, D.th[i]); }
     const L = this.HD = [...m.values()].sort((a, b) => a.ng - b.ng), truoc = new Map();
     for (const h of L) {
       const coGia = h.r.every(i => D.gi[i] > 0); let can = 0; h.gia = coGia; for (const i of h.r) { const w = coGia ? D.gt[i] : D.sl[i]; h.tong += D.gt[i]; h.luong += D.sl[i]; can += w; h.hg.set(D.hg[i], (h.hg.get(D.hg[i]) || 0) + w); }
       h.hh = themThang(h.ng, h.th); h.v = coGia ? h.tong * 12 / h.th : 0; h.sl = h.luong * 12 / h.th; h.dv = U.dv[D.dv[h.r[0]]]; h.br = [...h.hg].map(([k, w]) => [k, can ? w / can : 0]).sort((a, b) => b[1] - a[1]); h.f = h.br.reduce((s, b) => s + (this.toi.has(b[0]) ? b[1] : 0), 0);
-      const k = h.cs * 1000 + h.nh, t = truoc.get(k); h.truoc = t || null; if (t) t.sau = h; h.sau = null; truoc.set(k, h);
+      const k = (h.cs * 1000 + h.nh) * 2 + h.bg, t = truoc.get(k); h.truoc = t || null; if (t) t.sau = h; h.sau = null; truoc.set(k, h);
     }
   },
   /* GÓI THẦU với 4 bước: kh kế hoạch, mo đang mời thầu, cho chờ kết quả, kq có kết quả */
   dungGoi() {
     const { D, U, G0: g, H0: h, nay } = this, L = [], theoTb = new Map(), kq = new Map(); for (let i = 0; i < this.n; i++) { const t = D.tb[i]; kq.has(t) ? kq.get(t).push(i) : kq.set(t, [i]); }
-    const hang = g.km.map(() => []); h.g.forEach((k, i) => hang[k].push({ nh: h.nh[i], sp: h.sp[i], qc: h.qc[i], dv: h.dv[i], sl: h.sl[i], gi: h.gi[i] }));
+    const hang = g.km.map(() => []); h.g.forEach((k, i) => hang[k].push({ nh: h.nh[i], tn: h.tn[i], bg: h.bg[i], sp: h.sp[i], qc: h.qc[i], dv: h.dv[i], sl: h.sl[i], gi: h.gi[i] }));
     g.km.forEach((km, i) => { const tb = g.tb[i], r = tb >= 0 ? kq.get(tb) : null, p = { km, tb, ma: tb >= 0 ? U.tb[tb] : km, ten: g.ten[i], cs: g.cs[i], ti: U.cs[g.cs[i]][1], ng: g.ng[i], dg: g.dg[i], gi: g.gi[i], du: g.du[i], lk: g.lk[i], na: g.na[i], h: hang[i], r: r || [], ht: '' }; if (tb >= 0) theoTb.set(tb, p); L.push(p); });
     for (const [tb, r] of kq) { let p = theoTb.get(tb); if (!p) L.push(p = { km: '', tb, ma: U.tb[tb], ten: '', cs: D.cs[r[0]], ti: D.ti[r[0]], ng: 0, dg: 0, gi: 0, du: [], lk: '', na: D.na[r[0]], h: [], r }); p.ngkq = D.ng[r[0]]; p.ht = U.ht[D.ht[r[0]]]; p.th = D.th[r[0]]; p.tg = D.tg[r[0]]; }
-    for (const p of L) { p.buoc = p.r.length ? 'kq' : p.tb < 0 ? 'kh' : p.dg >= nay ? 'mo' : 'cho'; p.nhom = [...new Set((p.r.length ? p.r.map(i => D.nh[i]) : p.h.map(x => x.nh)))]; p.lv = new Set(p.nhom.map(k => U.nh[k][0])); p.npp = p.du.some(k => this.npp.has(k)); p.toi = p.r.some(i => this.toi.has(D.hg[i])); p.luc = p.buoc === 'kq' ? p.ngkq : p.ng; p.neo = neo(p.ma); }
+    const daCo = new Set(); for (const p of L) { p.buoc = p.r.length ? 'kq' : p.tb < 0 ? 'kh' : p.dg >= nay ? 'mo' : 'cho'; p.nhom = [...new Set((p.r.length ? p.r.map(i => D.nh[i]) : p.h.map(x => x.nh)))]; p.cap = [...new Set((p.r.length ? p.r.map(i => D.nh[i] * 2 + D.bg[i]) : p.h.map(x => x.nh * 2 + x.bg)))]; p.bg = p.cap.length > 0 && p.cap.every(x => x % 2); p.lv = new Set(p.nhom.map(k => U.nh[k][0])); p.npp = p.du.some(k => this.npp.has(k)); p.toi = p.r.some(i => this.toi.has(D.hg[i])); p.luc = p.buoc === 'kq' ? p.ngkq : p.ng; p.neo = neo(p.ma); while (daCo.has(p.neo)) p.neo += '-2'; daCo.add(p.neo); }
     this.GOI = L.filter(p => p.buoc === 'kq' || nay - (p.dg || p.ng) < 180); this.goiTheoMa = new Map(this.GOI.map(p => [p.neo, p]));       // quá 6 tháng không có kết quả thì coi như gói đã dừng
   },
-  /* MỤC = một nhóm hàng tại một bệnh viện, lấy theo hợp đồng mới nhất. Mỗi mục thuộc đúng một tình trạng nên cộng lại đủ 100% */
+  /* MỤC = một hoạt chất tại một bệnh viện (thuốc generic và biệt dược gốc là hai mục, vì đấu thầu ở hai gói), lấy theo hợp đồng mới nhất. Mỗi mục thuộc đúng một tình trạng nên cộng lại đủ 100% */
   dungMuc() {
-    const m = new Map(), nay = this.nay, U = this.U; for (const h of this.HD) m.set(h.cs * 1000 + h.nh, { cs: h.cs, ti: h.ti, nh: h.nh, lv: h.lv, hd: h, goi: null, kh: null });
-    for (const p of this.GOI) if (p.buoc !== 'kq') for (const k of p.nhom) { const id = p.cs * 1000 + k; let o = m.get(id); if (!o) m.set(id, o = { cs: p.cs, ti: p.ti, nh: k, lv: U.nh[k][0], hd: null, goi: null, kh: null }); if (o.hd && p.luc < o.hd.ng) continue; if (p.buoc === 'kh') o.kh = p; else if (!o.goi || o.goi.luc < p.luc) o.goi = p; }
+    const m = new Map(), nay = this.nay, U = this.U; for (const h of this.HD) m.set((h.cs * 1000 + h.nh) * 2 + h.bg, { cs: h.cs, ti: h.ti, nh: h.nh, bg: h.bg, lv: h.lv, td: h.td, hd: h, goi: null, kh: null });
+    for (const p of this.GOI) if (p.buoc !== 'kq') for (const c of p.cap) { const k = c >> 1, bg = c % 2, id = (p.cs * 1000 + k) * 2 + bg; let o = m.get(id); if (!o) m.set(id, o = { cs: p.cs, ti: p.ti, nh: k, bg, lv: U.nh[k][0], td: this.tdLv[U.nh[k][0]], hd: null, goi: null, kh: null }); if (o.hd && p.luc < o.hd.ng) continue; if (p.buoc === 'kh') o.kh = p; else if (!o.goi || o.goi.luc < p.luc) o.goi = p; }
     this.CU = 0; this.MUC = []; for (const o of m.values()) {
       const h = o.hd; if (h && !o.goi && nay - h.hh > 730) { this.CU++; continue; }        // hết hạn quá 2 năm mà không có gói mới thì không tính vào dung lượng
-      o.con = h ? h.hh - nay : null; o.hieu = h && h.hh >= nay; if (h) { o.v = h.v; o.sl = h.sl; o.dv = h.dv; o.f = h.f; o.br = h.br; } else { const L = (o.goi || o.kh).h.filter(x => x.nh === o.nh); o.v = L.reduce((s, x) => s + x.sl * x.gi, 0); o.sl = L.reduce((s, x) => s + x.sl, 0); o.dv = U.dv[L[0].dv]; o.f = 0; o.br = []; }
+      o.con = h ? h.hh - nay : null; o.hieu = h && h.hh >= nay; if (h) { o.v = h.v; o.sl = h.sl; o.dv = h.dv; o.f = h.f; o.br = h.br; } else { const L = (o.goi || o.kh).h.filter(x => x.nh === o.nh && x.bg === o.bg); o.v = L.reduce((s, x) => s + x.sl * x.gi, 0); o.sl = L.reduce((s, x) => s + x.sl, 0); o.dv = U.dv[L[0].dv]; o.f = 0; o.br = []; }
       if (!o.hd && !o.goi) continue; o.st = o.goi ? (o.goi.npp ? 'du' : 'ho') : !o.hieu ? 'ky' : o.f >= .5 ? 'ma' : 'xa'; o.seg = o.goi ? [[o.st, 1]] : !o.hieu ? [['ky', 1]] : [['ma', o.f], ['xa', 1 - o.f]].filter(x => x[1] > 0); this.MUC.push(o);
     }
   },
 
-  /* ───── lọc và cộng ───── b = { lv nhóm lớn, nh nhóm hàng, ti tỉnh }, giá trị -1 là lấy hết */
-  hop(o, b) { return (b.lv < 0 || o.lv === b.lv) && (b.nh < 0 || o.nh === b.nh) && (b.ti < 0 || o.ti === b.ti); },
-  muc(b) { return this.MUC.filter(o => this.hop(o, b)); },
-  goi(b, buoc) { return this.GOI.filter(p => (!buoc || p.buoc === buoc) && (b.ti < 0 || p.ti === b.ti) && (b.nh >= 0 ? p.nhom.includes(b.nh) : b.lv < 0 || p.lv.has(b.lv))); },
-  dong(b, [a, z], them) { const { D } = this, ra = []; for (let i = 0; i < this.n; i++) if (D.ng[i] >= a && D.ng[i] <= z && (b.lv < 0 || D.lv[i] === b.lv) && (b.nh < 0 || D.nh[i] === b.nh) && (b.ti < 0 || D.ti[i] === b.ti) && (!them || them(i))) ra.push(i); return ra; },
-  giaTriGoi(p, b) { const { D, U } = this, hop = k => b.nh >= 0 ? k === b.nh : b.lv < 0 || U.nh[k][0] === b.lv; return p.r.length ? p.r.reduce((s, i) => s + (hop(D.nh[i]) ? D.gt[i] : 0), 0) : p.h.reduce((s, x) => s + (hop(x.nh) ? x.sl * x.gi : 0), 0); },
+  /* ───── lọc và cộng ───── b = { td nhóm điều trị, lv phân nhóm, nh hoạt chất, db dạng bào chế, bg loại thuốc, tn nhóm thầu, ti tỉnh }; bỏ trống hoặc -1 là lấy hết.
+     tap(b) cho biết hoạt chất nào nằm trong phạm vi đang xem, loc(b) xét thêm loại thuốc */
+  tap(b) { return this.U.nh.map((x, k) => !(b.nh >= 0 && k !== b.nh) && !(b.lv >= 0 && x[0] !== b.lv) && !(b.td >= 0 && this.tdLv[x[0]] !== b.td) && !(b.db >= 0 && this.db[k] !== b.db)); },
+  loc(b) { const T = this.tap(b); return (k, bg) => T[k] && !(b.bg >= 0 && bg !== b.bg); },
+  muc(b) { const f = this.loc(b); return this.MUC.filter(o => f(o.nh, o.bg) && !(b.ti >= 0 && o.ti !== b.ti)); },
+  goi(b, buoc) { const f = this.loc(b); return this.GOI.filter(p => (!buoc || p.buoc === buoc) && !(b.ti >= 0 && p.ti !== b.ti) && p.cap.some(c => f(c >> 1, c % 2))); },
+  dong(b, [a, z], them) { const { D } = this, f = this.loc(b), ra = []; for (let i = 0; i < this.n; i++) if (D.ng[i] >= a && D.ng[i] <= z && f(D.nh[i], D.bg[i]) && !(b.ti >= 0 && D.ti[i] !== b.ti) && !(b.tn >= 0 && D.tn[i] !== b.tn) && (!them || them(i))) ra.push(i); return ra; },
+  giaTriGoi(p, b) { const { D } = this, f = this.loc(b); return p.r.length ? p.r.reduce((s, i) => s + (f(D.nh[i], D.bg[i]) ? D.gt[i] : 0), 0) : p.h.reduce((s, x) => s + (f(x.nh, x.bg) ? x.sl * x.gi : 0), 0); },
   /* chia dung lượng thành 5 phần: ma hãng mình, xa hãng khác, du nhà phân phối đang dự, ho chưa thấy dự, ky hợp đồng đã hết */
   chia(L) { const c = { v: 0, cs: new Set(), thieu: 0 }; for (const k of PHAN) c[k] = { v: 0, cs: new Set() }; for (const o of L) { if (!o.v) { c.thieu++; continue; } c.v += o.v; c.cs.add(o.cs); for (const [k, f] of o.seg) { c[k].v += o.v * f; c[k].cs.add(o.cs); } } return c; },
   /* phần trăm nguyên của 5 phần, cộng lại đúng 100 */
@@ -72,6 +78,11 @@ const DL = {
   thiPhan(r, cot = 'hg') { const { D } = this, m = new Map(); let v = 0; for (const i of r) { const k = D[cot][i]; let o = m.get(k); if (!o) m.set(k, o = { k, v: 0, toi: 0, cs: new Set(), goi: new Set() }); o.v += D.gt[i]; if (this.toi.has(D.hg[i])) o.toi += D.gt[i]; o.cs.add(D.cs[i]); o.goi.add(D.tb[i]); v += D.gt[i]; } const L = [...m.values()].sort((a, b) => b.v - a.v || b.goi.size - a.goi.size); L.forEach((o, i) => { o.pt = phan(o.v, v); o.top = i + 1; }); return { L, v, r }; },
   /* thêm phần tăng giảm so với khoảng liền trước, dài bằng khoảng đang xem */
   soTruoc(b, [a, z], cot = 'hg', them) { const t = this.thiPhan(this.dong(b, [a, z], them), cot), d = z - a + 1, co = a - d >= this.dau - 20; if (co) { const c = new Map(this.thiPhan(this.dong(b, [a - d, a - 1], them), cot).L.map(o => [o.k, o.pt])); t.L.forEach(o => { o.cu = c.get(o.k) || 0; }); } return t; },
+  /* TÊN THUỐC: gộp kết quả theo tên thuốc, hàm lượng, nhóm thầu của từng hãng */
+  tenThuoc(r) {
+    const { D } = this, m = new Map(); let v = 0; for (const i of r) { const k = [D.sp[i], D.qc[i], D.tn[i], D.hg[i], D.nh[i]].join('|'); let o = m.get(k); if (!o) m.set(k, o = { sp: D.sp[i], qc: D.qc[i], tn: D.tn[i], hg: D.hg[i], nh: D.nh[i], sd: D.sd[i], dv: D.dv[i], v: 0, sl: 0, slg: 0, ng: 0, cs: new Set() }); o.v += D.gt[i]; o.sl += D.sl[i]; if (D.gi[i]) o.slg += D.sl[i]; o.cs.add(D.cs[i]); if (D.ng[i] >= o.ng) { o.ng = D.ng[i]; o.sd = D.sd[i]; } v += D.gt[i]; }
+    return { v, L: [...m.values()].map(o => ({ ...o, gi: o.slg ? o.v / o.slg : 0, pt: phan(o.v, v) })).sort((a, b) => b.v - a.v) };
+  },
   giaBQ(r) { const { D } = this; let g = 0, s = 0; for (const i of r) if (D.gi[i]) { g += D.gt[i]; s += D.sl[i]; } return s ? g / s : 0; },
 
   /* VIỆC CẦN LÀM: gói đang mời thầu, gói chờ kết quả, hợp đồng sắp hết hạn trong số ngày cho trước. Gần hôm nay nhất đứng trước */
@@ -83,7 +94,7 @@ const DL = {
     return ra.sort((a, c) => Math.abs(a.con) - Math.abs(c.con) || c.v - a.v);
   },
   /* tìm không cần dấu, nhiều từ thì phải có đủ */
-  chuoi() { if (this._tk) return this._tk; const { U, D } = this, g = k => this.ten[k].map(gon), sp = g('sp'), qc = U.qc.map(gon), hg = g('hg'), nt = g('nt'), cs = g('cs'), tb = g('tb'), nh = g('nh'), sd = U.sd.map(gon), ti = U.ti.map(gon); return this._tk = Array.from({ length: this.n }, (_, i) => `${sp[D.sp[i]]} ${qc[D.qc[i]]} ${hg[D.hg[i]]} ${nt[D.nt[i]]} ${cs[D.cs[i]]} ${ti[D.ti[i]] || ''} ${tb[D.tb[i]]} ${nh[D.nh[i]]} ${sd[D.sd[i]]}`); },
+  chuoi() { if (this._tk) return this._tk; const { U, D } = this, g = k => this.ten[k].map(gon), sp = g('sp'), qc = U.qc.map(gon), hg = g('hg'), nt = g('nt'), cs = g('cs'), tb = g('tb'), nh = g('nh'), sd = U.sd.map(gon), ti = U.ti.map(gon), lv = U.lv.map((t, l) => gon((U.td[this.tdLv[l]] || '') + ' ' + t)), phu = this.phu.map(gon), dang = this.dang.map(gon), tn = U.tn.map(gon); return this._tk = Array.from({ length: this.n }, (_, i) => `${sp[D.sp[i]]} ${qc[D.qc[i]]} ${hg[D.hg[i]]} ${nt[D.nt[i]]} ${cs[D.cs[i]]} ${ti[D.ti[i]] || ''} ${tb[D.tb[i]]} ${nh[D.nh[i]]} ${lv[D.lv[i]]} ${phu[D.nh[i]]} ${dang[D.nh[i]]} ${tn[D.tn[i]] || ''} ${D.bg[i] ? '' : 'generic'} ${sd[D.sd[i]]}`); },
   tim(q, ds) { const T = gon(q).split(/\s+/).filter(Boolean); if (!T.length) return ds; const C = this.chuoi(); return ds.filter(i => T.every(t => C[i].includes(t))); }
 };
 const khop = q => { const T = gon(q).split(/\s+/).filter(Boolean); return s => { const x = gon(s); return T.every(t => x.includes(t)); }; };

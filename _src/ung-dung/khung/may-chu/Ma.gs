@@ -3,7 +3,7 @@
  *
  * Việc của tệp này:
  *   1. Mở thư mục Google Drive, tìm tệp mới (tệp kết quả trúng thầu, tệp danh sách gói thầu; BOT Hồ sơ thầu gửi lên hoặc tự kéo vào).
- *   2. Đọc từng dòng, bỏ dòng trùng, thống nhất tên hãng và tên bệnh viện, xếp nhóm hàng, ghi vào tab "Kết quả".
+ *   2. Đọc từng dòng, bỏ dòng trùng, thống nhất tên hãng và tên bệnh viện, xếp nhóm điều trị, hoạt chất, dạng bào chế, loại thuốc (generic hay biệt dược gốc), nhóm thầu, ghi vào tab "Kết quả".
  *      Tệp có cột "Thời điểm đóng thầu" là danh sách gói thầu, ghi vào tab "Gói thầu"; gói đã có thì cập nhật.
  *   3. Gói toàn bộ dữ liệu thành một tệp nhẹ cho ứng dụng tải về.
  *   4. Gửi email khi có kết quả mới, gói thầu mới và bản tin mỗi sáng thứ Hai.
@@ -13,11 +13,11 @@
  * Khóa bí mật do caiDat tự tạo và cất trong Thuộc tính tập lệnh, không nằm trong mã.
  */
 
-var TAB = { kq: 'Kết quả', goi: 'Gói thầu', nhom: 'Nhóm hàng', hang: 'Hãng', cs: 'Cơ sở y tế', ng: 'Người dùng', td: 'Theo dõi', dt: 'Đối thủ', cot: 'Tên cột', tep: 'Tệp đã nạp', ch: 'Cấu hình', nk: 'Nhật ký' };
+var TAB = { kq: 'Kết quả', goi: 'Gói thầu', nhom: 'Hoạt chất', hang: 'Hãng', cs: 'Cơ sở y tế', ng: 'Người dùng', td: 'Theo dõi', dt: 'Đối thủ', cot: 'Tên cột', tep: 'Tệp đã nạp', ch: 'Cấu hình', nk: 'Nhật ký' };
 var DAU = {
-  kq: ['Mã dòng', 'Ngày nạp', 'Nhóm lớn', 'Nhóm hàng', 'Tên hàng hóa', 'Quy cách, hàm lượng', 'Đơn vị tính', 'Số lượng', 'Đơn giá trúng thầu', 'Hãng', 'Hãng (theo tệp gốc)', 'Xuất xứ', 'Số lưu hành, số đăng ký', 'Nhà thầu trúng', 'Mã nhà thầu', 'Cơ sở y tế', 'Tỉnh, thành phố', 'Mã gói thầu (TBMT)', 'Hình thức', 'Ngày có kết quả', 'Số quyết định', 'Thời gian hợp đồng (tháng)', 'Số nhà thầu dự', 'Tệp nguồn'],
-  goi: ['Mã dòng', 'Ngày nạp', 'Mã kế hoạch', 'Mã gói thầu (TBMT)', 'Tên gói thầu', 'Cơ sở y tế', 'Tỉnh, thành phố', 'Ngày đăng', 'Thời điểm đóng thầu', 'Giá gói thầu', 'Nhóm lớn', 'Nhóm hàng', 'Tên hàng hóa', 'Quy cách, hàm lượng', 'Đơn vị tính', 'Số lượng', 'Đơn giá kế hoạch', 'Nhà thầu tham dự', 'Liên kết hồ sơ', 'Cập nhật lúc', 'Tệp nguồn'],
-  nhom: ['Nhóm lớn', 'Nhóm hàng', 'Từ khóa nhận vào', 'Từ khóa loại ra', 'Hình'],
+  kq: ['Mã dòng', 'Ngày nạp', 'Nhóm điều trị', 'Phân nhóm', 'Hoạt chất', 'Dạng bào chế', 'Loại thuốc', 'Nhóm thầu', 'Tên thuốc', 'Nồng độ, hàm lượng', 'Đơn vị tính', 'Số lượng', 'Đơn giá trúng thầu', 'Hãng', 'Hãng (theo tệp gốc)', 'Nước sản xuất', 'Số đăng ký', 'Nhà thầu trúng', 'Mã nhà thầu', 'Cơ sở y tế', 'Tỉnh, thành phố', 'Mã gói thầu (TBMT)', 'Hình thức', 'Ngày có kết quả', 'Số quyết định', 'Thời gian hợp đồng (tháng)', 'Số nhà thầu dự', 'Tệp nguồn'],
+  goi: ['Mã dòng', 'Ngày nạp', 'Mã kế hoạch', 'Mã gói thầu (TBMT)', 'Tên gói thầu', 'Cơ sở y tế', 'Tỉnh, thành phố', 'Ngày đăng', 'Thời điểm đóng thầu', 'Giá gói thầu', 'Nhóm điều trị', 'Phân nhóm', 'Hoạt chất', 'Dạng bào chế', 'Loại thuốc', 'Nhóm thầu', 'Tên trong hồ sơ', 'Nồng độ, hàm lượng', 'Đơn vị tính', 'Số lượng', 'Đơn giá kế hoạch', 'Nhà thầu tham dự', 'Liên kết hồ sơ', 'Cập nhật lúc', 'Tệp nguồn'],
+  nhom: ['Nhóm điều trị', 'Phân nhóm', 'Thế hệ', 'Hoạt chất', 'Dạng bào chế', 'Từ khóa nhận vào', 'Từ khóa loại ra', 'Hình'],
   hang: ['Hãng', 'Cách viết khác', 'Vai trò', 'Nước', 'Ghi chú', 'Logo'],
   cs: ['Cơ sở y tế', 'Cách viết khác', 'Tỉnh, thành phố', 'Loại hình', 'Ghi chú'],
   ng: ['Email', 'Họ tên', 'Vai trò', 'Đang dùng', 'Nhận email', 'Tỉnh quan tâm', 'Đăng nhập lần cuối'],
@@ -29,8 +29,8 @@ var DAU = {
   nk: ['Lúc', 'Việc', 'Chi tiết']
 };
 /* Vị trí cột trong tab Kết quả và tab Gói thầu (bắt đầu từ 0) */
-var C = { ma: 0, nap: 1, lv: 2, nh: 3, ten: 4, qc: 5, dv: 6, sl: 7, gia: 8, hg: 9, hgg: 10, xx: 11, sdk: 12, nt: 13, mnt: 14, cs: 15, tinh: 16, tb: 17, ht: 18, ngay: 19, qd: 20, thang: 21, tg: 22, tep: 23 };
-var G = { ma: 0, nap: 1, kh: 2, tb: 3, ten: 4, cs: 5, tinh: 6, ngay: 7, dong: 8, giagoi: 9, lv: 10, nh: 11, hang: 12, qc: 13, dv: 14, sl: 15, gia: 16, du: 17, lk: 18, sua: 19, tep: 20 };
+var C = { ma: 0, nap: 1, td: 2, lv: 3, nh: 4, dang: 5, loai: 6, tn: 7, ten: 8, qc: 9, dv: 10, sl: 11, gia: 12, hg: 13, hgg: 14, xx: 15, sdk: 16, nt: 17, mnt: 18, cs: 19, tinh: 20, tb: 21, ht: 22, ngay: 23, qd: 24, thang: 25, tg: 26, tep: 27 };
+var G = { ma: 0, nap: 1, kh: 2, tb: 3, ten: 4, cs: 5, tinh: 6, ngay: 7, dong: 8, giagoi: 9, td: 10, lv: 11, nh: 12, dang: 13, loai: 14, tn: 15, hang: 16, qc: 17, dv: 18, sl: 19, gia: 20, du: 21, lk: 22, sua: 23, tep: 24 };
 
 /* ───────────── GIÁ TRỊ KHỞI ĐẦU, sau này sửa thẳng trên Sheet ───────────── */
 var MAU_CH = [
@@ -39,7 +39,7 @@ var MAU_CH = [
   ['Thư mục chứa tệp kết quả', '', 'Mã hoặc link thư mục Google Drive, nhiều thư mục thì cách nhau bằng dấu chấm phẩy'],
   ['Nhà phân phối của mình', '', 'Tên đúng như trong tab Kết quả, nhiều tên thì cách nhau bằng dấu chấm phẩy'],
   ['Tỷ giá USD', 26000, 'Dùng cho nút đổi USD và VNĐ'],
-  ['Chỉ giữ hàng đã xếp nhóm', 'Không', 'Ghi Có thì hàng không thuộc bảng Nhóm hàng sẽ không ghi vào Sheet, hợp với tệp cả nước'],
+  ['Chỉ giữ hàng đã xếp nhóm', 'Không', 'Ghi Có thì thuốc không có trong tab Hoạt chất sẽ không ghi vào Sheet, hợp với tệp cả nước'],
   ['Thời gian hợp đồng mặc định (tháng)', 12, 'Dùng khi tệp kết quả không ghi thời gian thực hiện'],
   ['Báo trước khi hết hạn (ngày)', 90, 'Hợp đồng còn từng này ngày thì đưa vào bản tin thứ Hai'],
   ['Số ngày giữ đăng nhập', 60, 'Quá số ngày này thì ứng dụng hỏi lại mã 6 số'],
@@ -49,6 +49,8 @@ var MAU_COT = [
   ['ten', 'Tên thiết bị, vật tư y tế; Tên thuốc; Tên hàng hóa; Danh mục hàng hóa'],
   ['hoatchat', 'Tên hoạt chất; Hoạt chất'],
   ['qc', 'Cấu hình, tính năng kỹ thuật cơ bản; Nồng độ, hàm lượng; Quy cách; Quy cách, hàm lượng'],
+  ['dang', 'Dạng bào chế; Dạng bào chế, đường dùng'],
+  ['tn', 'Nhóm thuốc; Nhóm thầu; Nhóm TCKT; Nhóm tiêu chí kỹ thuật'],
   ['dv', 'Đơn vị tính; ĐVT'],
   ['sl', 'Khối lượng; Số lượng; Số lượng trúng thầu'],
   ['gia', 'Đơn giá trúng thầu; Đơn giá'],
@@ -74,20 +76,66 @@ var MAU_COT = [
   ['du', 'Nhà thầu tham dự; Nhà thầu dự thầu'],
   ['lk', 'Liên kết hồ sơ; Đường dẫn hồ sơ; Link']
 ];
-/* Nhóm lớn là công tắc trên đầu ứng dụng. Hình: lọ, túi, vỉ, nang, hộp, hoặc dán địa chỉ một tấm ảnh */
+/* Mỗi dòng là một hoạt chất ở một dạng bào chế, xếp theo nhóm điều trị rồi tới phân nhóm. Từ khóa có dấu + thì phải thấy đủ các phần; khớp dòng nào trước thì lấy dòng đó.
+   Hình: lọ, túi, chai, ống, bút, bình xịt, gói, vỉ, nang, hộp, hoặc dán địa chỉ một tấm ảnh */
 var MAU_NHOM = [
-  ['Kháng sinh tiêm', 'Ceftriaxon', 'ceftriaxon', '', 'lọ'],
-  ['Kháng sinh tiêm', 'Cefoperazon + Sulbactam', 'cefoperazon + sulbactam', '', 'lọ'],
-  ['Kháng sinh tiêm', 'Meropenem', 'meropenem', '', 'lọ'],
-  ['Kháng sinh tiêm', 'Piperacilin + Tazobactam', 'piperacilin + tazobactam', '', 'lọ'],
-  ['Kháng sinh tiêm', 'Levofloxacin truyền', 'levofloxacin', 'viên; nhỏ mắt', 'túi'],
-  ['Kháng sinh tiêm', 'Vancomycin', 'vancomycin', '', 'lọ'],
-  ['Kháng sinh uống', 'Amoxicilin + Clavulanat', 'amoxicilin + acid clavulanic; amoxicilin + clavulanat', 'tiêm', 'vỉ'],
-  ['Kháng sinh uống', 'Cefuroxim', 'cefuroxim', 'tiêm', 'vỉ'],
-  ['Kháng sinh uống', 'Cefixim', 'cefixim', '', 'nang'],
-  ['Kháng sinh uống', 'Levofloxacin viên', 'levofloxacin', 'truyền; tiêm; nhỏ mắt', 'vỉ'],
-  ['Kháng sinh uống', 'Azithromycin', 'azithromycin', 'nhỏ mắt', 'vỉ']
+  ['Kháng sinh', 'Penicilin', '', 'Ampicilin + Sulbactam', 'Bột pha tiêm', 'ampicilin + sulbactam', 'viên', 'lọ'],
+  ['Kháng sinh', 'Penicilin', '', 'Amoxicilin + Acid clavulanic', 'Viên nén bao phim', 'amoxicilin + acid clavulanic; amoxicilin + clavulanat', 'tiêm; hỗn dịch', 'vỉ'],
+  ['Kháng sinh', 'Penicilin', '', 'Amoxicilin + Acid clavulanic', 'Bột pha tiêm', 'amoxicilin + acid clavulanic; amoxicilin + clavulanat', 'viên; hỗn dịch', 'lọ'],
+  ['Kháng sinh', 'Penicilin', '', 'Piperacilin + Tazobactam', 'Bột pha tiêm', 'piperacilin + tazobactam', '', 'lọ'],
+  ['Kháng sinh', 'Cephalosporin', 'Thế hệ 1', 'Cefazolin', 'Bột pha tiêm', 'cefazolin', '', 'lọ'],
+  ['Kháng sinh', 'Cephalosporin', 'Thế hệ 2', 'Cefuroxim', 'Viên nén bao phim', 'cefuroxim', 'tiêm; hỗn dịch', 'vỉ'],
+  ['Kháng sinh', 'Cephalosporin', 'Thế hệ 2', 'Cefuroxim', 'Bột pha tiêm', 'cefuroxim', 'viên; hỗn dịch', 'lọ'],
+  ['Kháng sinh', 'Cephalosporin', 'Thế hệ 3', 'Cefixim', 'Viên nang cứng', 'cefixim', 'hỗn dịch', 'nang'],
+  ['Kháng sinh', 'Cephalosporin', 'Thế hệ 3', 'Ceftriaxon', 'Bột pha tiêm', 'ceftriaxon', '', 'lọ'],
+  ['Kháng sinh', 'Cephalosporin', 'Thế hệ 3', 'Ceftazidim', 'Bột pha tiêm', 'ceftazidim', 'avibactam', 'lọ'],
+  ['Kháng sinh', 'Cephalosporin', 'Thế hệ 3', 'Cefoperazon + Sulbactam', 'Bột pha tiêm', 'cefoperazon + sulbactam', '', 'lọ'],
+  ['Kháng sinh', 'Cephalosporin', 'Thế hệ 4', 'Cefepim', 'Bột pha tiêm', 'cefepim', '', 'lọ'],
+  ['Kháng sinh', 'Carbapenem', '', 'Meropenem', 'Bột pha tiêm', 'meropenem', '', 'lọ'],
+  ['Kháng sinh', 'Carbapenem', '', 'Imipenem + Cilastatin', 'Bột pha tiêm', 'imipenem + cilastatin', '', 'lọ'],
+  ['Kháng sinh', 'Quinolon', '', 'Levofloxacin', 'Dung dịch tiêm truyền', 'levofloxacin', 'viên; nhỏ mắt', 'túi'],
+  ['Kháng sinh', 'Quinolon', '', 'Levofloxacin', 'Viên nén bao phim', 'levofloxacin', 'truyền; tiêm; nhỏ mắt', 'vỉ'],
+  ['Kháng sinh', 'Quinolon', '', 'Ciprofloxacin', 'Dung dịch tiêm truyền', 'ciprofloxacin', 'viên; nhỏ mắt; nhỏ tai', 'chai'],
+  ['Kháng sinh', 'Aminoglycosid', '', 'Amikacin', 'Dung dịch tiêm', 'amikacin', 'nhỏ mắt', 'ống'],
+  ['Kháng sinh', 'Aminoglycosid', '', 'Gentamicin', 'Dung dịch tiêm', 'gentamicin', 'nhỏ mắt; tra mắt; bôi', 'ống'],
+  ['Kháng sinh', 'Glycopeptid', '', 'Vancomycin', 'Bột pha tiêm', 'vancomycin', '', 'lọ'],
+  ['Kháng sinh', 'Macrolid', '', 'Azithromycin', 'Viên nén bao phim', 'azithromycin', 'tiêm; hỗn dịch; nhỏ mắt', 'vỉ'],
+  ['Kháng sinh', 'Macrolid', '', 'Clarithromycin', 'Viên nén bao phim', 'clarithromycin', 'tiêm; hỗn dịch', 'vỉ'],
+  ['Tim mạch', 'Tăng huyết áp', '', 'Amlodipin', 'Viên nén', 'amlodipin', 'phối hợp; +', 'vỉ'],
+  ['Tim mạch', 'Tăng huyết áp', '', 'Telmisartan', 'Viên nén', 'telmisartan', 'phối hợp; +', 'vỉ'],
+  ['Tim mạch', 'Tăng huyết áp', '', 'Perindopril', 'Viên nén', 'perindopril', 'phối hợp; +', 'vỉ'],
+  ['Tim mạch', 'Tăng huyết áp', '', 'Bisoprolol', 'Viên nén bao phim', 'bisoprolol', 'phối hợp; +', 'vỉ'],
+  ['Tim mạch', 'Rối loạn lipid máu', '', 'Atorvastatin', 'Viên nén bao phim', 'atorvastatin', 'phối hợp; +', 'vỉ'],
+  ['Tim mạch', 'Rối loạn lipid máu', '', 'Rosuvastatin', 'Viên nén bao phim', 'rosuvastatin', 'phối hợp; +', 'vỉ'],
+  ['Tim mạch', 'Chống huyết khối', '', 'Clopidogrel', 'Viên nén bao phim', 'clopidogrel', 'phối hợp; +', 'vỉ'],
+  ['Tim mạch', 'Chống huyết khối', '', 'Rivaroxaban', 'Viên nén bao phim', 'rivaroxaban', '', 'vỉ'],
+  ['Tim mạch', 'Đau thắt ngực', '', 'Trimetazidin', 'Viên giải phóng có kiểm soát', 'trimetazidin', '', 'vỉ'],
+  ['Đái tháo đường', 'Insulin', '', 'Insulin glargine', 'Dung dịch tiêm', 'insulin glargine', 'lixisenatid', 'bút'],
+  ['Đái tháo đường', 'Insulin', '', 'Insulin người trộn 30/70', 'Hỗn dịch tiêm', 'insulin người trộn; insulin người 30/70', '', 'lọ'],
+  ['Đái tháo đường', 'Biguanid', '', 'Metformin', 'Viên nén bao phim', 'metformin', 'phối hợp; +', 'vỉ'],
+  ['Đái tháo đường', 'Sulfonylurea', '', 'Gliclazid', 'Viên giải phóng có kiểm soát', 'gliclazid', 'phối hợp; +', 'vỉ'],
+  ['Đái tháo đường', 'Ức chế DPP-4', '', 'Sitagliptin', 'Viên nén bao phim', 'sitagliptin', 'phối hợp; +', 'vỉ'],
+  ['Đái tháo đường', 'Ức chế SGLT2', '', 'Empagliflozin', 'Viên nén bao phim', 'empagliflozin', 'phối hợp; +', 'vỉ'],
+  ['Đái tháo đường', 'Ức chế SGLT2', '', 'Dapagliflozin', 'Viên nén bao phim', 'dapagliflozin', 'phối hợp; +', 'vỉ'],
+  ['Tiêu hóa', 'Ức chế bơm proton', '', 'Esomeprazol', 'Viên nang cứng', 'esomeprazol', 'tiêm', 'nang'],
+  ['Tiêu hóa', 'Ức chế bơm proton', '', 'Esomeprazol', 'Bột pha tiêm', 'esomeprazol', 'viên', 'lọ'],
+  ['Tiêu hóa', 'Ức chế bơm proton', '', 'Pantoprazol', 'Viên bao tan ở ruột', 'pantoprazol', 'tiêm', 'vỉ'],
+  ['Tiêu hóa', 'Bảo vệ niêm mạc dạ dày', '', 'Rebamipid', 'Viên nén bao phim', 'rebamipid', 'nhỏ mắt', 'vỉ'],
+  ['Tiêu hóa', 'Chống nôn', '', 'Ondansetron', 'Dung dịch tiêm', 'ondansetron', 'viên', 'ống'],
+  ['Tiêu hóa', 'Gan mật', '', 'Acid ursodeoxycholic', 'Viên nang cứng', 'acid ursodeoxycholic; ursodeoxycholic', '', 'nang'],
+  ['Giảm đau, chống viêm', 'Giảm đau, hạ sốt', '', 'Paracetamol', 'Dung dịch tiêm truyền', 'paracetamol', 'viên; phối hợp; +', 'chai'],
+  ['Giảm đau, chống viêm', 'Giảm đau, hạ sốt', '', 'Paracetamol', 'Viên nén', 'paracetamol', 'truyền; tiêm; sủi; phối hợp; +', 'vỉ'],
+  ['Giảm đau, chống viêm', 'Chống viêm không steroid', '', 'Celecoxib', 'Viên nang cứng', 'celecoxib', '', 'nang'],
+  ['Giảm đau, chống viêm', 'Chống viêm không steroid', '', 'Etoricoxib', 'Viên nén bao phim', 'etoricoxib', '', 'vỉ'],
+  ['Giảm đau, chống viêm', 'Chống viêm không steroid', '', 'Meloxicam', 'Dung dịch tiêm', 'meloxicam', 'viên', 'ống'],
+  ['Hô hấp', 'Giãn phế quản', '', 'Salbutamol', 'Khí dung định liều', 'salbutamol', 'dung dịch; ipratropium; viên', 'bình xịt'],
+  ['Hô hấp', 'Giãn phế quản', '', 'Salbutamol', 'Dung dịch khí dung', 'salbutamol', 'định liều; ipratropium; viên', 'ống'],
+  ['Hô hấp', 'Corticoid hít', '', 'Budesonid', 'Hỗn dịch khí dung', 'budesonid', 'formoterol; viên', 'ống'],
+  ['Hô hấp', 'Kháng leukotrien', '', 'Montelukast', 'Viên nén bao phim', 'montelukast', '', 'vỉ'],
+  ['Hô hấp', 'Long đờm', '', 'Acetylcystein', 'Bột pha uống', 'acetylcystein', 'tiêm; viên', 'gói']
 ];
+/* Quy định đấu thầu thuốc tại cơ sở y tế công lập tách hai loại gói: thuốc generic có Nhóm 1 đến Nhóm 5, biệt dược gốc không chia nhóm */
+var LOAI_THUOC = ['Generic', 'Biệt dược gốc'], NHOM_THAU = ['Nhóm 1', 'Nhóm 2', 'Nhóm 3', 'Nhóm 4', 'Nhóm 5', 'Biệt dược gốc', 'Chưa ghi nhóm'];
 /* Tỉnh cũ và tỉnh, thành phố hiện nay (34 đơn vị) */
 var TINH = 'An Giang|Bắc Ninh|Cà Mau|Cần Thơ|Cao Bằng|Đà Nẵng|Đắk Lắk|Điện Biên|Đồng Nai|Đồng Tháp|Gia Lai|Hà Nội|Hà Tĩnh|Hải Phòng|Hồ Chí Minh|Huế|Hưng Yên|Khánh Hòa|Lai Châu|Lâm Đồng|Lạng Sơn|Lào Cai|Nghệ An|Ninh Bình|Phú Thọ|Quảng Ngãi|Quảng Ninh|Quảng Trị|Sơn La|Tây Ninh|Thái Nguyên|Thanh Hóa|Tuyên Quang|Vĩnh Long'.split('|');
 var TINH_CU = { 'Kiên Giang': 'An Giang', 'Bắc Giang': 'Bắc Ninh', 'Bạc Liêu': 'Cà Mau', 'Hậu Giang': 'Cần Thơ', 'Sóc Trăng': 'Cần Thơ', 'Quảng Nam': 'Đà Nẵng', 'Phú Yên': 'Đắk Lắk', 'Bình Phước': 'Đồng Nai', 'Tiền Giang': 'Đồng Tháp', 'Bình Định': 'Gia Lai', 'Hải Dương': 'Hải Phòng', 'Bà Rịa': 'Hồ Chí Minh', 'Vũng Tàu': 'Hồ Chí Minh', 'Bình Dương': 'Hồ Chí Minh', 'Thừa Thiên': 'Huế', 'Thái Bình': 'Hưng Yên', 'Ninh Thuận': 'Khánh Hòa', 'Bình Thuận': 'Lâm Đồng', 'Đắk Nông': 'Lâm Đồng', 'Yên Bái': 'Lào Cai', 'Hà Nam': 'Ninh Bình', 'Nam Định': 'Ninh Bình', 'Hòa Bình': 'Phú Thọ', 'Vĩnh Phúc': 'Phú Thọ', 'Kon Tum': 'Quảng Ngãi', 'Quảng Bình': 'Quảng Trị', 'Long An': 'Tây Ninh', 'Bắc Kạn': 'Thái Nguyên', 'Hà Giang': 'Tuyên Quang', 'Bến Tre': 'Vĩnh Long', 'Trà Vinh': 'Vĩnh Long' };
@@ -95,7 +143,7 @@ var TINH_CU = { 'Kiên Giang': 'An Giang', 'Bắc Giang': 'Bắc Ninh', 'Bạc L
 /* ═════════════ 1. CÀI ĐẶT, MENU ═════════════ */
 function onOpen() {
   SpreadsheetApp.getUi().createMenu('Kết quả thầu')
-    .addItem('Nạp tệp mới ngay', 'napTepMoi').addItem('Xếp lại nhóm hàng, tên hãng', 'chuanHoaLai').addItem('Đóng gói cho ứng dụng', 'dongGoi')
+    .addItem('Nạp tệp mới ngay', 'napTepMoi').addItem('Xếp lại hoạt chất, tên hãng', 'chuanHoaLai').addItem('Đóng gói cho ứng dụng', 'dongGoi')
     .addSeparator().addItem('Gửi thử bản tin cho tôi', 'guiThuBanTin').addItem('Kiểm tra cài đặt', 'kiemTra').addItem('Cài đặt lần đầu', 'caiDat').addToUi();
 }
 function caiDat() {
@@ -210,10 +258,10 @@ function bienDoi_(bang, dau, bo, tep) {
   var v = dau.v, lap = {}, ra = [], nay = new Date();
   for (var i = dau.dong + 1; i < bang.length; i++) {
     var d = bang[i], g = function (k) { return v[k] == null || d[v[k]] == null ? '' : d[v[k]]; }, ten = sach_(g('ten')) || sach_(g('hoatchat')), cs0 = sach_(g('cs')); if (!ten || !cs0) continue;
-    var qc = sach_(g('qc')), hc = sach_(g('hoatchat')), hg0 = sach_(g('hg')) || sach_(g('nhan')), sl = so_(g('sl')), ngay = ngay_(g('ngay')), tinh = tinh_(g('tinh')) || tinh_(cs0);
-    var hg = bo.hang(hg0, sach_(g('xx'))), cs = bo.coSo(cs0, tinh), nh = bo.nhom(ten + ' ' + hc + ' ' + qc); if (!nh[0] && bo.chiNhom) continue;
-    var goc = [sach_(g('tb')), gon_(cs.ten), gon_(sach_(g('nt'))), gon_(ten), gon_(qc), gon_(hg), sl].join('|'); lap[goc] = (lap[goc] || 0) + 1;
-    var r = []; r[C.ma] = bam_(goc + '#' + lap[goc]); r[C.nap] = nay; r[C.lv] = nh[0]; r[C.nh] = nh[1]; r[C.ten] = ten; r[C.qc] = qc; r[C.dv] = sach_(g('dv')); r[C.sl] = sl; r[C.gia] = so_(g('gia')) || ''; r[C.hg] = hg; r[C.hgg] = hg0; r[C.xx] = sach_(g('xx')); r[C.sdk] = sach_(g('sdk'));
+    var qc = sach_(g('qc')), hc = sach_(g('hoatchat')), da = sach_(g('dang')), lt = loaiThuoc_(g('tn'), g('tengoi')), hg0 = sach_(g('hg')) || sach_(g('nhan')), sl = so_(g('sl')), ngay = ngay_(g('ngay')), tinh = tinh_(g('tinh')) || tinh_(cs0);
+    var hg = bo.hang(hg0, sach_(g('xx'))), cs = bo.coSo(cs0, tinh), nh = bo.nhom([ten, hc, qc, da].join(' ')); if (!nh[0] && bo.chiNhom) continue;
+    var goc = [sach_(g('tb')), gon_(cs.ten), gon_(sach_(g('nt'))), gon_(ten), gon_(qc), gon_(hg), lt.join(''), sl].join('|'); lap[goc] = (lap[goc] || 0) + 1;
+    var r = []; r[C.ma] = bam_(goc + '#' + lap[goc]); r[C.nap] = nay; r[C.td] = nh[0]; r[C.lv] = nh[1]; r[C.nh] = nh[0] ? nh[2] : hc || nh[2]; r[C.dang] = nh[3] || da; r[C.loai] = lt[0]; r[C.tn] = lt[1]; r[C.ten] = ten; r[C.qc] = qc; r[C.dv] = sach_(g('dv')); r[C.sl] = sl; r[C.gia] = so_(g('gia')) || ''; r[C.hg] = hg; r[C.hgg] = hg0; r[C.xx] = sach_(g('xx')); r[C.sdk] = sach_(g('sdk'));
     r[C.nt] = sach_(g('nt')); r[C.mnt] = sach_(g('mnt')); r[C.cs] = cs.ten; r[C.tinh] = cs.tinh || tinh; r[C.tb] = sach_(g('tb')); r[C.ht] = sach_(g('ht')); r[C.ngay] = ngay || ''; r[C.qd] = sach_(g('qd')); r[C.thang] = parseInt(g('thang'), 10) || ''; r[C.tg] = so_(g('tg')) || ''; r[C.tep] = tep;
     ra.push(r);
   }
@@ -224,10 +272,10 @@ function bienGoi_(bang, dau, bo, tep) {
   var v = dau.v, lap = {}, ra = [], nay = new Date();
   for (var i = dau.dong + 1; i < bang.length; i++) {
     var d = bang[i], g = function (k) { return v[k] == null || d[v[k]] == null ? '' : d[v[k]]; }, ten = sach_(g('ten')) || sach_(g('hoatchat')), cs0 = sach_(g('cs')); if (!ten || !cs0) continue;
-    var qc = sach_(g('qc')), tinh = tinh_(g('tinh')) || tinh_(cs0), cs = bo.coSo(cs0, tinh), nh = bo.nhom(ten + ' ' + sach_(g('hoatchat')) + ' ' + qc); if (!nh[0] && bo.chiNhom) continue;
-    var goc = ['goi', sach_(g('kh')) || sach_(g('tb')), gon_(cs.ten), gon_(ten), gon_(qc)].join('|'); lap[goc] = (lap[goc] || 0) + 1;
+    var qc = sach_(g('qc')), tinh = tinh_(g('tinh')) || tinh_(cs0), cs = bo.coSo(cs0, tinh), da = sach_(g('dang')), lt = loaiThuoc_(g('tn'), g('tengoi')), hc = sach_(g('hoatchat')), nh = bo.nhom([ten, hc, qc, da].join(' ')); if (!nh[0] && bo.chiNhom) continue;
+    var goc = ['goi', sach_(g('kh')) || sach_(g('tb')), gon_(cs.ten), gon_(ten), gon_(qc), gon_(nh[3] || da), lt.join('')].join('|'); lap[goc] = (lap[goc] || 0) + 1;
     var r = []; r[G.ma] = bam_(goc + '#' + lap[goc]); r[G.nap] = nay; r[G.kh] = sach_(g('kh')); r[G.tb] = sach_(g('tb')); r[G.ten] = sach_(g('tengoi')); r[G.cs] = cs.ten; r[G.tinh] = cs.tinh || tinh; r[G.ngay] = ngay_(g('ngay')) || ''; r[G.dong] = ngay_(g('dong')) || ''; r[G.giagoi] = so_(g('giagoi')) || '';
-    r[G.lv] = nh[0]; r[G.nh] = nh[1]; r[G.hang] = ten; r[G.qc] = qc; r[G.dv] = sach_(g('dv')); r[G.sl] = so_(g('sl')) || ''; r[G.gia] = so_(g('giakh')) || ''; r[G.du] = sach_(g('du')); r[G.lk] = sach_(g('lk')); r[G.sua] = nay; r[G.tep] = tep; ra.push(r);
+    r[G.td] = nh[0]; r[G.lv] = nh[1]; r[G.nh] = nh[0] ? nh[2] : hc || nh[2]; r[G.dang] = nh[3] || da; r[G.loai] = lt[0]; r[G.tn] = lt[1]; r[G.hang] = ten; r[G.qc] = qc; r[G.dv] = sach_(g('dv')); r[G.sl] = so_(g('sl')) || ''; r[G.gia] = so_(g('giakh')) || ''; r[G.du] = sach_(g('du')); r[G.lk] = sach_(g('lk')); r[G.sua] = nay; r[G.tep] = tep; ra.push(r);
   }
   return ra;
 }
@@ -249,34 +297,39 @@ function khoGoi_() {
     ghi: function () { if (doi) ghiLai_('goi', cu); ghiThem_('goi', moi); }
   };
 }
-/* Dòng tự gõ vào tab Gói thầu chỉ cần bệnh viện, tên hàng, ngày đăng; máy điền mã dòng, tỉnh và nhóm hàng */
+/* Dòng tự gõ vào tab Gói thầu chỉ cần bệnh viện, tên thuốc, ngày đăng; máy điền mã dòng, tỉnh, nhóm điều trị, hoạt chất và loại thuốc */
 function nhapTay_() {
   var ds = tho_('goi'), bo = null;
   ds.forEach(function (r) {
-    if (r[G.ma] || !r[G.hang] || !r[G.cs]) return; bo = bo || boChuan_(); var cs = bo.coSo(sach_(r[G.cs]), tinh_(r[G.tinh]) || tinh_(r[G.cs])), n = bo.nhom(r[G.hang] + ' ' + r[G.qc]);
-    r[G.ma] = Utilities.getUuid().slice(0, 13); r[G.nap] = r[G.sua] = new Date(); r[G.ngay] = r[G.ngay] || new Date(); r[G.cs] = cs.ten; r[G.tinh] = r[G.tinh] || cs.tinh; r[G.lv] = n[0]; r[G.nh] = n[1]; r[G.kh] = r[G.kh] || r[G.tb] || r[G.ten] || r[G.ma]; r[G.tep] = 'Gõ tay';
+    if (r[G.ma] || !r[G.hang] || !r[G.cs]) return; bo = bo || boChuan_(); var cs = bo.coSo(sach_(r[G.cs]), tinh_(r[G.tinh]) || tinh_(r[G.cs])), n = bo.nhom([r[G.hang], r[G.nh], r[G.qc], r[G.dang]].join(' ')), lt = loaiThuoc_(r[G.tn] || r[G.loai], r[G.ten]);
+    r[G.ma] = Utilities.getUuid().slice(0, 13); r[G.nap] = r[G.sua] = new Date(); r[G.ngay] = r[G.ngay] || new Date(); r[G.cs] = cs.ten; r[G.tinh] = r[G.tinh] || cs.tinh; r[G.td] = n[0]; r[G.lv] = n[1]; r[G.nh] = n[0] ? n[2] : r[G.nh] || n[2]; r[G.dang] = n[3] || r[G.dang]; r[G.loai] = lt[0]; r[G.tn] = lt[1]; r[G.kh] = r[G.kh] || r[G.tb] || r[G.ten] || r[G.ma]; r[G.tep] = 'Gõ tay';
   });
   if (bo) { ghiThem_('cs', bo.csMoi); ghiLai_('goi', ds); }
 }
-/* Bộ quy tắc đọc từ các tab Nhóm hàng, Hãng, Cơ sở y tế, Tên cột */
+/* Bộ quy tắc đọc từ các tab Hoạt chất, Hãng, Cơ sở y tế, Tên cột */
 function boChuan_() {
   var cot = {}, H = {}, K = {}, nhom = [], hangMoi = [], csMoi = [], tach = function (s) { return String(s || '').split(';').map(gon_).filter(String); };
   dong_('cot').forEach(function (r) { tach(r[1]).forEach(function (x) { cot[x] = r[0]; }); });
-  dong_('nhom').forEach(function (r) { nhom.push({ lv: r[0], ten: r[1], co: tach(r[2]), tru: tach(r[3]) }); });
+  dong_('nhom').forEach(function (r) { nhom.push({ ra: [r[0], r[1], r[3], r[4]], co: tach(r[5]).map(function (x) { return x.split(/\s*\+\s*/); }), tru: tach(r[6]) }); });
   dong_('hang').forEach(function (r) { [gon_(r[0])].concat(tach(r[1])).forEach(function (x) { if (x) H[x] = r[0]; }); });
   dong_('cs').forEach(function (r) { [gon_(r[0])].concat(tach(r[1])).forEach(function (x) { if (x) K[x] = { ten: r[0], tinh: r[2] }; }); });
   return {
     cot: cot, hangMoi: hangMoi, csMoi: csMoi, chiNhom: gon_(cauHinh_()['Chỉ giữ hàng đã xếp nhóm']) === 'co',
-    nhom: function (s) { var t = ' ' + gon_(s) + ' '; for (var i = 0; i < nhom.length; i++) { var n = nhom[i]; if (n.co.some(function (x) { return t.indexOf(' ' + x) >= 0; }) && !n.tru.some(function (x) { return t.indexOf(x) >= 0; })) return [n.lv, n.ten]; } return ['', 'Chưa xếp nhóm']; },
+    nhom: function (s) { var t = ' ' + gon_(s) + ' '; for (var i = 0; i < nhom.length; i++) { var n = nhom[i]; if (n.co.some(function (ph) { return ph.every(function (x) { return t.indexOf(' ' + x) >= 0; }); }) && !n.tru.some(function (x) { return t.indexOf(x) >= 0; })) return n.ra; } return ['', '', 'Chưa xếp nhóm', '']; },
     hang: function (s, nuoc) { if (!s) return 'Chưa ghi hãng'; var k = gon_(s); if (H[k]) return H[k]; H[k] = s; hangMoi.push([s, '', '', nuoc || '', 'Mới gặp, cần xem']); return s; },
     coSo: function (s, tinh) { var k = gon_(s); if (K[k]) return K[k]; K[k] = { ten: s, tinh: tinh }; csMoi.push([s, '', tinh, loaiCS_(s), 'Mới gặp, cần xem']); return K[k]; }
   };
 }
-/* Sửa bảng Hãng, Nhóm hàng, Cơ sở y tế xong thì chạy hàm này để áp lại cho dữ liệu cũ */
+/* Trả về [loại thuốc, nhóm thầu]. "N4", "4", "Nhóm 4" là một; gói biệt dược gốc không có nhóm. Ô nhóm để trống thì nhìn tên gói thầu */
+function loaiThuoc_(s, tenGoi) {
+  var t = gon_(s), m = t.match(/^(?:nhom|n)?\s*([1-5])$/), g = gon_(tenGoi); if (m) return ['Generic', 'Nhóm ' + m[1]];
+  return /biet duoc goc|^bdg$/.test(t) || !t && /biet duoc goc/.test(g) ? ['Biệt dược gốc', ''] : t === 'generic' || /generic/.test(g) ? ['Generic', ''] : ['', ''];
+}
+/* Sửa bảng Hãng, Hoạt chất, Cơ sở y tế xong thì chạy hàm này để áp lại cho dữ liệu cũ */
 function chuanHoaLai() {
   var bo = boChuan_(), ds = tho_('kq'), dg = tho_('goi'), n = 0;
-  dg.forEach(function (r) { if (!r[G.ma]) return; var x = bo.nhom(r[G.hang] + ' ' + r[G.qc]); r[G.lv] = x[0]; r[G.nh] = x[1]; r[G.cs] = bo.coSo(r[G.cs], r[G.tinh]).ten; }); ghiLai_('goi', dg);
-  ds.forEach(function (r) { if (!r[C.ma]) return; r[C.hg] = bo.hang(r[C.hgg] || r[C.hg], r[C.xx]); var k = bo.coSo(r[C.cs], r[C.tinh]), x = bo.nhom(r[C.ten] + ' ' + r[C.qc]); r[C.cs] = k.ten; if (k.tinh) r[C.tinh] = k.tinh; r[C.lv] = x[0]; r[C.nh] = x[1]; n++; }); ghiLai_('kq', ds);
+  dg.forEach(function (r) { if (!r[G.ma]) return; var x = bo.nhom([r[G.hang], r[G.nh], r[G.qc], r[G.dang]].join(' ')); r[G.td] = x[0]; r[G.lv] = x[1]; if (x[0]) { r[G.nh] = x[2]; r[G.dang] = x[3]; } r[G.cs] = bo.coSo(r[G.cs], r[G.tinh]).ten; }); ghiLai_('goi', dg);
+  ds.forEach(function (r) { if (!r[C.ma]) return; r[C.hg] = bo.hang(r[C.hgg] || r[C.hg], r[C.xx]); var k = bo.coSo(r[C.cs], r[C.tinh]), x = bo.nhom([r[C.ten], r[C.nh], r[C.qc], r[C.dang]].join(' ')); r[C.cs] = k.ten; if (k.tinh) r[C.tinh] = k.tinh; r[C.td] = x[0]; r[C.lv] = x[1]; if (x[0]) { r[C.nh] = x[2]; r[C.dang] = x[3]; } n++; }); ghiLai_('kq', ds);
   dongGoi(); nhatKy_('Xếp lại', n + ' dòng'); return n;
 }
 
@@ -286,22 +339,22 @@ function dongGoi() {
   var ds = dong_('kq'), ch = cauHinh_(), th0 = +ch['Thời gian hợp đồng mặc định (tháng)'] || 12, tu = {}, vt = {};
   var so = function (bang, khoa, o) { var T = vt[bang] || (vt[bang] = {}), L = tu[bang] || (tu[bang] = []); if (T[khoa] == null) { T[khoa] = L.length; L.push(o === undefined ? khoa : o); } return T[khoa]; };
   var nuoc = {}, anh = {}, loai = {}; dong_('hang').forEach(function (r) { nuoc[r[0]] = r[3]; anh[r[0]] = r[5]; }); dong_('cs').forEach(function (r) { loai[r[0]] = r[3]; });
-  var nh = function (lv, ten, hinh) { return so('nh', lv + '|' + ten, [so('lv', lv), ten, hinh || '']); };
-  dong_('nhom').forEach(function (r) { nh(r[0], r[1], r[4]); }); TINH.forEach(function (t) { so('ti', t); });
-  var coSo = function (ten, tinh) { return so('cs', ten, [ten, tinh ? so('ti', tinh) : -1, loai[ten] || loaiCS_(ten)]); }, chua = 0;
-  var d = { nh: [], sp: [], qc: [], dv: [], sl: [], gi: [], hg: [], xx: [], sd: [], nt: [], cs: [], tb: [], ht: [], ng: [], th: [], tg: [], na: [] };
+  var nh = function (td, lv, ten, dang, hinh, phu) { lv = lv || td; return so('nh', [td, lv, ten, dang].join('|'), [so('lv', td + '|' + lv, [lv, so('td', td)]), ten, hinh || '', dang || '', phu || '']); };
+  dong_('nhom').forEach(function (r) { nh(r[0], r[1], r[3], r[4], r[7], r[2]); }); NHOM_THAU.forEach(function (t) { so('tn', t); }); TINH.forEach(function (t) { so('ti', t); });
+  var coSo = function (ten, tinh) { return so('cs', ten, [ten, tinh ? so('ti', tinh) : -1, loai[ten] || loaiCS_(ten)]); }, chua = 0, tn = function (loai, nhom) { return so('tn', loai === LOAI_THUOC[1] ? loai : nhom || NHOM_THAU[6]); };
+  var d = { nh: [], tn: [], sp: [], qc: [], dv: [], sl: [], gi: [], hg: [], xx: [], sd: [], nt: [], cs: [], tb: [], ht: [], ng: [], th: [], tg: [], na: [] };
   ds.forEach(function (r) {
-    var ng = ngay_(r[C.ngay]); if (!ng) return; if (!r[C.lv]) { chua++; return; }          // hàng chưa xếp nhóm: không gửi về ứng dụng, chỉ báo số dòng
-    d.nh.push(nh(r[C.lv], r[C.nh])); d.sp.push(so('sp', r[C.ten])); d.qc.push(so('qc', r[C.qc])); d.dv.push(so('dv', r[C.dv])); d.sl.push(+r[C.sl] || 0); d.gi.push(+r[C.gia] || 0);
+    var ng = ngay_(r[C.ngay]); if (!ng) return; if (!r[C.td]) { chua++; return; }          // thuốc chưa có trong tab Hoạt chất: không gửi về ứng dụng, chỉ báo số dòng
+    d.nh.push(nh(r[C.td], r[C.lv], r[C.nh], r[C.dang])); d.tn.push(tn(r[C.loai], r[C.tn])); d.sp.push(so('sp', r[C.ten])); d.qc.push(so('qc', r[C.qc])); d.dv.push(so('dv', r[C.dv])); d.sl.push(+r[C.sl] || 0); d.gi.push(+r[C.gia] || 0);
     d.hg.push(so('hg', r[C.hg], [r[C.hg], nuoc[r[C.hg]] || '', anh[r[C.hg]] || ''])); d.xx.push(so('xx', r[C.xx])); d.sd.push(so('sd', r[C.sdk])); d.nt.push(so('nt', r[C.nt])); d.cs.push(coSo(r[C.cs], r[C.tinh]));
     d.tb.push(so('tb', r[C.tb])); d.ht.push(so('ht', r[C.ht])); d.ng.push(soNgay_(ng)); d.th.push(+r[C.thang] || th0); d.tg.push(+r[C.tg] || 0); d.na.push(soNgay_(ngay_(r[C.nap]) || ng));
   });
   /* gói thầu: g là danh sách gói, h là hàng trong gói (cột g của h là vị trí gói) */
-  var g = { km: [], tb: [], ten: [], cs: [], ng: [], dg: [], gi: [], du: [], lk: [], na: [], su: [] }, h = { g: [], nh: [], sp: [], qc: [], dv: [], sl: [], gi: [] }, vg = {}, cu = Date.now() - 550 * 864e5;
+  var g = { km: [], tb: [], ten: [], cs: [], ng: [], dg: [], gi: [], du: [], lk: [], na: [], su: [] }, h = { g: [], nh: [], tn: [], sp: [], qc: [], dv: [], sl: [], gi: [] }, vg = {}, cu = Date.now() - 550 * 864e5;
   dong_('goi').forEach(function (r) {
-    var ng = ngay_(r[G.ngay]); if (!ng || ng.getTime() < cu || !r[G.lv]) return; var k = (r[G.kh] || r[G.tb]) + '|' + r[G.cs], i = vg[k], dong = ngay_(r[G.dong]);
+    var ng = ngay_(r[G.ngay]); if (!ng || ng.getTime() < cu || !r[G.td]) return; var k = (r[G.kh] || r[G.tb]) + '|' + r[G.cs], i = vg[k], dong = ngay_(r[G.dong]);
     if (i == null) { i = vg[k] = g.km.length; g.km.push(r[G.kh]); g.tb.push(r[G.tb] ? so('tb', r[G.tb]) : -1); g.ten.push(r[G.ten]); g.cs.push(coSo(r[G.cs], r[G.tinh])); g.ng.push(soNgay_(ng)); g.dg.push(dong ? soNgay_(dong) : 0); g.gi.push(+r[G.giagoi] || 0); g.du.push(String(r[G.du] || '').split(';').map(sach_).filter(String).map(function (x) { return so('nt', x); })); g.lk.push(/^https?:/.test(r[G.lk]) ? r[G.lk] : ''); g.na.push(soNgay_(ngay_(r[G.nap]) || ng)); g.su.push(soNgay_(ngay_(r[G.sua]) || ng)); }
-    h.g.push(i); h.nh.push(nh(r[G.lv], r[G.nh])); h.sp.push(so('sp', r[G.hang])); h.qc.push(so('qc', r[G.qc])); h.dv.push(so('dv', r[G.dv])); h.sl.push(+r[G.sl] || 0); h.gi.push(+r[G.gia] || 0);
+    h.g.push(i); h.nh.push(nh(r[G.td], r[G.lv], r[G.nh], r[G.dang])); h.tn.push(tn(r[G.loai], r[G.tn])); h.sp.push(so('sp', r[G.hang])); h.qc.push(so('qc', r[G.qc])); h.dv.push(so('dv', r[G.dv])); h.sl.push(+r[G.sl] || 0); h.gi.push(+r[G.gia] || 0);
   });
   var v = String(Date.now()), goi = JSON.stringify({ v: v, luc: new Date().toISOString(), bao: +ch['Báo trước khi hết hạn (ngày)'] || 90, ty: +ch['Tỷ giá USD'] || 26000, chua: chua, tu: tu, d: d, g: g, h: h });
   var b64 = Utilities.base64Encode(Utilities.gzip(Utilities.newBlob(goi, 'application/json', 'goi.json')).getBytes()), P = PropertiesService.getScriptProperties(), id = P.getProperty('GOI_ID'), f = null;
@@ -385,7 +438,7 @@ function baoMoi_(moi, goiMoi) {
     if (gon_(u.nhan) !== 'khi co ket qua moi' || MailApp.getRemainingDailyQuota() < 2) return;
     var ds = moi.filter(loc_(u)), dg = (goiMoi || []).filter(loc_(u, G.tinh)), ts = {}; td.forEach(function (r) { if (gon_(r[0]) === u.email) ts[r[1] + '|' + r[2]] = 1; }); if (!ds.length && !dg.length) return;
     var quan = ds.filter(function (r) { return ts['Cơ sở y tế|' + r[C.cs]] || ts['Tỉnh|' + r[C.tinh]] || ts['Gói thầu|' + r[C.tb]] || ts['Hãng|' + r[C.hg]] || ts['Nhà thầu|' + r[C.nt]]; }), cua = ds.filter(function (r) { return toi[r[C.hg]]; }), a = goi_(ds), b = goi_(dg, G.kh);
-    var than = (a ? '<p>Vừa có ' + a + ' gói thầu công bố kết quả, gồm ' + ds.length + ' mặt hàng.</p>' : '') + (quan.length ? muc_('Nơi đang theo dõi', bang_(quan, 12)) : '') + (cua.length ? muc_('Hãng của mình trúng', bang_(cua, 8)) : '') + (a ? muc_('Theo nhóm hàng', dem_(ds, C.nh, 8)) : '') + (b ? muc_('Gói thầu mới', bangGoi_(dg, 10)) : '');
+    var than = (a ? '<p>Vừa có ' + a + ' gói thầu công bố kết quả, gồm ' + ds.length + ' mặt hàng.</p>' : '') + (quan.length ? muc_('Nơi đang theo dõi', bang_(quan, 12)) : '') + (cua.length ? muc_('Hãng của mình trúng', bang_(cua, 8)) : '') + (a ? muc_('Theo nhóm điều trị', dem_(ds, C.td, 8)) : '') + (b ? muc_('Gói thầu mới', bangGoi_(dg, 10)) : '');
     MailApp.sendEmail({ to: u.email, name: cauHinh_()['Tên ứng dụng'], subject: [a && a + ' gói có kết quả', b && b + ' gói thầu mới', quan.length && goi_(quan) + ' gói ở nơi đang theo dõi'].filter(Boolean).join(', '), htmlBody: thu_('Tin thầu mới', than, a ? '#/ban-do/kq' : '#/goi-thau') }); n++;
   });
   if (n) nhatKy_('Gửi email', 'Tin thầu mới, ' + n + ' người nhận'); return n;
@@ -397,10 +450,10 @@ function banTin_(ai) {
   nguoi_().filter(ai).forEach(function (u) {
     if (MailApp.getRemainingDailyQuota() < 2) return;
     var cua = ds.filter(loc_(u)), tuan = cua.filter(function (r) { var d = ngay_(r[C.nap]); return d && nay - d.getTime() < 7 * 864e5; }), het = [], thay = {};
-    cua.forEach(function (r) { var d = ngay_(r[C.ngay]); if (!d) return; var h = new Date(d.getTime()); h.setMonth(h.getMonth() + (+r[C.thang] || th0)); var con = Math.ceil((h.getTime() - nay) / 864e5), k = r[C.tb] + r[C.nh]; if (con > 0 && con <= bao && !thay[k]) { thay[k] = 1; het.push([con, r]); } });
+    cua.forEach(function (r) { var d = ngay_(r[C.ngay]); if (!d) return; var h = new Date(d.getTime()); h.setMonth(h.getMonth() + (+r[C.thang] || th0)); var con = Math.ceil((h.getTime() - nay) / 864e5), k = r[C.tb]; if (con <= 0 || con > bao) return; if (!thay[k]) het.push(thay[k] = [con, r, {}]); thay[k][2][r[C.td] || 'Khác'] = 1; });
     het.sort(function (a, b) { return a[0] - b[0]; });
-    var than = '<p>Tuần qua có ' + goi_(tuan) + ' gói thầu công bố kết quả, ' + tuan.length + ' mặt hàng, trong đó hãng của mình trúng ' + tuan.filter(function (r) { return toi[r[C.hg]]; }).length + ' mặt hàng.</p>' + (tuan.length ? muc_('Nhóm hàng có kết quả', dem_(tuan, C.nh, 8)) + muc_('Nhà thầu trúng nhiều nhất', dem_(tuan, C.nt, 5)) : '')
-      + (het.length ? muc_('Hợp đồng sắp hết hạn trong ' + bao + ' ngày', '<table style="border-collapse:collapse;width:100%">' + het.slice(0, 12).map(function (x) { return o_([x[1][C.cs], x[1][C.nh], x[1][C.hg], 'còn ' + x[0] + ' ngày']); }).join('') + '</table>') : '');
+    var than = '<p>Tuần qua có ' + goi_(tuan) + ' gói thầu công bố kết quả, ' + tuan.length + ' mặt hàng, trong đó hãng của mình trúng ' + tuan.filter(function (r) { return toi[r[C.hg]]; }).length + ' mặt hàng.</p>' + (tuan.length ? muc_('Nhóm điều trị có kết quả', dem_(tuan, C.td, 8)) + muc_('Nhà thầu trúng nhiều nhất', dem_(tuan, C.nt, 5)) : '')
+      + (het.length ? muc_('Hợp đồng sắp hết hạn trong ' + bao + ' ngày', '<table style="border-collapse:collapse;width:100%">' + het.slice(0, 12).map(function (x) { return o_([x[1][C.cs], Object.keys(x[2]).join(', '), 'còn ' + x[0] + ' ngày']); }).join('') + '</table>') : '');
     var sap = dong_('goi').filter(loc_(u, G.tinh)).filter(function (r) { var d = ngay_(r[G.dong]); return r[G.tb] && d && d.getTime() > nay && d.getTime() < nay + 14 * 864e5; }); if (sap.length) than += muc_('Đóng thầu trong 14 ngày', bangGoi_(sap, 10));
     MailApp.sendEmail({ to: u.email, name: cauHinh_()['Tên ứng dụng'], subject: 'Bản tin thầu tuần này, ' + goi_(tuan) + ' gói mới, ' + het.length + ' hợp đồng sắp hết hạn', htmlBody: thu_('Bản tin thầu trong tuần', than, '#/') }); n++;
   });
@@ -411,9 +464,9 @@ function npp_() { return String(cauHinh_()['Nhà phân phối của mình'] || '
 function hangCua_(vai) { var o = {}; dong_('hang').forEach(function (r) { if (r[2] === vai) o[r[0]] = 1; }); return o; }
 function goi_(ds, cot) { var o = {}, k = cot == null ? C.tb : cot; ds.forEach(function (r) { o[r[k]] = 1; }); return Object.keys(o).length; }
 function o_(a) { return '<tr>' + a.map(function (x, i) { return '<td style="padding:8px 10px 8px 0;border-bottom:1px solid #DBE3EA;vertical-align:top' + (i === a.length - 1 ? ';text-align:right;white-space:nowrap' : '') + '">' + thoat_(x) + '</td>'; }).join('') + '</tr>'; }
-function bang_(ds, n) { return '<table style="border-collapse:collapse;width:100%">' + ds.slice(0, n).map(function (r) { return o_([r[C.cs], r[C.ten], r[C.hg], soVN_(r[C.sl]) + ' ' + String(r[C.dv]).toLowerCase()]); }).join('') + '</table>' + (ds.length > n ? '<p style="color:#566B7D">Còn ' + (ds.length - n) + ' dòng nữa trong ứng dụng.</p>' : ''); }
-function bangGoi_(ds, n) {                                                // mỗi gói một dòng: bệnh viện, các nhóm hàng, ngày đóng thầu
-  var o = {}, L = []; ds.forEach(function (r) { var k = r[G.kh] || r[G.tb]; if (!o[k]) L.push(o[k] = { r: r, nh: {} }); if (r[G.lv]) o[k].nh[r[G.nh]] = 1; });
+function bang_(ds, n) { return '<table style="border-collapse:collapse;width:100%">' + ds.slice(0, n).map(function (r) { return o_([r[C.cs], r[C.nh], r[C.ten] + ', ' + r[C.hg] + (r[C.tn] || r[C.loai] ? ', ' + (r[C.tn] || r[C.loai].toLowerCase()) : ''), soVN_(r[C.sl]) + ' ' + String(r[C.dv]).toLowerCase()]); }).join('') + '</table>' + (ds.length > n ? '<p style="color:#566B7D">Còn ' + (ds.length - n) + ' dòng nữa trong ứng dụng.</p>' : ''); }
+function bangGoi_(ds, n) {                                                // mỗi gói một dòng: bệnh viện, các nhóm điều trị, ngày đóng thầu
+  var o = {}, L = []; ds.forEach(function (r) { var k = r[G.kh] || r[G.tb]; if (!o[k]) L.push(o[k] = { r: r, nh: {} }); if (r[G.td]) o[k].nh[r[G.td]] = 1; });
   L.sort(function (a, b) { return (ngay_(a.r[G.dong]) || 9e15) - (ngay_(b.r[G.dong]) || 9e15); });
   return '<table style="border-collapse:collapse;width:100%">' + L.slice(0, n).map(function (x) { return o_([x.r[G.cs], Object.keys(x.nh).join(', '), x.r[G.tb] ? 'đóng thầu ' + ngayVN_(x.r[G.dong]) : 'kế hoạch']); }).join('') + '</table>' + (L.length > n ? '<p style="color:#566B7D">Còn ' + (L.length - n) + ' gói nữa trong ứng dụng.</p>' : '');
 }

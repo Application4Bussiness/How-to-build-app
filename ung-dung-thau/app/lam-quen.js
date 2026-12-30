@@ -2,13 +2,15 @@
    Mỗi bước = [màn hình, chỗ chỉ trên máy tính, chỗ chỉ trên điện thoại, tiêu đề, lời]. Sửa hoặc thêm bước ngay trong bảng này. */
 const LAM_QUEN = [
   ['tong-quan', '.h1', '.h1', 'Dung lượng thị trường', 'Tổng giá trị các bệnh viện đang mua mỗi năm, phần hãng mình đang cung cấp và phần còn lại.'],
+  ['tong-quan', '.tabn', '.tabn', 'Nhóm điều trị', 'Mỗi tab là một nhóm như kháng sinh, tim mạch. Chọn một tab để xem riêng nhóm đó, rồi chọn tiếp phân nhóm và hoạt chất ở hàng dưới.'],
+  ['tong-quan', '.lt', '.lt', 'Generic và biệt dược gốc', 'Bệnh viện mời thầu hai loại thuốc này ở hai gói riêng, nên xem riêng thì thị phần mới đúng.'],
   ['tong-quan', '.big', '.big', 'Năm phần của thị trường', 'Bấm vào từng màu để xem danh sách bệnh viện tạo nên con số đó.'],
-  ['tong-quan', '.spm', '.spm .hg', 'Thị phần từng sản phẩm', 'Bấm vào một thuốc để xem nơi dùng, thị phần qua các năm, kết quả và gói thầu.'],
+  ['tong-quan', '.spm', '.spm .hg', 'Thị phần từng nhóm điều trị', 'Bấm vào một nhóm để xem từng phân nhóm, rồi từng hoạt chất. Bấm tiếp vào hoạt chất để xem tên thuốc của từng hãng.'],
   ['tong-quan', '.o4', '.o4', 'Việc cần làm', 'Bấm vào từng ô để mở đúng nhóm khách hàng cần chăm sóc.'],
   ['ban-do', '.trai .dg', '.trai .dg', 'Khách hàng cần follow', 'Bấm một dòng để mở thẻ của bệnh viện hoặc gói thầu đó.'],
   ['ban-do', '.ban', '.nutmap', 'Bản đồ', 'Xem nơi cần follow, dung lượng hoặc thị phần theo tỉnh. Bấm vào tỉnh để xem riêng tỉnh đó.'],
   ['goi-thau', '.buoc', '.buoc', 'Bốn bước của gói thầu', 'Từ kế hoạch, đang mời thầu, chờ kết quả đến có kết quả.'],
-  ['doi-thu', '.trai .ds', '.trai .dg', 'Thị phần từng hãng', 'Bấm một hãng để so với hãng mình theo từng sản phẩm, từng năm và giá bình quân.'],
+  ['doi-thu', '.trai .ds', '.trai .dg', 'Thị phần từng hãng', 'Bấm một hãng để so với hãng mình theo nhóm điều trị, nhóm thầu và tên thuốc.'],
   ['doi-thu', '.trai .sao', '.trai .sao', 'Theo dõi', 'Bấm ngôi sao, khi có tin mới thì chuông và email sẽ báo.'],
   ['tong-quan', '.dau .xl', '.dau .xl', 'Tải Excel', 'Tải đúng phần đang xem trên màn hình, kể cả sau khi lọc.']
 ];

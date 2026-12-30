@@ -16,7 +16,7 @@ const font = fs.readFileSync(RA + '/app/ung-dung.css', 'utf8').match(/@font-face
 const v = s => crypto.createHash('md5').update(s).digest('hex').slice(0, 8); fs.writeFileSync(RA + '/hd.js', js); fs.writeFileSync(RA + '/hd.css', css);
 const dung = [...new Set([...js.matchAll(/'(p_[a-z]+|em\d|[a-z]{2,3}\d?)'/g)].map(m => m[1]))]; for (const f of fs.readdirSync(RA + '/anh')) if (!js.includes(`"${f.slice(0, -5)}"`)) console.log('ảnh chưa dùng', f);
 fs.writeFileSync(RA + '/index.html', `<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Xây ứng dụng phân tích kết quả thầu | AFB</title>
-<meta name="description" content="Hướng dẫn từng bước xây ứng dụng phân tích kết quả trúng thầu tại bệnh viện công, ví dụ với thuốc kháng sinh, bằng Claude Code, Google Sheet, Apps Script và GitHub Pages, cài được trên điện thoại và máy tính.">
+<meta name="description" content="Hướng dẫn từng bước xây ứng dụng phân tích kết quả trúng thầu tại bệnh viện công, ví dụ với thuốc generic và biệt dược gốc, bằng Claude Code, Google Sheet, Apps Script và GitHub Pages, cài được trên điện thoại và máy tính.">
 <meta property="og:title" content="Xây ứng dụng phân tích kết quả thầu"><meta property="og:description" content="Từ tệp kết quả trúng thầu đến ứng dụng cài trên điện thoại và máy tính, không cần biết lập trình."><meta property="og:image" content="https://application4bussiness.github.io/How-to-build-app/ung-dung-thau/anh/tq.webp">
 <link rel="icon" href="app/icon/192.png"><link rel="stylesheet" href="hd.css?v=${v(css)}"></head><body>
 <main id="sl" aria-live="polite"></main><div id="pr"></div><footer id="ft"></footer><noscript>Trang này cần bật JavaScript.</noscript>

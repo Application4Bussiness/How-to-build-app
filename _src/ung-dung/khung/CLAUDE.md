@@ -5,9 +5,30 @@ Người dùng không biết lập trình. Trả lời bằng tiếng Việt, l�
 ## Ứng dụng gồm ba phần
 1. **Giao diện** (kho này, GitHub Pages): `index.html`, `ung-dung.css`, `ung-dung.js` (màn hình, thao tác), `tinh-toan.js` (đọc gói dữ liệu, dựng hợp đồng, gói thầu, dung lượng, thị phần, xuất Excel), `ban-do.js`, `hinh-anh.js` (hình vẽ sản phẩm), `logo/` (logo hãng), `lam-quen.js` (chỉ dẫn thao tác), `bieu-tuong.js`, `sw.js`, `manifest.webmanifest`, `cau-hinh.js` (tên ứng dụng, địa chỉ máy chủ).
 2. **Máy chủ** (Google Apps Script gắn với file Google Sheet): mã nguồn ở `may-chu/Ma.gs`. Tệp trong kho là bản gốc, bản đang chạy nằm trong Apps Script.
-3. **Dữ liệu** (Google Sheet của công ty): tên tab ở biến `TAB`, tên cột ở biến `DAU`, vị trí cột ở biến `C` trong `Ma.gs`. Quy tắc xếp nhóm hàng, cách viết tên hãng, tên cột của tệp tải về đều nằm trên Sheet, sửa ở đó, không viết cứng vào mã.
+3. **Dữ liệu** (Google Sheet của công ty): tên tab ở biến `TAB`, tên cột ở biến `DAU`, vị trí cột ở biến `C` trong `Ma.gs`. Danh mục hoạt chất, cách viết tên hãng, tên cột của tệp tải về đều nằm trên Sheet, sửa ở đó, không viết cứng vào mã.
 
 Đường đi của dữ liệu: tệp Excel trong thư mục Google Drive → `napTepMoi` (mỗi giờ) → tab Kết quả hoặc tab Gói thầu → `dongGoi` nén thành một gói → lệnh `mo` trả gói cho ứng dụng → ứng dụng lưu trên máy và tự tính mọi con số.
+
+## Phân loại thuốc
+- Ba cấp: **nhóm điều trị** (`td`: Kháng sinh, Tim mạch…) → **phân nhóm** (`lv`: Cephalosporin, Rối loạn lipid máu…; cột Thế hệ chỉ dùng cho Cephalosporin) → **hoạt chất ở một dạng bào chế** (`nh`). Dưới đó là **tên thuốc** của từng hãng (`sp`). Danh mục nằm ở tab Hoạt chất trên Sheet.
+- **Loại thuốc** (`bg`): 0 là generic, 1 là biệt dược gốc. **Nhóm thầu** (`tn`): Nhóm 1 đến Nhóm 5 của gói generic, hoặc Biệt dược gốc. Hàm `loaiThuoc_` trong `Ma.gs` đọc từ cột Nhóm thuốc, không có thì đọc tên gói thầu.
+- Căn cứ là Thông tư 40/2025/TT-BYT về đấu thầu thuốc tại cơ sở y tế công lập. Gói generic và gói biệt dược gốc là hai gói riêng. Có thông tư thay thế thì sửa `NHOM_THAU`, `LOAI_THUOC` và `loaiThuoc_`.
+- Trên màn hình không gọi nhóm điều trị là "nhóm thuốc" (chữ này trong hồ sơ thầu chỉ Nhóm 1 đến Nhóm 5), không gọi tên thương mại là "biệt dược" (dùng "tên thuốc").
+- Đơn giá chỉ so trong cùng hoạt chất, cùng hàm lượng, cùng nhóm thầu.
+
+## Áp dụng cho loại hàng khác
+Giữ nguyên cách tính và cấu trúc cột, đổi tên hiện trên màn hình, trên Sheet và danh mục trong tab Hoạt chất:
+
+| Thuốc | Vật tư y tế | Thiết bị y tế |
+|---|---|---|
+| Nhóm điều trị | Nhóm vật tư (chỉ khâu, catheter, găng tay) | Chuyên khoa |
+| Phân nhóm | Dòng sản phẩm | Loại thiết bị |
+| Hoạt chất, dạng bào chế | Sản phẩm, quy cách chính | Cấu hình chính |
+| Tên thuốc | Tên thương mại, mã hàng | Model |
+| Generic, biệt dược gốc | bỏ, hoặc cách chia khác của ngành | bỏ |
+| Nhóm thầu | nhóm vật tư nếu hồ sơ có chia nhóm | nhóm theo hồ sơ nếu có |
+
+Mọi dòng cùng một loại thì ứng dụng tự ẩn nút Generic, Biệt dược gốc.
 
 ## Việc bắt buộc
 - Kho này công khai. Không đưa dữ liệu thật, email, khóa bí mật, đơn giá vào kho. `du-lieu-mau.js` chỉ chứa tên bịa.
