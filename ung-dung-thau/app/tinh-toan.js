@@ -1,42 +1,92 @@
-/* PHẦN TÍNH TOÁN: đọc gói dữ liệu, lọc, cộng, xếp hạng. Không đụng tới giao diện.
-   Gói dữ liệu: tu = các bảng tên (nhóm hàng, hãng, nhà thầu, cơ sở y tế, tỉnh…), d = các cột số, mỗi vị trí là một dòng trúng thầu. */
+/* PHẦN TÍNH TOÁN: đọc gói dữ liệu, dựng hợp đồng, gói thầu và dung lượng thị trường. Không đụng tới giao diện.
+   Gói dữ liệu máy chủ gửi về: tu = các bảng tên (nhóm lớn, nhóm hàng, hãng, nhà thầu, bệnh viện, tỉnh…), d = kết quả trúng thầu, g = gói thầu, h = hàng trong gói thầu.
+   Mỗi bảng là các cột số, cùng một vị trí là cùng một dòng; số trong cột trỏ tới bảng tên. Ngày = số ngày kể từ 01/01/2020. Tiền = đồng. */
 const MOC0 = Date.UTC(2020, 0, 1), NGAY = 864e5;
 const gon = s => String(s ?? '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').trim(), neo = s => gon(s).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const ngayTu = n => new Date(MOC0 + n * NGAY), soNgay = d => Math.floor((Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) - MOC0) / NGAY), themThang = (n, t) => { const d = ngayTu(n); d.setUTCMonth(d.getUTCMonth() + t); return Math.round((d.getTime() - MOC0) / NGAY); };
-const vn = n => { const d = ngayTu(n); return `${String(d.getUTCDate()).padStart(2, 0)}/${String(d.getUTCMonth() + 1).padStart(2, 0)}/${d.getUTCFullYear()}`; };
-const F0 = new Intl.NumberFormat('vi-VN', { maximumFractionDigits: 0 }), F1 = new Intl.NumberFormat('vi-VN', { maximumFractionDigits: 1 });
-const so = n => F0.format(n), soGon = n => n >= 1e9 ? F1.format(n / 1e9) + ' tỷ' : n >= 1e6 ? F1.format(n / 1e6) + ' triệu' : n >= 1e4 ? F0.format(n / 1e3) + ' nghìn' : F0.format(n), pt = x => !isFinite(x) ? '0%' : (x > 0 && x < .1 ? F1 : F0).format(x * 100) + '%';
+const hai = n => String(n).padStart(2, 0), vn = n => { const d = ngayTu(n); return `${hai(d.getUTCDate())}/${hai(d.getUTCMonth() + 1)}/${d.getUTCFullYear()}`; }, ngayThang = n => vn(n).slice(0, 5), thangNam = n => vn(n).slice(3), namCua = n => ngayTu(n).getUTCFullYear(), dauNam = y => Math.round((Date.UTC(y, 0, 1) - MOC0) / NGAY);
+const F0 = new Intl.NumberFormat('vi-VN', { maximumFractionDigits: 0 }), F1 = new Intl.NumberFormat('vi-VN', { maximumFractionDigits: 1 }), F2 = new Intl.NumberFormat('vi-VN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const so = n => F0.format(n), phan = (a, b) => b > 0 ? a / b * 100 : 0, pt = x => (x > 0 && x < 1 ? F1.format(Math.max(x, .1)) : F0.format(x)) + '%';
+/* tiền gọn: $585K, $1,2M hoặc 350 tr, 1,2 tỷ */
+let TIEN = 'USD'; const tien = v => { if (TIEN === 'USD') { const x = v / DL.ty; return '$' + (x >= 1e6 ? (x >= 1e7 ? F0 : F1).format(x / 1e6) + 'M' : x >= 1e3 ? (x >= 1e4 ? F0 : F1).format(x / 1e3) + 'K' : F0.format(x)); } return v >= 1e9 ? (v >= 1e11 ? F0 : F1).format(v / 1e9) + ' tỷ' : v >= 1e6 ? F0.format(v / 1e6) + ' tr' : F0.format(v) + ' đ'; }, gia = v => !v ? '' : TIEN === 'USD' ? '$' + F2.format(v / DL.ty) : so(v) + ' đ';
+
+/* Năm phần của dung lượng thị trường, dùng cùng một màu ở mọi màn hình */
+const PHAN = ['ma', 'xa', 'du', 'ho', 'ky'];
 
 const DL = {
-  U: null, D: null, n: 0, HD: [], nay: soNgay(new Date()),
+  U: null, D: null, n: 0, HD: [], GOI: [], MUC: [], nay: soNgay(new Date()), ty: 26000, toi: new Set(), doi: new Set(), npp: new Set(),
   /* lech: số ngày dời đi, chỉ dùng cho dữ liệu mẫu để ngày tháng luôn gần hôm nay */
   nap(goi, lech = 0) {
-    const U = this.U = goi.tu, D = this.D = goi.d; this.n = D.nh.length; this.bao = goi.bao || 90; this.luc = goi.luc; for (const k of ['nh', 'hg', 'nt', 'cs', 'sp', 'qc', 'dv', 'xx', 'sd', 'tb', 'ht', 'ti']) U[k] = U[k] || [];
-    if (lech) { D.ng = D.ng.map(x => x + lech); D.na = D.na.map(x => x + lech); }
-    D.hh = D.ng.map((x, i) => themThang(x, D.th[i])); D.lv = D.nh.map(k => U.nh[k][0]); D.ti = D.cs.map(k => U.cs[k][1]); D.gt = D.sl.map((x, i) => x * D.gi[i]);
-    this.coGia = D.gi.some(x => x > 0); this.dau = D.ng.reduce((a, b) => Math.min(a, b), 1e9); this.cuoi = D.ng.reduce((a, b) => Math.max(a, b), 0); this.napCuoi = D.na.reduce((a, b) => Math.max(a, b), 0);
-    this.ten = { nh: U.nh.map(x => x[1]), hg: U.hg.map(x => x[0]), nt: U.nt, cs: U.cs.map(x => x[0]), ti: U.ti, sp: U.sp, tb: U.tb }; this.neo = {}; for (const k in this.ten) this.neo[k] = new Map(this.ten[k].map((t, i) => [neo(t), i]));
-    this.hopDong(); this._tk = null;
+    const U = this.U = goi.tu, D = this.D = goi.d; this.n = D.nh.length; this.bao = goi.bao || 90; this.ty = goi.ty || 26000; this.chua = goi.chua || 0; for (const k of ['lv', 'nh', 'hg', 'nt', 'cs', 'sp', 'qc', 'dv', 'xx', 'sd', 'tb', 'ht', 'ti']) U[k] = U[k] || [];
+    this.G0 = goi.g || { km: [] }; this.H0 = goi.h || { g: [] }; if (lech) { const f = x => x ? x + lech : x; D.ng = D.ng.map(f); D.na = D.na.map(f); for (const k of ['ng', 'dg', 'na', 'su']) this.G0[k] = this.G0[k].map(f); }
+    D.lv = D.nh.map(k => U.nh[k][0]); D.ti = D.cs.map(k => U.cs[k][1]); D.gt = D.sl.map((x, i) => x * D.gi[i]);
+    this.dau = D.ng.reduce((a, b) => Math.min(a, b), 1e9); this.cuoi = D.ng.reduce((a, b) => Math.max(a, b), 0); this.napCuoi = [D.na, this.G0.su || []].flat().reduce((a, b) => Math.max(a, b), 0); this.nam = []; for (let y = namCua(this.cuoi); y >= namCua(this.dau); y--) this.nam.push(y);
+    this.ten = { nh: U.nh.map(x => x[1]), hg: U.hg.map(x => x[0]), nt: U.nt, cs: U.cs.map(x => x[0]), ti: U.ti, sp: U.sp, tb: U.tb }; this.neo = {}; for (const k in this.ten) this.neo[k] = new Map(this.ten[k].map((t, i) => [neo(t), i])); this._tk = null;
   },
-  /* Hợp đồng = một nhóm hàng trong một gói. Từ đó biết nơi nào đang dùng hãng nào, vừa đổi hãng, khi nào hết hạn */
-  hopDong() {
-    const { D } = this, m = new Map(); for (let i = 0; i < this.n; i++) { const k = D.tb[i] * 1000 + D.nh[i]; let h = m.get(k); if (!h) m.set(k, h = { tb: D.tb[i], nh: D.nh[i], cs: D.cs[i], ti: D.ti[i], ng: D.ng[i], hh: D.hh[i], na: D.na[i], r: [], q: new Map() }); h.r.push(i); h.q.set(D.hg[i], (h.q.get(D.hg[i]) || 0) + 1); }
-    const L = [...m.values()].sort((a, b) => a.ng - b.ng), truoc = new Map(); for (const h of L) { h.hg = [...h.q].sort((a, b) => b[1] - a[1])[0][0]; h.nt = D.nt[h.r.find(i => D.hg[i] === h.hg)]; const k = h.cs * 1000 + h.nh, t = truoc.get(k); if (t) { h.truoc = t; t.sau = h; } truoc.set(k, h); } this.HD = L;
+  /* vai trò: hãng của mình, đối thủ, nhà phân phối của mình. Đổi vai trò thì tính lại toàn bộ */
+  vai(v) { const f = (L, k) => new Set((L || []).map(t => this.neo[k].get(neo(t))).filter(i => i !== undefined)); this.toi = f(v.toi, 'hg'); this.doi = f(v.doi, 'hg'); this.npp = f(v.npp, 'nt'); this.dungHopDong(); this.dungGoi(); this.dungMuc(); },
+
+  /* HỢP ĐỒNG = một nhóm hàng trong một gói có kết quả. v là giá trị một năm, f là phần của hãng mình (0 đến 1) */
+  dungHopDong() {
+    const { D, U } = this, m = new Map(); for (let i = 0; i < this.n; i++) { const k = D.tb[i] * 1000 + D.nh[i]; let h = m.get(k); if (!h) m.set(k, h = { tb: D.tb[i], nh: D.nh[i], lv: D.lv[i], cs: D.cs[i], ti: D.ti[i], ng: D.ng[i], th: 0, na: D.na[i], r: [], tong: 0, luong: 0, hg: new Map() }); h.r.push(i); h.ng = Math.max(h.ng, D.ng[i]); h.th = Math.max(h.th, D.th[i]); }
+    const L = this.HD = [...m.values()].sort((a, b) => a.ng - b.ng), truoc = new Map();
+    for (const h of L) {
+      const coGia = h.r.every(i => D.gi[i] > 0); let can = 0; h.gia = coGia; for (const i of h.r) { const w = coGia ? D.gt[i] : D.sl[i]; h.tong += D.gt[i]; h.luong += D.sl[i]; can += w; h.hg.set(D.hg[i], (h.hg.get(D.hg[i]) || 0) + w); }
+      h.hh = themThang(h.ng, h.th); h.v = coGia ? h.tong * 12 / h.th : 0; h.sl = h.luong * 12 / h.th; h.dv = U.dv[D.dv[h.r[0]]]; h.br = [...h.hg].map(([k, w]) => [k, can ? w / can : 0]).sort((a, b) => b[1] - a[1]); h.f = h.br.reduce((s, b) => s + (this.toi.has(b[0]) ? b[1] : 0), 0);
+      const k = h.cs * 1000 + h.nh, t = truoc.get(k); h.truoc = t || null; if (t) t.sau = h; h.sau = null; truoc.set(k, h);
+    }
   },
-  /* lọc theo bộ lọc chung + khoảng ngày + điều kiện thêm; trả danh sách vị trí dòng */
-  loc(b, [a, z], them) { const { D } = this, ra = []; for (let i = 0; i < this.n; i++) if (D.ng[i] >= a && D.ng[i] <= z && (b.lv < 0 || D.lv[i] === b.lv) && (b.nh < 0 || D.nh[i] === b.nh) && (b.ti < 0 || D.ti[i] === b.ti) && (!them || them(i))) ra.push(i); return ra; },
-  /* cộng theo một cột: mỗi mục có mh mặt hàng, goi gói, sl số lượng, gt giá trị */
-  gom(ds, cot) { const { D } = this, m = new Map(), C = typeof cot === 'string' ? D[cot] : null; for (const i of ds) { const k = C ? C[i] : cot(i); let o = m.get(k); if (!o) m.set(k, o = { k, mh: 0, sl: 0, gt: 0, G: new Set() }); o.mh++; o.sl += D.sl[i]; o.gt += D.gt[i]; o.G.add(D.tb[i]); } m.forEach(o => { o.goi = o.G.size; }); return m; },
-  hang(ds, cot, td) { return [...this.gom(ds, cot).values()].sort((a, b) => b[td] - a[td] || b.mh - a.mh); },
-  tong(ds, td) { if (td === 'mh') return ds.length; const { D } = this; if (td === 'goi') return new Set(ds.map(i => D.tb[i])).size; const C = td === 'sl' ? D.sl : D.gt; let s = 0; for (const i of ds) s += C[i]; return s; },
-  dem(ds, cot) { const C = this.D[cot], s = new Set(); for (const i of ds) s.add(C[i]); return s.size; },
-  /* các mốc tháng hoặc quý để vẽ xu hướng */
-  moc([a, z], kieu) { const ra = [], d = ngayTu(a), b = kieu === 'quy' ? 3 : 1; let y = d.getUTCFullYear(), m = kieu === 'quy' ? Math.floor(d.getUTCMonth() / 3) * 3 : d.getUTCMonth(); for (; ;) { const t = Math.round((Date.UTC(y, m, 1) - MOC0) / NGAY); if (t > z) break; m += b; if (m > 11) { m -= 12; y++; } const e = Math.round((Date.UTC(y, m, 1) - MOC0) / NGAY) - 1, x = ngayTu(t); ra.push({ a: Math.max(t, a), z: Math.min(e, z), ten: kieu === 'quy' ? `Q${x.getUTCMonth() / 3 + 1}/${String(x.getUTCFullYear()).slice(2)}` : `T${x.getUTCMonth() + 1}`, day: kieu === 'quy' ? `Quý ${x.getUTCMonth() / 3 + 1} năm ${x.getUTCFullYear()}` : `Tháng ${x.getUTCMonth() + 1} năm ${x.getUTCFullYear()}` }); } return ra; },
-  xepMoc(ds, M) { const r = M.map(() => []), { D } = this; for (const i of ds) { let l = 0, h = M.length - 1; while (l < h) { const g = (l + h + 1) >> 1; if (M[g].a <= D.ng[i]) l = g; else h = g - 1; } r[l].push(i); } return r; },
+  /* GÓI THẦU với 4 bước: kh kế hoạch, mo đang mời thầu, cho chờ kết quả, kq có kết quả */
+  dungGoi() {
+    const { D, U, G0: g, H0: h, nay } = this, L = [], theoTb = new Map(), kq = new Map(); for (let i = 0; i < this.n; i++) { const t = D.tb[i]; kq.has(t) ? kq.get(t).push(i) : kq.set(t, [i]); }
+    const hang = g.km.map(() => []); h.g.forEach((k, i) => hang[k].push({ nh: h.nh[i], sp: h.sp[i], qc: h.qc[i], dv: h.dv[i], sl: h.sl[i], gi: h.gi[i] }));
+    g.km.forEach((km, i) => { const tb = g.tb[i], r = tb >= 0 ? kq.get(tb) : null, p = { km, tb, ma: tb >= 0 ? U.tb[tb] : km, ten: g.ten[i], cs: g.cs[i], ti: U.cs[g.cs[i]][1], ng: g.ng[i], dg: g.dg[i], gi: g.gi[i], du: g.du[i], lk: g.lk[i], na: g.na[i], h: hang[i], r: r || [], ht: '' }; if (tb >= 0) theoTb.set(tb, p); L.push(p); });
+    for (const [tb, r] of kq) { let p = theoTb.get(tb); if (!p) L.push(p = { km: '', tb, ma: U.tb[tb], ten: '', cs: D.cs[r[0]], ti: D.ti[r[0]], ng: 0, dg: 0, gi: 0, du: [], lk: '', na: D.na[r[0]], h: [], r }); p.ngkq = D.ng[r[0]]; p.ht = U.ht[D.ht[r[0]]]; p.th = D.th[r[0]]; p.tg = D.tg[r[0]]; }
+    for (const p of L) { p.buoc = p.r.length ? 'kq' : p.tb < 0 ? 'kh' : p.dg >= nay ? 'mo' : 'cho'; p.nhom = [...new Set((p.r.length ? p.r.map(i => D.nh[i]) : p.h.map(x => x.nh)))]; p.lv = new Set(p.nhom.map(k => U.nh[k][0])); p.npp = p.du.some(k => this.npp.has(k)); p.toi = p.r.some(i => this.toi.has(D.hg[i])); p.luc = p.buoc === 'kq' ? p.ngkq : p.ng; p.neo = neo(p.ma); }
+    this.GOI = L.filter(p => p.buoc === 'kq' || nay - (p.dg || p.ng) < 180); this.goiTheoMa = new Map(this.GOI.map(p => [p.neo, p]));       // quá 6 tháng không có kết quả thì coi như gói đã dừng
+  },
+  /* MỤC = một nhóm hàng tại một bệnh viện, lấy theo hợp đồng mới nhất. Mỗi mục thuộc đúng một tình trạng nên cộng lại đủ 100% */
+  dungMuc() {
+    const m = new Map(), nay = this.nay, U = this.U; for (const h of this.HD) m.set(h.cs * 1000 + h.nh, { cs: h.cs, ti: h.ti, nh: h.nh, lv: h.lv, hd: h, goi: null, kh: null });
+    for (const p of this.GOI) if (p.buoc !== 'kq') for (const k of p.nhom) { const id = p.cs * 1000 + k; let o = m.get(id); if (!o) m.set(id, o = { cs: p.cs, ti: p.ti, nh: k, lv: U.nh[k][0], hd: null, goi: null, kh: null }); if (o.hd && p.luc < o.hd.ng) continue; if (p.buoc === 'kh') o.kh = p; else if (!o.goi || o.goi.luc < p.luc) o.goi = p; }
+    this.CU = 0; this.MUC = []; for (const o of m.values()) {
+      const h = o.hd; if (h && !o.goi && nay - h.hh > 730) { this.CU++; continue; }        // hết hạn quá 2 năm mà không có gói mới thì không tính vào dung lượng
+      o.con = h ? h.hh - nay : null; o.hieu = h && h.hh >= nay; if (h) { o.v = h.v; o.sl = h.sl; o.dv = h.dv; o.f = h.f; o.br = h.br; } else { const L = (o.goi || o.kh).h.filter(x => x.nh === o.nh); o.v = L.reduce((s, x) => s + x.sl * x.gi, 0); o.sl = L.reduce((s, x) => s + x.sl, 0); o.dv = U.dv[L[0].dv]; o.f = 0; o.br = []; }
+      if (!o.hd && !o.goi) continue; o.st = o.goi ? (o.goi.npp ? 'du' : 'ho') : !o.hieu ? 'ky' : o.f >= .5 ? 'ma' : 'xa'; o.seg = o.goi ? [[o.st, 1]] : !o.hieu ? [['ky', 1]] : [['ma', o.f], ['xa', 1 - o.f]].filter(x => x[1] > 0); this.MUC.push(o);
+    }
+  },
+
+  /* ───── lọc và cộng ───── b = { lv nhóm lớn, nh nhóm hàng, ti tỉnh }, giá trị -1 là lấy hết */
+  hop(o, b) { return (b.lv < 0 || o.lv === b.lv) && (b.nh < 0 || o.nh === b.nh) && (b.ti < 0 || o.ti === b.ti); },
+  muc(b) { return this.MUC.filter(o => this.hop(o, b)); },
+  goi(b, buoc) { return this.GOI.filter(p => (!buoc || p.buoc === buoc) && (b.ti < 0 || p.ti === b.ti) && (b.nh >= 0 ? p.nhom.includes(b.nh) : b.lv < 0 || p.lv.has(b.lv))); },
+  dong(b, [a, z], them) { const { D } = this, ra = []; for (let i = 0; i < this.n; i++) if (D.ng[i] >= a && D.ng[i] <= z && (b.lv < 0 || D.lv[i] === b.lv) && (b.nh < 0 || D.nh[i] === b.nh) && (b.ti < 0 || D.ti[i] === b.ti) && (!them || them(i))) ra.push(i); return ra; },
+  giaTriGoi(p, b) { const { D, U } = this, hop = k => b.nh >= 0 ? k === b.nh : b.lv < 0 || U.nh[k][0] === b.lv; return p.r.length ? p.r.reduce((s, i) => s + (hop(D.nh[i]) ? D.gt[i] : 0), 0) : p.h.reduce((s, x) => s + (hop(x.nh) ? x.sl * x.gi : 0), 0); },
+  /* chia dung lượng thành 5 phần: ma hãng mình, xa hãng khác, du nhà phân phối đang dự, ho chưa thấy dự, ky hợp đồng đã hết */
+  chia(L) { const c = { v: 0, cs: new Set(), thieu: 0 }; for (const k of PHAN) c[k] = { v: 0, cs: new Set() }; for (const o of L) { if (!o.v) { c.thieu++; continue; } c.v += o.v; c.cs.add(o.cs); for (const [k, f] of o.seg) { c[k].v += o.v * f; c[k].cs.add(o.cs); } } return c; },
+  /* phần trăm nguyên của 5 phần, cộng lại đúng 100 */
+  tron(c) { const L = PHAN.map(k => [k, phan(c[k].v, c.v)]), n = L.map(([k, x]) => [k, Math.floor(x), x % 1]); let thieu = c.v ? 100 - n.reduce((s, x) => s + x[1], 0) : 0; [...n].sort((a, b) => b[2] - a[2]).forEach(x => { if (thieu > 0) { x[1]++; thieu--; } }); return Object.fromEntries(n.map(x => [x[0], x[1]])); },
+
+  /* THỊ PHẦN theo giá trị trúng thầu trong một khoảng ngày */
+  khoang(ky) { const n = this.nay; return ky.k === 'tuy' ? [ky.a, ky.z] : ky.k === '12' ? [themThang(n, -12) + 1, n] : ky.k === '3' ? [themThang(n, -3) + 1, n] : [dauNam(+ky.k), Math.min(dauNam(+ky.k + 1) - 1, n)]; },
+  thiPhan(r, cot = 'hg') { const { D } = this, m = new Map(); let v = 0; for (const i of r) { const k = D[cot][i]; let o = m.get(k); if (!o) m.set(k, o = { k, v: 0, toi: 0, cs: new Set(), goi: new Set() }); o.v += D.gt[i]; if (this.toi.has(D.hg[i])) o.toi += D.gt[i]; o.cs.add(D.cs[i]); o.goi.add(D.tb[i]); v += D.gt[i]; } const L = [...m.values()].sort((a, b) => b.v - a.v || b.goi.size - a.goi.size); L.forEach((o, i) => { o.pt = phan(o.v, v); o.top = i + 1; }); return { L, v, r }; },
+  /* thêm phần tăng giảm so với khoảng liền trước, dài bằng khoảng đang xem */
+  soTruoc(b, [a, z], cot = 'hg', them) { const t = this.thiPhan(this.dong(b, [a, z], them), cot), d = z - a + 1, co = a - d >= this.dau - 20; if (co) { const c = new Map(this.thiPhan(this.dong(b, [a - d, a - 1], them), cot).L.map(o => [o.k, o.pt])); t.L.forEach(o => { o.cu = c.get(o.k) || 0; }); } return t; },
+  giaBQ(r) { const { D } = this; let g = 0, s = 0; for (const i of r) if (D.gi[i]) { g += D.gt[i]; s += D.sl[i]; } return s ? g / s : 0; },
+
+  /* VIỆC CẦN LÀM: gói đang mời thầu, gói chờ kết quả, hợp đồng sắp hết hạn trong số ngày cho trước. Gần hôm nay nhất đứng trước */
+  viec(b, ngay) {
+    const L = this.muc(b), ra = [], goi = new Map(), v = L => L.reduce((s, o) => s + o.v, 0); for (const o of L) if (o.goi) goi.has(o.goi) ? goi.get(o.goi).push(o) : goi.set(o.goi, [o]);
+    for (const [p, its] of goi) ra.push({ loai: p.buoc, p, cs: p.cs, ti: p.ti, its, con: p.dg - this.nay, v: v(its) });
+    const cs = new Map(); for (const o of L) if (!o.goi && o.con <= ngay) { const k = (o.f > 0 ? 'giu' : 'den') + o.cs; cs.has(k) ? cs.get(k).push(o) : cs.set(k, [o]); }
+    for (const [k, its] of cs) { its.sort((a, c) => Math.abs(a.con) - Math.abs(c.con)); ra.push({ loai: k.slice(0, 3), cs: its[0].cs, ti: its[0].ti, its, con: its[0].con, v: v(its) }); }
+    return ra.sort((a, c) => Math.abs(a.con) - Math.abs(c.con) || c.v - a.v);
+  },
   /* tìm không cần dấu, nhiều từ thì phải có đủ */
-  chuoi() { if (this._tk) return this._tk; const { U, D } = this, g = k => this.ten[k].map(gon), sp = g('sp'), qc = U.qc.map(gon), hg = g('hg'), nt = g('nt'), cs = g('cs'), tb = g('tb'), nh = g('nh'), sd = U.sd.map(gon), ti = U.ti.map(gon); this._tk = Array.from({ length: this.n }, (_, i) => `${sp[D.sp[i]]} ${qc[D.qc[i]]} ${hg[D.hg[i]]} ${nt[D.nt[i]]} ${cs[D.cs[i]]} ${ti[D.ti[i]] || ''} ${tb[D.tb[i]]} ${nh[D.nh[i]]} ${sd[D.sd[i]]}`); return this._tk; },
+  chuoi() { if (this._tk) return this._tk; const { U, D } = this, g = k => this.ten[k].map(gon), sp = g('sp'), qc = U.qc.map(gon), hg = g('hg'), nt = g('nt'), cs = g('cs'), tb = g('tb'), nh = g('nh'), sd = U.sd.map(gon), ti = U.ti.map(gon); return this._tk = Array.from({ length: this.n }, (_, i) => `${sp[D.sp[i]]} ${qc[D.qc[i]]} ${hg[D.hg[i]]} ${nt[D.nt[i]]} ${cs[D.cs[i]]} ${ti[D.ti[i]] || ''} ${tb[D.tb[i]]} ${nh[D.nh[i]]} ${sd[D.sd[i]]}`); },
   tim(q, ds) { const T = gon(q).split(/\s+/).filter(Boolean); if (!T.length) return ds; const C = this.chuoi(); return ds.filter(i => T.every(t => C[i].includes(t))); }
 };
+const khop = q => { const T = gon(q).split(/\s+/).filter(Boolean); return s => { const x = gon(s); return T.every(t => x.includes(t)); }; };
 
 /* Tệp Excel (.xlsx) tự dựng, không cần thư viện */
 function tepExcel(ten, cot, dong) {
@@ -48,7 +98,7 @@ function tepExcel(ten, cot, dong) {
     '_rels/.rels': `${X}<Relationships xmlns="${P}relationships"><Relationship Id="rId1" Type="${R}/officeDocument" Target="xl/workbook.xml"/></Relationships>`,
     'xl/workbook.xml': `${X}<workbook xmlns="${S}" xmlns:r="${R}"><sheets><sheet name="${x(ten).slice(0, 31)}" sheetId="1" r:id="rId1"/></sheets></workbook>`,
     'xl/_rels/workbook.xml.rels': `${X}<Relationships xmlns="${P}relationships"><Relationship Id="rId1" Type="${R}/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="${R}/styles" Target="styles.xml"/></Relationships>`,
-    'xl/styles.xml': `${X}<styleSheet xmlns="${S}"><fonts count="2"><font><sz val="11"/><name val="Arial"/></font><font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="Arial"/></font></fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF0F5E63"/></patternFill></fill></fills><borders count="1"><border/></borders><cellStyleXfs count="1"><xf/></cellStyleXfs><cellXfs count="3"><xf xfId="0"/><xf fontId="1" fillId="2" applyFont="1" applyFill="1"/><xf numFmtId="3" applyNumberFormat="1"/></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`,
+    'xl/styles.xml': `${X}<styleSheet xmlns="${S}"><fonts count="2"><font><sz val="11"/><name val="Arial"/></font><font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="Arial"/></font></fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF0F3A56"/></patternFill></fill></fills><borders count="1"><border/></borders><cellStyleXfs count="1"><xf/></cellStyleXfs><cellXfs count="3"><xf xfId="0"/><xf fontId="1" fillId="2" applyFont="1" applyFill="1"/><xf numFmtId="3" applyNumberFormat="1"/></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`,
     'xl/worksheets/sheet1.xml': `${X}<worksheet xmlns="${S}"><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols>${rong.map((w, j) => `<col min="${j + 1}" max="${j + 1}" width="${w}" customWidth="1"/>`).join('')}</cols><sheetData><row r="1">${cot.map((c, j) => o(c, 1, j, 1)).join('')}</row>${dong.map((d, i) => `<row r="${i + 2}">${d.map((v, j) => o(v, i + 2, j)).join('')}</row>`).join('')}</sheetData><autoFilter ref="A1:${cs(cot.length - 1)}${dong.length + 1}"/></worksheet>`
   };
   const B = Array.from({ length: 256 }, (_, n) => { for (let k = 0; k < 8; k++) n = n & 1 ? 0xEDB88320 ^ (n >>> 1) : n >>> 1; return n >>> 0; }), crc = b => { let c = ~0; for (const v of b) c = B[(c ^ v) & 255] ^ (c >>> 8); return ~c >>> 0; }, E = new TextEncoder(), a = [], muc = []; let off = 0;

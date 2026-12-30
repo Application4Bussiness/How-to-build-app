@@ -1,13 +1,14 @@
 /* Giữ ứng dụng trên máy để mở nhanh và mở được khi mất mạng.
    Tệp có ?v= lấy bản đã lưu (đổi số v là tải bản mới); trang chính hỏi mạng trước, chậm quá 3 giây thì dùng bản đã lưu. Không đụng tới máy chủ Google. */
-const V = 'ket-qua-thau-2';
+const V = 'ket-qua-thau-3';
 // Lần đầu mở: lưu trang chính cùng mọi tệp mà trang gọi tới, để mất mạng ngay sau đó vẫn mở được
 const luuHet = async () => {
   const c = await caches.open(V), r = await fetch('./', { cache: 'no-cache' }), chu = await r.clone().text(); await c.put('./', r);
   const tep = [...chu.matchAll(/(?:src|href)="([^"#:]+\.(?:js|css|png|webmanifest)(?:\?[^"]*)?)"/g)].map(x => x[1]);
   await Promise.all([...new Set([...tep, 'icon/192.png'])].map(t => c.add(t).catch(() => {})));
   const css = await c.match(tep.find(t => t.includes('.css')) || '-'), phong = css ? [...(await css.text()).matchAll(/url\(["']?(font\/[^"')]+)/g)].map(x => x[1]) : [];
-  await Promise.all([...new Set(phong)].map(t => c.add(t).catch(() => {})));
+  const mau = await c.match(tep.find(t => t.includes('du-lieu-mau')) || '-'), logo = mau ? [...(await mau.text()).matchAll(/logo\/[\w-]+\.svg/g)].map(x => x[0]) : [];
+  await Promise.all([...new Set([...phong, ...logo])].map(t => c.add(t).catch(() => {})));
 };
 self.addEventListener('install', e => e.waitUntil(luuHet().catch(() => {}).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x.startsWith('ket-qua-thau-') && x !== V).map(x => caches.delete(x)))).then(() => self.clients.claim())));

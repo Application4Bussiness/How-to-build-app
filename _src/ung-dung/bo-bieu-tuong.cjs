@@ -1,0 +1,7 @@
+// Dựng ung-dung-thau/app/bieu-tuong.js từ bộ biểu tượng Lucide (giấy phép ISC).
+//   npm pack lucide-static && tar xzf lucide-static-*.tgz ; node _src/ung-dung/bo-bieu-tuong.cjs <thư mục package/icons>
+const fs = require('fs'), path = require('path'), G = process.argv[2];
+const T = { 'tong-quan': 'chart-no-axes-column', 'ban-do': 'map-pin', 'goi-thau': 'package', 'doi-thu': 'arrow-down-up', 'theo-doi': 'star', them: 'menu', tim: 'search', chuong: 'bell', excel: 'file-spreadsheet', trai: 'chevron-left', phai: 'chevron-right', xuong: 'chevron-down', dong: 'x',
+  'nha-thau': 'users', 'dia-ban': 'building-2', 'hop-dong': 'file-text', 'tra-cuu': 'table-2', 'cai-dat': 'settings', tai: 'download', ngoai: 'external-link', 'tai-lai': 'refresh-cw', cai: 'smartphone', thoat: 'log-out', thu: 'mail', lich: 'calendar-plus', cong: 'plus', tru: 'minus', loc: 'list-filter', chep: 'copy', mang: 'wifi', xoa: 'trash-2', viet: 'pencil-line', 'phong-to': 'maximize-2', tep: 'file-code', xong: 'check' };
+const o = {}; for (const k in T) { const s = fs.readFileSync(path.join(G, T[k] + '.svg'), 'utf8'); o[k] = s.slice(s.indexOf('>', s.indexOf('<svg')) + 1, s.lastIndexOf('</svg>')).replace(/\s*\n\s*/g, ''); }
+fs.writeFileSync(path.join(__dirname, '../../ung-dung-thau/app/bieu-tuong.js'), '/* Biểu tượng Lucide (giấy phép ISC). */\nwindow.BT=' + JSON.stringify(o) + ';\n'); console.log(Object.keys(o).length, 'biểu tượng');
