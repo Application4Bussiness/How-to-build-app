@@ -55,7 +55,7 @@ const P = [
     ['Ứng dụng mở ngay trong trình duyệt, không cần mạng và không cần đăng nhập.', ['gdm']]],
     ly: 'Nên mở tệp này trên máy tính. Trên điện thoại thì bấm Mở ứng dụng mẫu ở trang đầu.' },
   { ten: 'Làm quen thao tác', tt: [
-    ['Lần đầu mở, ứng dụng chỉ lần lượt mười chỗ trên màn hình. Bấm Tiếp để sang chỗ kế tiếp.', ['gdm', 'khung', 'khoanh'], ['gdm', 'tiep', 'bam']],
+    ['Lần đầu mở, ứng dụng chỉ lần lượt mười hai chỗ trên màn hình. Bấm Tiếp để sang chỗ kế tiếp.', ['gdm', 'khung', 'khoanh'], ['gdm', 'tiep', 'bam']],
     ['Muốn xem lại thì vào Thêm, bấm Làm quen thao tác.', ['tq', 'mnTh', 'bam'], ['th', 'quen', 'bam']]] },
   { ten: 'Thử trên dữ liệu mẫu', tt: [
     ['Vào Thêm, mở mục Hãng của mình, chọn một hãng khác. Mọi con số và màu vàng chuyển theo hãng vừa chọn.', ['th', 'cd', 'bam'], ['cd', 'minh', 'khoanh']],
