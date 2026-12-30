@@ -2,42 +2,60 @@
    P: phần; b: bước; tt: thao tác [câu chữ, cảnh, cảnh…]; ly: lưu ý.
    Cảnh = [màn hình, chỗ thao tác, việc làm, chữ gõ / danh sách chọn]; việc: bam kep phai go dan chon khoanh nhin; không có chỗ ⇒ nhìn toàn màn hình. */
 const TV = '../tai-ve/ung-dung-thau/', EXEC = 'https://script.google.com/macros/s/AKfycb…/exec', DCAPP = 'https://ten-cua-ban.github.io/ket-qua-thau/';
-const BIA = { tren: 'Nghiên cứu thị trường', ten: 'Xây ứng dụng phân tích kết quả thầu', mota: 'Từ tệp kết quả trúng thầu đến ứng dụng cài trên điện thoại và máy tính, không cần biết lập trình', nut: 'Xem hướng dẫn', nut2: 'Mở ứng dụng mẫu' };
+const BIA = { tren: 'Nghiên cứu thị trường', ten: 'Xây ứng dụng phân tích kết quả thầu', mota: 'Từ tệp kết quả trúng thầu đến ứng dụng cài trên điện thoại và máy tính, không cần biết lập trình', nut: 'Xem hướng dẫn', nut2: 'Mở ứng dụng mẫu', nut3: 'Tải giao diện mẫu' };
 const NGAN = { 'cong-dung': 'Giới thiệu', 'nguyen-ly': 'Nguyên lý', 'chuan-bi': 'Chuẩn bị', 'google-sheet': 'Dữ liệu', 'may-chu': 'Máy chủ', github: 'GitHub', 'claude-code': 'Claude Code', 'cai-app': 'Cài ứng dụng', 'thong-bao': 'Thông báo', 'cai-tien': 'Cải tiến', 'hoi-dap': 'Sự cố', 'mo-rong': 'Mở rộng' };
 const P = [
-{ id: 'cong-dung', ten: 'Công dụng', mota: 'Dành cho công ty thuốc, vật tư và thiết bị y tế có hàng đấu thầu tại cơ sở y tế công lập', loai: 'the', the: [
-  ['tong-quan', 'Nhìn toàn thị trường', 'Bao nhiêu gói, bao nhiêu mặt hàng, hãng nào và nhà thầu nào trúng nhiều nhất, bệnh viện nào mua nhiều nhất.'],
-  ['thi-phan', 'Thị phần của mình', 'Từng nhóm hàng đang đứng thứ mấy, nơi vừa giành được và nơi vừa mất.'],
-  ['doi-thu', 'Theo dõi đối thủ', 'So trực tiếp với từng hãng, xem hãng đó bán ở đâu, qua nhà thầu nào.'],
-  ['co-so', 'Hồ sơ từng bệnh viện', 'Mỗi nhóm hàng đang dùng hãng nào, trước đó dùng hãng nào, khi nào hết hợp đồng.'],
-  ['het-han', 'Hợp đồng sắp hết hạn', 'Danh sách theo tháng để chuẩn bị trước lần thầu kế tiếp.'],
-  ['tra-cuu', 'Tra cứu nhanh', 'Gõ không dấu tên hàng, hãng, nhà thầu hoặc bệnh viện, xuất ra Excel.'],
-  ['moi', 'Thông báo và email', 'Có kết quả mới thì báo ngay, sáng thứ Hai có bản tin tuần.'],
+{ id: 'cong-dung', ten: 'Công dụng', mota: 'Dành cho công ty dược, vật tư và thiết bị y tế có hàng đấu thầu tại bệnh viện công. Bài này lấy ví dụ thuốc kháng sinh', loai: 'the', the: [
+  ['tong-quan', 'Dung lượng thị trường', 'Các bệnh viện mua bao nhiêu mỗi năm, hãng mình đang cung cấp bao nhiêu, phần còn lại nằm ở đâu.'],
+  ['ban-do', 'Khách hàng cần follow', 'Gói đang mời thầu và hợp đồng sắp hết hạn, việc gần nhất nằm trên cùng, có bản đồ bên cạnh.'],
+  ['goi-thau', 'Gói thầu', 'Xếp theo bốn bước, từ kế hoạch, đang mời thầu, chờ kết quả đến có kết quả.'],
+  ['doi-thu', 'Đối thủ', 'Thị phần từng hãng qua các năm, so từng sản phẩm và giá trúng bình quân.'],
+  ['dia-ban', 'Thẻ bệnh viện', 'Mỗi thuốc đang dùng hãng nào, qua nhà thầu nào, đơn giá bao nhiêu, khi nào hết hợp đồng.'],
+  ['tra-cuu', 'Tra cứu và Excel', 'Gõ không dấu tên thuốc, hãng, nhà thầu hoặc bệnh viện. Tải Excel đúng phần đang xem.'],
+  ['chuong', 'Thông báo và email', 'Có kết quả mới thì báo ngay, sáng thứ Hai có bản tin tuần.'],
   ['dien-thoai', 'Cài như ứng dụng', 'Có biểu tượng trên màn hình chính, mất mạng vẫn xem được dữ liệu đã tải.']] },
-{ id: 'xem-thu', ten: 'Ứng dụng hoàn chỉnh', mota: 'Ảnh chụp từ ứng dụng mẫu, tên bệnh viện, công ty và số liệu đều do máy đặt', b: [
-  { ten: 'Tổng quan thị trường', tt: [
-    ['Hàng số trên cùng cho biết quy mô thị trường và mức tăng giảm so với kỳ trước.', ['tq'], ['tq', 'sl', 'khoanh']],
-    ['Phần màu cam luôn là hãng của mình, phần màu xám là các hãng khác.', ['tq', 'cot', 'khoanh'], ['tq', 'hang', 'khoanh']],
-    ['Lọc theo thuốc hoặc vật tư, khoảng thời gian, nhóm hàng và tỉnh. Bộ lọc áp dụng cho mọi màn hình.', ['tq', 'loc', 'khoanh']],
-    ['Phần dưới xếp hạng nhà thầu, bệnh viện, nhóm hàng, kèm hợp đồng sắp hết hạn.', ['tq2', 'nt', 'khoanh'], ['tq2', 'cs', 'khoanh'], ['tq2', 'het', 'khoanh']]] },
-  { ten: 'Thị phần của mình', tt: [
-    ['Đường màu cam cho thấy thị phần tám quý gần đây.', ['tq', 'mnTp', 'bam'], ['tp', 'duong', 'khoanh']],
-    ['Mục Vừa đổi hãng liệt kê nơi chuyển từ hãng này sang hãng khác trong lần thầu gần nhất.', ['tp', 'doi', 'khoanh']],
-    ['Bảng nhóm hàng cho biết mình đang đứng thứ mấy và ai đang dẫn đầu.', ['tp2', 'nhom', 'khoanh']],
-    ['Mục Cơ hội sắp tới là nơi đang dùng hãng khác và sắp hết hợp đồng. Bấm vào để xem chi tiết, đặt lịch nhắc.', ['tp2', 'ch', 'khoanh'], ['tp2', 'ch1', 'bam'], ['hd', 'hop', 'khoanh'], ['hd', 'lich', 'bam']]] },
-  { ten: 'So với đối thủ', tt: [
-    ['Chọn một hãng để so trực tiếp với hãng của mình.', ['tq', 'mnDt', 'bam'], ['dt', 'chip', 'khoanh'], ['dt', 'duong', 'khoanh'], ['dt', 'so', 'khoanh']],
-    ['Xem hãng đó đang giữ hợp đồng ở đâu và ghi lại điều đã tìm hiểu.', ['dt2', 'giu', 'khoanh'], ['dt2', 'ghi', 'khoanh']]] },
-  { ten: 'Hồ sơ bệnh viện', tt: [
-    ['Mở danh sách cơ sở y tế rồi bấm vào một nơi.', ['tq', 'mnCs', 'bam'], ['cs0', 'hang', 'bam']],
-    ['Bảng cho biết từng nhóm hàng đang dùng hãng nào, qua nhà thầu nào và còn bao nhiêu ngày.', ['cs1', 'dung', 'khoanh']],
-    ['Bấm Theo dõi để nhận thông báo khi nơi này có kết quả mới.', ['cs1', 'theo', 'bam']]] },
-  { ten: 'Bản đồ, hết hạn, tra cứu', tt: [
-    ['Bản đồ tô đậm nhạt theo quy mô hoặc theo thị phần của mình. Bấm một tỉnh để xem riêng tỉnh đó.', ['bd', 'map', 'khoanh'], ['bd', 'tinh', 'khoanh']],
-    ['Danh sách sắp hết hạn chia theo tháng, lọc được hãng của mình hoặc hãng khác.', ['hh', 'loc', 'khoanh'], ['hh', 'hang', 'khoanh']],
-    ['Tra cứu không cần gõ dấu, tìm trong mọi dòng, xuất Excel một lần bấm.', ['tc0', 'tim', 'go', 'gang tay hung dong'], ['tc1', 'kq', 'khoanh'], ['tc1', 'xuat', 'bam']]] },
+{ id: 'xem-thu', ten: 'Ứng dụng hoàn chỉnh', mota: 'Ảnh chụp từ ứng dụng mẫu. Tên bệnh viện, công ty, hãng, số lượng và đơn giá đều do máy đặt', b: [
+  { ten: 'Tổng quan', tt: [
+    ['Hàng đầu cho biết các bệnh viện mua bao nhiêu mỗi năm, hãng mình đang cung cấp bao nhiêu và còn lại bao nhiêu.', ['tq'], ['tq', 'so', 'khoanh']],
+    ['Thanh màu chia thị trường thành năm phần. Màu vàng là hãng của mình, màu đỏ là gói chưa thấy nhà phân phối của mình dự.', ['tq', 'thanh', 'khoanh'], ['tq', 'nam', 'khoanh']],
+    ['Bấm vào một màu để xem danh sách bệnh viện tạo nên con số đó.', ['tq', 'big1', 'bam'], ['ph', 'the', 'khoanh']],
+    ['Phần Thị phần từng sản phẩm đặt hãng mình cạnh đối thủ lớn nhất.', ['tq2', 'sp', 'khoanh']],
+    ['Bốn ô Việc cần làm mở đúng nhóm khách hàng cần chăm sóc.', ['tq2', 'viec', 'khoanh']]] },
+  { ten: 'Bản đồ thầu', tt: [
+    ['Bên trái là khách hàng cần follow, việc gần hạn nhất nằm trên cùng.', ['tq', 'mnBd', 'bam'], ['bd', 'ds', 'khoanh']],
+    ['Bấm một dòng, thẻ ở giữa hiện chi tiết của gói thầu hoặc bệnh viện đó.', ['bd', 'dong', 'bam'], ['bd', 'the', 'khoanh']],
+    ['Bản đồ đổi được giữa số khách hàng cần follow, dung lượng và thị phần. Bấm một tỉnh để xem riêng tỉnh đó.', ['bd', 'ban', 'khoanh'], ['bd', 'tp', 'bam'], ['bd2', 'ban', 'khoanh']]] },
+  { ten: 'Gói thầu', tt: [
+    ['Bốn ô trên cùng là bốn bước của gói thầu. Bấm vào ô nào thì danh sách hiện các gói ở bước đó.', ['tq', 'mnGt', 'bam'], ['gt', 'buoc', 'khoanh']],
+    ['Thẻ gói thầu cho biết còn mấy ngày đóng thầu, giá trị kế hoạch và nhà phân phối của mình đã dự chưa.', ['gt', 'the', 'khoanh'], ['gt', 'so', 'khoanh']],
+    ['Bấm ngôi sao để theo dõi. Khi gói có kết quả, chuông và email sẽ báo.', ['gt', 'sao', 'bam']]] },
+  { ten: 'Đối thủ', tt: [
+    ['Danh sách xếp hạng các hãng theo giá trị trúng thầu trong 12 tháng qua.', ['tq', 'mnDt', 'bam'], ['dt', 'ds', 'khoanh']],
+    ['Thẻ của mỗi hãng đặt thị phần hãng đó cạnh hãng mình qua các năm.', ['dt', 'the', 'khoanh'], ['dt', 'nam', 'khoanh']],
+    ['Kéo xuống để so từng sản phẩm, kèm giá trúng bình quân của hai bên.', ['dt2', 'sp', 'khoanh']]] },
+  { ten: 'Thẻ bệnh viện, thẻ sản phẩm', tt: [
+    ['Thẻ bệnh viện ghi từng thuốc đang dùng hãng nào, qua nhà thầu nào, đơn giá và tháng hết hợp đồng.', ['cs1', 'the', 'khoanh'], ['cs2', 'sp', 'khoanh']],
+    ['Bấm Nhắc trước khi hết hạn để thêm ngày nhắc vào lịch.', ['cs2', 'lich', 'bam']],
+    ['Thẻ sản phẩm có năm mục là Tổng quan, Thị phần, Nơi dùng, Kết quả và Gói thầu.', ['tq2', 'hang', 'bam'], ['sp', 'tab', 'khoanh'], ['sp', 'tp', 'bam'], ['sp2', 'the', 'khoanh']]] },
+  { ten: 'Theo dõi, tra cứu', tt: [
+    ['Mọi nơi đã bấm ngôi sao nằm chung ở màn hình Theo dõi.', ['tq', 'mnTd', 'bam'], ['td', 'bv', 'khoanh'], ['td', 'goi', 'khoanh']],
+    ['Mục Thêm có nhà thầu, địa bàn, hợp đồng của hãng mình và tra cứu.', ['tq', 'mnTh', 'bam'], ['th', 'o4', 'khoanh'], ['nt', 'the', 'khoanh'], ['hd', 'thang', 'khoanh']],
+    ['Tra cứu không cần gõ dấu. Bấm Tải Excel để lấy đúng phần đang xem.', ['tc0', 'tim', 'go', 'meropenem hung dong'], ['tc1', 'kq', 'khoanh'], ['tc1', 'xuat', 'bam']]] },
   { ten: 'Trên điện thoại', tt: [
-    ['Cùng một ứng dụng, màn hình tự sắp lại cho điện thoại. Có nền sáng và nền tối.', ['dt3'], ['tqt']]] }] },
+    ['Cùng một ứng dụng, màn hình tự sắp lại cho điện thoại.', ['dt3']]] }] },
+{ id: 'giao-dien-mau', ten: 'Tệp giao diện mẫu', mota: 'Một tệp HTML có sẵn dữ liệu mẫu, tải về bấm thử trước khi tự làm', b: [
+  { ten: 'Tải về và mở', tt: [
+    ['Ở phần Chuẩn bị, bấm Tải về tại dòng Tệp giao diện mẫu. Trang đầu của bài này cũng có nút tải.', ['cb', 'mau', 'bam']],
+    ['Mở thư mục Tải xuống, nhấp đúp vào tệp giao-dien-mau.html.', ['x3', 'gd', 'kep']],
+    ['Ứng dụng mở ngay trong trình duyệt, không cần mạng và không cần đăng nhập.', ['gdm']]],
+    ly: 'Nên mở tệp này trên máy tính. Trên điện thoại thì bấm Mở ứng dụng mẫu ở trang đầu.' },
+  { ten: 'Làm quen thao tác', tt: [
+    ['Lần đầu mở, ứng dụng chỉ lần lượt mười chỗ trên màn hình. Bấm Tiếp để sang chỗ kế tiếp.', ['gdm', 'khung', 'khoanh'], ['gdm', 'tiep', 'bam']],
+    ['Muốn xem lại thì vào Thêm, bấm Làm quen thao tác.', ['tq', 'mnTh', 'bam'], ['th', 'quen', 'bam']]] },
+  { ten: 'Thử trên dữ liệu mẫu', tt: [
+    ['Vào Thêm, mở mục Hãng của mình, chọn một hãng khác. Mọi con số và màu vàng chuyển theo hãng vừa chọn.', ['th', 'cd', 'bam'], ['cd', 'minh', 'khoanh']],
+    ['Bấm ngôi sao, thêm ghi chép, tải Excel thoải mái. Mọi thay đổi chỉ lưu trên máy đang dùng.', ['gt', 'sao', 'bam'], ['gc', 'nut', 'bam'], ['tc1', 'xuat', 'bam']],
+    ['Thấy chỗ nào muốn khác đi thì ghi lại, đến phần Làm việc với Claude Code sẽ nhờ sửa.', ['dt', 'ds', 'khoanh']]] }] },
 { id: 'nguyen-ly', ten: 'Ứng dụng hoạt động thế nào', mota: 'Dữ liệu đi một chiều, từ tệp tải về đến màn hình điện thoại', b: [
   { ten: 'Dữ liệu nằm trong Google Sheet', tt: [
     ['Tệp kết quả trúng thầu tải về được đặt trong một thư mục Google Drive.', ['sd'], ['sd', 'tep', 'nhin', 2200], ['sd', 'drive', 'nhin', 2200]],
@@ -52,25 +70,26 @@ const P = [
     ['Trang web có nút Cài ứng dụng để đưa lên màn hình chính của điện thoại và máy tính.', ['lc4', 'may', 'nhin', 3400]]] },
   { ten: 'Ứng dụng tự cộng và vẽ biểu đồ', tt: [
     ['Khi mở, ứng dụng hỏi máy chủ có dữ liệu mới không, có thì tải về và lưu trên máy.', ['sd', 'app', 'nhin', 3000]],
-    ['Ứng dụng đếm các dòng cùng hãng, cùng bệnh viện, cùng nhà thầu rồi vẽ thành biểu đồ.', ['lc3', 'dong', 'nhin', 2600], ['lc3', 'bieu', 'nhin', 4200]]] },
+    ['Ứng dụng cộng giá trị các dòng cùng hãng, cùng bệnh viện, cùng nhà thầu rồi vẽ thành biểu đồ.', ['lc3', 'dong', 'nhin', 2600], ['lc3', 'bieu', 'nhin', 4200]]] },
   { ten: 'Claude Code viết và sửa mã', tt: [
     ['Người dùng nói bằng lời thường. Claude Code viết mã rồi đẩy lên kho GitHub.', ['sd', 'nguoi', 'nhin', 2200], ['sd', 'claude', 'nhin', 2600], ['sd', 'github', 'nhin', 2600]],
     ['Lần sau muốn thêm tính năng thì mở lại đúng kho đó và nói tiếp.', ['sd', 'pages', 'nhin', 2400], ['sd']]] }] },
 { id: 'ba-phan', ten: 'Ba phần của ứng dụng', mota: 'Biết phần nào nằm ở đâu thì biết cần sửa ở đâu', loai: 'bang', cot: [
   ['dien-thoai', 'Giao diện', 'front-end'], ['maychu', 'Máy chủ', 'back-end'], ['tra-cuu', 'Dữ liệu', 'data']], hang: [
-  ['Là gì', 'Màn hình, nút bấm, biểu đồ người dùng nhìn thấy', 'Phần đọc tệp, làm sạch, gửi email, kiểm tra người dùng', 'Các dòng kết quả trúng thầu và các bảng quy tắc'],
+  ['Là gì', 'Màn hình, nút bấm, biểu đồ người dùng nhìn thấy', 'Phần đọc tệp, làm sạch, gửi email, kiểm tra người dùng', 'Các dòng kết quả trúng thầu, gói thầu và các bảng quy tắc'],
   ['Nằm ở đâu', 'Kho GitHub, chạy bằng GitHub Pages', 'Apps Script, trong file Google Sheet', 'Google Sheet và Google Drive của công ty'],
   ['Ai xem được', 'Ai có địa chỉ cũng mở được trang, nhưng chỉ thấy ô đăng nhập', 'Chỉ chủ file Google Sheet', 'Người có tên trong tab Người dùng, nhập đúng mã 6 số'],
   ['Sửa thế nào', 'Nhờ Claude Code, gộp vào kho là xong', 'Nhờ Claude Code sửa, rồi dán lại vào Apps Script', 'Sửa thẳng trên Google Sheet như bảng tính thường']] },
-{ id: 'chuan-bi', ten: 'Chuẩn bị', mota: 'Ba tài khoản và năm tệp có sẵn, tải về dùng ngay', loai: 'cb', the: [
+{ id: 'chuan-bi', ten: 'Chuẩn bị', mota: 'Ba tài khoản và sáu tệp có sẵn, tải về dùng ngay', loai: 'cb', the: [
   ['cloud', 'Tài khoản Google', 'Chứa dữ liệu và chạy máy chủ. Nên lập một tài khoản riêng cho công việc này.'],
   ['kho', 'Tài khoản GitHub', 'Chứa mã ứng dụng và mở thành trang web. Gói thường 0 đồng là đủ.'],
   ['sao', 'Gói Claude có Claude Code', 'Từ gói Pro trở lên. Dùng để xây thêm và sửa ứng dụng bằng lời nói.']], tep: [
-  ['Bảng dữ liệu mẫu', 'Bảng Google Sheet 11 tab, có sẵn 2.448 dòng kết quả', 'Mau-Google-Sheet-co-du-lieu.xlsx'],
-  ['Mã máy chủ', 'Dán vào Apps Script', 'Ma.txt', 1],
-  ['Tệp kết quả mẫu', 'Sáu tệp Excel tháng 12, để thử nạp dữ liệu mới', 'Tep-ket-qua-mau.zip'],
-  ['Bộ khung ứng dụng', 'Toàn bộ mã giao diện, kéo thả lên GitHub', 'bo-khung-ung-dung.zip'],
-  ['Bảng trống', 'Dùng khi chuyển sang dữ liệu của công ty', 'Mau-Google-Sheet-trong.xlsx']],
+  ['Tệp giao diện mẫu', 'Một tệp HTML kèm dữ liệu mẫu, bấm thử được ngay', 'giao-dien-mau.html', 0, 'monitor', 'mau'],
+  ['Bảng dữ liệu mẫu', 'Google Sheet 12 tab, 3.151 dòng kết quả và 552 dòng gói thầu', 'Mau-Google-Sheet-co-du-lieu.xlsx', 0, 'table', 'sheet'],
+  ['Mã máy chủ', 'Dán vào Apps Script', 'Ma.txt', 1, 'maychu', 'ma'],
+  ['Tệp kết quả mẫu', 'Sáu tệp Excel tháng 12, để thử nạp dữ liệu mới', 'Tep-ket-qua-mau.zip', 0, 'file-text', 'tep'],
+  ['Bộ khung ứng dụng', 'Toàn bộ mã giao diện, kéo thả lên GitHub', 'bo-khung-ung-dung.zip', 0, 'package', 'khung'],
+  ['Bảng trống', 'Dùng khi chuyển sang dữ liệu của công ty', 'Mau-Google-Sheet-trong.xlsx', 0, 'table', 'trong']],
   ghi: 'Có hai cách làm. Cách nhanh là đi lần lượt các phần tiếp theo với bộ tệp có sẵn. Cách thứ hai là đưa prompt ở phần Prompt đầy đủ cho Claude Code để xây từ đầu.' },
 { id: 'google-sheet', ten: 'Tạo bảng dữ liệu', mota: 'Đưa bảng mẫu lên Google Sheet và làm quen từng tab', b: [
   { ten: 'Tải bảng mẫu về máy', tt: [
@@ -83,11 +102,12 @@ const P = [
     ly: 'Không mở thẳng tệp .xlsx trên Google Drive, vì tệp Excel không có Apps Script. Cần nhập vào bảng tính Google như trên.' },
   { ten: 'Làm quen các tab', tt: [
     ['Tab Kết quả chứa toàn bộ dữ liệu, mỗi dòng là một mặt hàng trúng thầu. Máy chủ tự ghi, không cần gõ tay.', ['sk'], ['sk', 'dong', 'khoanh']],
-    ['Tab Nhóm hàng chứa từ khóa. Tên hàng có từ khóa nào thì vào nhóm đó.', ['sn', 'cot', 'khoanh']],
-    ['Tab Hãng gộp các cách viết của cùng một hãng, đánh dấu hãng của mình và hãng đối thủ.', ['sh', 'cot', 'khoanh'], ['sh', 'vai', 'khoanh']],
+    ['Tab Gói thầu chứa kế hoạch, gói đang mời thầu và gói chờ kết quả. Mỗi dòng là một mặt hàng trong gói.', ['sgt', 'dong', 'khoanh']],
+    ['Tab Nhóm hàng chứa từ khóa. Tên hàng có từ khóa nào thì vào nhóm đó. Cột Hình chọn hình vẽ của sản phẩm.', ['sn', 'cot', 'khoanh'], ['sn', 'hinh', 'khoanh']],
+    ['Tab Hãng gộp các cách viết của cùng một hãng, đánh dấu hãng của mình, hãng đối thủ và dán liên kết logo.', ['sh', 'cot', 'khoanh'], ['sh', 'vai', 'khoanh'], ['sh', 'logo', 'khoanh']],
     ['Tab Người dùng quyết định ai được mở ứng dụng.', ['su', 'dong', 'khoanh']],
     ['Tab Tên cột giúp máy chủ nhận ra cột trong nhiều loại tệp khác nhau.', ['sc', 'cot', 'khoanh']]],
-    ly: 'Cột Đơn giá trong bảng mẫu để trống. Khi cột này có số, ứng dụng tự hiện thêm cách đo theo giá trị.' }] },
+    ly: 'Đơn giá trong bảng mẫu do máy đặt. Dữ liệu của công ty có dòng chưa có đơn giá thì ứng dụng vẫn chạy và ghi riêng ở mục Chưa tính vào tổng.' }] },
 { id: 'may-chu', ten: 'Cài máy chủ Apps Script', mota: 'Làm một lần cho cả công ty', b: [
   { ten: 'Dán mã máy chủ', tt: [
     ['Ở phần Chuẩn bị, bấm Sao chép tại dòng Mã máy chủ.', ['cb', 'ma', 'bam']],
@@ -111,20 +131,26 @@ const P = [
     ['Quay lại Google Sheet và tải lại trang. Thanh menu có thêm mục Kết quả thầu.', ['sk2', 'mnu', 'khoanh']]] }] },
 { id: 'nap', ten: 'Nạp dữ liệu', mota: 'Kéo tệp vào thư mục, phần còn lại máy chủ tự làm', b: [
   { ten: 'Đưa tệp vào thư mục', tt: [
-    ['Giải nén Tep-ket-qua-mau.zip. Bên trong có sáu tệp Excel giống tệp tải từ cổng đấu thầu.', ['x0', 'tep', 'khoanh']],
+    ['Giải nén Tep-ket-qua-mau.zip. Bên trong có ba tệp kết quả trúng thầu và ba tệp gói thầu, giống tệp tải từ cổng đấu thầu.', ['x0', 'tep', 'khoanh']],
     ['Mở thư mục Tep ket qua trung thau trên Google Drive và kéo sáu tệp vào.', ['dr', 'hs', 'kep'], ['dr1', 'vung', 'bam'], ['dr2', 'tep', 'khoanh']]],
     ly: 'Máy chủ đọc tệp .xlsx, .csv và bảng tính Google. Tệp .xls đời cũ thì mở bằng Excel rồi lưu lại thành .xlsx.' },
   { ten: 'Nạp ngay để xem thử', tt: [
     ['Trong Google Sheet, chọn menu Kết quả thầu, Nạp tệp mới ngay.', ['sk2', 'mnu', 'bam'], ['sk3', 'nap', 'bam']],
-    ['Góc dưới báo số dòng đã thêm và số dòng trùng đã bỏ.', ['sk4', 'bao', 'khoanh']],
+    ['Góc dưới báo số dòng kết quả và số dòng gói thầu vừa thêm.', ['sk4', 'bao', 'khoanh']],
     ['Tab Kết quả có thêm các dòng mới ở cuối bảng.', ['sk5', 'moi', 'khoanh']],
     ['Tab Tệp đã nạp ghi lại từng tệp để biết tệp nào đã đọc, tệp nào lỗi.', ['st', 'dong', 'khoanh']]] },
+  { ten: 'Cập nhật gói thầu', tt: [
+    ['Tệp danh sách gói thầu cũng kéo vào thư mục này. Tệp có cột Thời điểm đóng thầu thì máy chủ ghi vào tab Gói thầu.', ['dr2', 'tep', 'khoanh'], ['sgt', 'han', 'khoanh']],
+    ['Không có tệp thì gõ thẳng vào tab Gói thầu, cần tên bệnh viện, tên hàng, số lượng và thời điểm đóng thầu.', ['sgt', 'moi', 'go', 'Bệnh viện Đa khoa Hoa Sữa']],
+    ['Nhà phân phối của mình dự gói nào thì ghi tên vào cột Nhà thầu tham dự. Gói đó chuyển sang màu xanh, NPP đang dự.', ['sg', 'npp', 'khoanh'], ['sgt', 'du', 'go', 'Công ty Cổ phần Dược Núi Xanh'], ['tq', 'thanh', 'khoanh']]],
+    ly: 'Sửa tay trên Google Sheet thì chậm nhất một giờ ứng dụng có số mới. Muốn có ngay, chọn menu Kết quả thầu, Đóng gói cho ứng dụng.' },
   { ten: 'Để máy chủ tự làm', tt: [
     ['Từ nay mỗi giờ máy chủ tự xem thư mục một lần. Có tệp mới thì nạp và gửi email, không có thì nghỉ.', ['sd', 'drive', 'nhin', 1800], ['sd', 'may', 'nhin', 2600], ['sd', 'app', 'nhin', 2000]]] },
   { ten: 'Chuyển sang dữ liệu của công ty', tt: [
     ['Khi đã quen, tạo một bảng mới từ tệp Bảng trống và làm lại các bước trên.', ['cb', 'trong', 'bam']],
     ['Tệp của công ty có tên cột khác thì thêm tên cột đó vào tab Tên cột.', ['sc', 'cot', 'khoanh']],
-    ['Ở tab Hãng, cột Vai trò, chọn Của tôi cho hãng của mình và Đối thủ cho hãng cần theo dõi.', ['sh', 'vai', 'khoanh']]],
+    ['Ở tab Hãng, cột Vai trò, chọn Của tôi cho hãng của mình và Đối thủ cho hãng cần theo dõi.', ['sh', 'vai', 'khoanh']],
+    ['Ở tab Cấu hình, điền tên nhà phân phối của mình và tỷ giá USD.', ['sg', 'npp', 'khoanh']]],
     ly: 'Sau khi sửa tab Nhóm hàng hoặc tab Hãng, chọn menu Kết quả thầu, Xếp lại nhóm hàng, tên hãng.' }] },
 { id: 'github', ten: 'Đưa ứng dụng lên GitHub', mota: 'Một kho mang tên ứng dụng, một địa chỉ để mở', b: [
   { ten: 'Tạo kho', tt: [
@@ -159,10 +185,10 @@ const P = [
     ly: 'Nên chỉ cấp quyền cho đúng kho của ứng dụng, không cấp cho mọi kho.' },
   { ten: 'Nói điều cần làm', tt: [
     ['Ở hàng dưới ô nhập, chọn kho ket-qua-thau.', ['c3', 'kho', 'bam'], ['c3k', 'kq', 'bam']],
-    ['Gõ hoặc nói bằng tiếng Việt, rồi gửi.', ['c3b', 'o', 'go', 'Thêm biểu đồ thị phần theo tỉnh vào màn hình Thị phần của mình, chỉ hiện mười tỉnh lớn nhất'], ['c3c', 'gui', 'bam']],
+    ['Gõ hoặc nói bằng tiếng Việt, rồi gửi.', ['c3b', 'o', 'go', 'Thêm vào thẻ sản phẩm biểu đồ đơn giá trúng bình quân theo tỉnh, hiện mười tỉnh mua nhiều nhất'], ['c3c', 'gui', 'bam']],
     ['Claude Code tự đọc mã, sửa, mở ứng dụng để thử và gửi ảnh kết quả.', ['c4']]] },
   { ten: 'Xem ảnh và gộp vào ứng dụng', tt: [
-    ['Chưa vừa ý thì nhắn tiếp ngay bên dưới, không cần làm lại từ đầu.', ['c5', 'anh', 'khoanh'], ['c5', 'o', 'go', 'Sắp xếp từ thị phần cao xuống thấp giúp tôi']],
+    ['Chưa vừa ý thì nhắn tiếp ngay bên dưới, không cần làm lại từ đầu.', ['c5', 'anh', 'khoanh'], ['c5', 'o', 'go', 'Sắp xếp từ giá cao xuống thấp giúp tôi']],
     ['Vừa ý thì bấm Create PR, sang GitHub bấm Merge pull request. Có thể nhắn Claude Code gộp giúp.', ['c5b', 'pr', 'bam'], ['g14', 'gop', 'bam'], ['g14b', 'xac', 'bam']],
     ['Một đến hai phút sau, mọi máy đã cài đều có bản mới khi mở lại ứng dụng.', ['dt3']]] },
   { ten: 'Khi phải sửa máy chủ', tt: [
@@ -177,7 +203,7 @@ const P = [
 { id: 'prompt', ten: 'Prompt đầy đủ', mota: 'Điền vài thông tin, sao chép và dán vào Claude Code', loai: 'pr' },
 { id: 'cai-app', ten: 'Cài ứng dụng', mota: 'Điện thoại và máy tính cùng dùng một địa chỉ', b: [
   { ten: 'Máy tính', tt: [
-    ['Mở địa chỉ ứng dụng bằng Chrome hoặc Edge, bấm Cài ứng dụng ở góc dưới bên trái.', ['tq', 'cai', 'bam']],
+    ['Mở địa chỉ ứng dụng bằng Chrome hoặc Edge, vào mục Thêm, bấm Cài ứng dụng.', ['tq', 'mnTh', 'bam'], ['th', 'cai', 'bam']],
     ['Trình duyệt hỏi lại, bấm Cài đặt.', ['tqc', 'nut', 'bam']],
     ['Ứng dụng mở thành cửa sổ riêng, biểu tượng nằm trên thanh tác vụ.', ['wa'], ['wa', 'bt', 'khoanh']]],
     ly: 'Với Safari trên máy Mac, chọn Tệp, Thêm vào Dock.' },
@@ -187,7 +213,7 @@ const P = [
     ['Bấm Thêm. Biểu tượng xuất hiện trên màn hình chính.', ['i3', 'ok', 'bam'], ['i4', 'app', 'bam'], ['i5']]],
     ly: 'Không thấy nút Chia sẻ thì bấm nút ba chấm ở góc trang trước.' },
   { ten: 'Điện thoại Android', tt: [
-    ['Mở địa chỉ ứng dụng bằng Chrome, bấm Thêm ở góc dưới, rồi bấm Cài ứng dụng lên điện thoại.', ['n1', 'them', 'bam'], ['n2', 'cai', 'bam']],
+    ['Mở địa chỉ ứng dụng bằng Chrome, bấm Thêm ở góc dưới, rồi bấm Cài ứng dụng.', ['n1', 'them', 'bam'], ['n2', 'cai', 'bam']],
     ['Bấm Cài đặt. Biểu tượng xuất hiện cùng các ứng dụng khác.', ['n3', 'ok', 'bam'], ['i4', 'app', 'khoanh']]],
     ly: 'Mở liên kết trong Zalo hoặc Facebook thì chưa cài được. Bấm nút ba chấm rồi chọn mở bằng trình duyệt.' },
   { ten: 'Mời đồng nghiệp', tt: [
@@ -196,15 +222,15 @@ const P = [
     ['Khi có người nghỉ việc, đổi cột Đang dùng thành Không. Ứng dụng trên máy người đó khóa ở lần mở kế tiếp.', ['su2', 'khong', 'khoanh']]] }] },
 { id: 'thong-bao', ten: 'Thông báo và email', mota: 'Dữ liệu mới về lúc nào thì báo đúng người lúc đó', b: [
   { ten: 'Thông báo trong ứng dụng', tt: [
-    ['Chuông ở góc trên báo số kết quả mới kể từ lần xem trước.', ['tq', 'moi', 'bam'], ['tb', 'nhom', 'khoanh']],
-    ['Nơi đang theo dõi, hãng của mình và đối thủ được đánh dấu để đọc trước.', ['tb', 'moi2', 'khoanh']]] },
+    ['Chuông ở góc trên báo số kết quả mới kể từ lần xem trước.', ['tq', 'chuong', 'bam'], ['tb', 'the', 'khoanh']],
+    ['Tin chưa xem, nơi đang theo dõi và gói có hãng mình trúng được ghi ngay trong dòng.', ['tb', 'dong', 'khoanh']]] },
   { ten: 'Email khi có kết quả mới', tt: [
     ['Máy chủ nạp tệp xong thì gửi email ngay cho người chọn Khi có kết quả mới.', ['hm0', 'thu', 'khoanh']],
     ['Đầu thư là nơi đang theo dõi, sau đó là số mặt hàng theo nhóm và nút Mở ứng dụng.', ['h1', 'than', 'khoanh']]] },
   { ten: 'Bản tin sáng thứ Hai', tt: [
     ['Bản tin tổng hợp tuần qua, nhà thầu trúng nhiều nhất và hợp đồng sắp hết hạn trong 90 ngày.', ['h2', 'than', 'khoanh']]] },
   { ten: 'Chọn cách nhận', tt: [
-    ['Mỗi người tự chọn trong ứng dụng, mục Cài đặt.', ['tq', 'mnCd', 'bam'], ['cd', 'em', 'khoanh']],
+    ['Mỗi người tự chọn trong ứng dụng, ở mục Thêm, dòng Hãng của mình, đối thủ, email.', ['tq', 'mnTh', 'bam'], ['th', 'cd', 'bam'], ['cd', 'em', 'khoanh']],
     ['Người quản lý có thể đặt sẵn ở tab Người dùng. Cột Tỉnh quan tâm để trống là nhận cả nước.', ['su', 'nhan', 'khoanh']],
     ['Muốn xem thử, chọn menu Kết quả thầu, Gửi thử bản tin cho tôi.', ['sk3', 'thu', 'bam']]],
     ly: 'Tài khoản Gmail thường gửi được tới 100 người nhận mỗi ngày.' }] },
@@ -215,12 +241,12 @@ const P = [
     ['Dán vào tab Cấu hình, ô Thư mục chứa tệp kết quả, cách địa chỉ cũ bằng dấu chấm phẩy.', ['sg', 'tm', 'go', 'https://drive.google.com/…/1aB…; https://drive.google.com/…/1xY…']]],
     ly: 'BOT và máy chủ nên dùng chung một tài khoản Google. Dùng hai tài khoản thì chia sẻ thư mục cho tài khoản chạy máy chủ.' },
   { ten: 'Theo dõi thêm bệnh viện', tt: [
-    ['Trong ứng dụng, mở hồ sơ bệnh viện rồi bấm Theo dõi.', ['cs1', 'theo', 'bam']],
-    ['Mở mục Đang theo dõi, bấm Chép để lấy danh sách.', ['tq', 'mnTd', 'bam'], ['td', 'chep', 'bam']],
+    ['Trong ứng dụng, mở thẻ bệnh viện rồi bấm ngôi sao.', ['cs1', 'sao', 'bam']],
+    ['Mở màn hình Theo dõi, bấm Chép danh sách.', ['tq', 'mnTd', 'bam'], ['td', 'chep', 'bam']],
     ['Mở BOT, tìm từng tên trong danh sách và bấm Thêm. Từ hôm sau BOT tự lấy kết quả của các nơi này.', ['bot2', 'them', 'bam']]] },
   { ten: 'Ghi chép về đối thủ', tt: [
-    ['Ở màn hình Đối thủ, bấm Thêm ghi chép.', ['dt2', 'them', 'bam']],
-    ['Chọn chủ đề, ghi nội dung và nguồn rồi lưu. Cả nhóm cùng xem được.', ['gc', 'form', 'khoanh'], ['gc', 'nut', 'bam'], ['dt2', 'ghi', 'khoanh']]],
+    ['Ở màn hình Đối thủ, mở thẻ của một hãng, kéo xuống cuối rồi bấm Thêm ghi chép.', ['dt', 'the', 'khoanh'], ['dt3a', 'them', 'bam']],
+    ['Chọn chủ đề, ghi nội dung và nguồn rồi lưu. Cả nhóm cùng xem được.', ['gc', 'form', 'khoanh'], ['gc', 'nut', 'bam'], ['dt3a', 'ghi', 'khoanh']]],
     ly: 'Phần Cải tiến có mẫu nhờ Claude tìm hiểu đối thủ từ tài liệu công khai.' }] },
 { id: 'cai-tien', ten: 'Cải tiến bằng lời nói', mota: 'Mở đúng kho của ứng dụng trong Claude Code, dán một mẫu dưới đây rồi sửa phần trong ngoặc', loai: 'mau' },
 { id: 'hoi-dap', ten: 'Sự cố thường gặp', mota: 'Tìm đúng tình huống rồi làm theo', loai: 'hoi', hoi: [
@@ -229,6 +255,8 @@ const P = [
   ['Không nhận được mã 6 số', 'Tìm trong mục Thư rác. Nếu vẫn không có, chọn menu Kết quả thầu, Kiểm tra cài đặt để xem số email còn gửi được trong ngày.'],
   ['Đã kéo tệp mà không có dòng mới', 'Mở tab Tệp đã nạp, xem cột Ghi chú. Báo không thấy dòng tiêu đề thì thêm tên cột của tệp vào tab Tên cột.'],
   ['Nhiều hàng ở mục Chưa xếp nhóm', 'Thêm từ khóa vào tab Nhóm hàng rồi chọn menu Kết quả thầu, Xếp lại nhóm hàng, tên hãng.'],
+  ['Đã nộp hồ sơ mà vẫn báo chưa thấy NPP dự', 'Ghi tên nhà phân phối vào cột Nhà thầu tham dự ở tab Gói thầu, viết đúng như ở tab Cấu hình, rồi chọn menu Kết quả thầu, Đóng gói cho ứng dụng.'],
+  ['Có hợp đồng chưa tính vào tổng', 'Dòng đó chưa có đơn giá. Điền cột Đơn giá trúng thầu ở tab Kết quả, rồi chọn menu Kết quả thầu, Đóng gói cho ứng dụng.'],
   ['Đã dán mã mới mà máy chủ vẫn như cũ', 'Cần đổi Phiên bản thành Phiên bản mới trong Quản lý các lần triển khai. Chỉ bấm Lưu là chưa đủ.'],
   ['Trang báo 404', 'Kiểm tra tệp index.html nằm ngoài cùng của kho và mục Pages đã chọn nhánh main.'],
   ['Dữ liệu có bị lộ không', 'Kho GitHub chỉ có mã. Dữ liệu ở Google Sheet của công ty, máy chủ chỉ trả cho người đăng nhập đúng. Không đưa bảng dữ liệu, email hay khóa vào kho.']] },

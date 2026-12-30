@@ -1,6 +1,6 @@
 # Kết quả thầu
 
-Ứng dụng phân tích kết quả trúng thầu thuốc và vật tư y tế, cài được trên điện thoại và máy tính.
+Ứng dụng phân tích kết quả trúng thầu tại bệnh viện công, cài được trên điện thoại và máy tính.
 
 - Giao diện nằm trong kho này, chạy bằng GitHub Pages.
 - Dữ liệu nằm trong Google Sheet của công ty, không nằm trong kho.
